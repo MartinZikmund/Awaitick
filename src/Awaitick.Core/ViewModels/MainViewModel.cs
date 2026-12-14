@@ -119,21 +119,28 @@ public partial class MainViewModel : PageViewModel
 
 	private async Task HandleCountdownUpdatedAsync(string id)
 	{
-		var countdown = Awaitick.FirstOrDefault(c => c.Id == id);
-		if (countdown is null)
+		try
 		{
-			return;
-		}
+			var countdown = Awaitick.FirstOrDefault(c => c.Id == id);
+			if (countdown is null)
+			{
+				return;
+			}
 
-		// Re-read the freshly persisted model; the data service returns new
-		// EventCountdown instances, so the tile VM still holds the stale one.
-		var freshModel = await _dataService.GetCountdownAsync(id);
-		if (freshModel is null)
+			// Re-read the freshly persisted model; the data service returns new
+			// EventCountdown instances, so the tile VM still holds the stale one.
+			var freshModel = await _dataService.GetCountdownAsync(id);
+			if (freshModel is null)
+			{
+				return;
+			}
+
+			countdown.UpdateModel(freshModel);
+		}
+		catch (Exception ex)
 		{
-			return;
+			this.Log().LogError(ex, "Failed to refresh countdown {CountdownId} after an update.", id);
 		}
-
-		countdown.UpdateModel(freshModel);
 	}
 
 	private static void DeepLinkReceivedHandler(object recipient, DeepLinkReceivedMessage message)
