@@ -52,6 +52,8 @@ jobs:
           cd ${{ env.PROJECT_PATH }}
           dotnet workload restore
           dotnet workload install wasm-tools
+          # On SDK 11+ the net10 WASM tooling is a separate workload.
+          if [ "$(dotnet --version | cut -d. -f1)" -gt 10 ]; then dotnet workload install wasm-tools-net10; fi
           dotnet publish -c Release -f ${{ env.WASM_TARGET_FRAMEWORK }}
       - name: Deploy
         id: builddeploy
