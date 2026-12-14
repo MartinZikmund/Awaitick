@@ -1,4 +1,7 @@
 ﻿using Awaitick.Core.ViewModels;
+#if HAS_UNO
+using WindowActivationState = Windows.UI.Core.CoreWindowActivationState;
+#endif
 
 namespace Awaitick.Views;
 
