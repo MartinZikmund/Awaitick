@@ -98,6 +98,7 @@ public class CountdownsManager : ICountdownsManager
 			BackgroundColor = source.BackgroundColor,
 			TextTheme = source.TextTheme,
 			BackgroundImageOpacity = source.BackgroundImageOpacity,
+			BackgroundImageVerticalPosition = source.BackgroundImageVerticalPosition,
 			CelebrationMessage = source.CelebrationMessage,
 			// Keep built-in (ms-appx) backgrounds, but drop custom/picked images.
 			BackgroundImageUri = source.BackgroundImageUri is { } uri && uri.Scheme == "ms-appx" ? uri : null,
