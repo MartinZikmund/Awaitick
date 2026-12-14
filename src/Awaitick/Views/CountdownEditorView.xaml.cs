@@ -1,4 +1,4 @@
-using Awaitick.Core.ViewModels;
+﻿using Awaitick.Core.ViewModels;
 
 namespace Awaitick.Views;
 
