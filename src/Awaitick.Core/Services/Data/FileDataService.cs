@@ -65,6 +65,7 @@ public class FileDataService : IDataService
 			existingCountdown.BackgroundImageUri = eventCountdown.BackgroundImageUri;
 			existingCountdown.TextTheme = eventCountdown.TextTheme;
 			existingCountdown.BackgroundImageOpacity = eventCountdown.BackgroundImageOpacity;
+			existingCountdown.BackgroundImageVerticalPosition = eventCountdown.BackgroundImageVerticalPosition;
 			existingCountdown.BackgroundColor = eventCountdown.BackgroundColor;
 			return true;
 		}

@@ -1,12 +1,13 @@
 ﻿using System.Diagnostics;
 using System.Globalization;
 using Awaitick.Core.Services.Countdowns;
+using Microsoft.UI.Xaml.Media;
 
 namespace Awaitick.Core.Models;
 
 public partial class CountdownViewModel : ObservableObject
 {
-	private readonly EventCountdown _eventCountdown;
+	private EventCountdown _eventCountdown;
 	private readonly ICountdownsManager _countdownsManager;
 
 	private TimeSpan _cachedTimeLeft;
@@ -31,6 +32,15 @@ public partial class CountdownViewModel : ObservableObject
 	public Uri? BackgroundImageUri => _eventCountdown.BackgroundImageUri;
 
 	public double BackgroundImageOpacity => _eventCountdown.BackgroundImageOpacity;
+
+	public double BackgroundImageVerticalPosition => _eventCountdown.BackgroundImageVerticalPosition;
+
+	public AlignmentY BackgroundImageVerticalAlignment => _eventCountdown.BackgroundImageVerticalPosition switch
+	{
+		<= 0.34 => AlignmentY.Top,
+		>= 0.66 => AlignmentY.Bottom,
+		_ => AlignmentY.Center,
+	};
 
 	public ElementTheme Theme => _eventCountdown.TextTheme switch
 	{
@@ -74,11 +84,19 @@ public partial class CountdownViewModel : ObservableObject
 	[RelayCommand]
 	public Task<bool> DeleteAsync() => _countdownsManager is not null ? _countdownsManager.DeleteAsync(this) : Task.FromResult(false);
 
+	public void UpdateModel(EventCountdown model)
+	{
+		_eventCountdown = model ?? throw new ArgumentNullException(nameof(model));
+		RefreshFromModel();
+	}
+
 	public void RefreshFromModel()
 	{
 		OnPropertyChanged(nameof(Name));
 		OnPropertyChanged(nameof(BackgroundImageUri));
 		OnPropertyChanged(nameof(BackgroundImageOpacity));
+		OnPropertyChanged(nameof(BackgroundImageVerticalPosition));
+		OnPropertyChanged(nameof(BackgroundImageVerticalAlignment));
 		OnPropertyChanged(nameof(Theme));
 		OnPropertyChanged(nameof(BackgroundColor));
 		OnPropertyChanged(nameof(TargetDateTime));
