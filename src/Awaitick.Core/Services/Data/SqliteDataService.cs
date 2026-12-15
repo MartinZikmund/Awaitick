@@ -6,7 +6,7 @@ namespace Awaitick.Core.Services.Data;
 
 public class SqliteDataService : IDataService
 {
-	private const string DatabaseFileName = "awaitick.db";
+	public const string DatabaseFileName = "awaitick.db";
 
 	private readonly ILogger<SqliteDataService> _logger;
 	private SQLiteAsyncConnection? _connection;
@@ -16,17 +16,41 @@ public class SqliteDataService : IDataService
 		_logger = logger ?? throw new ArgumentNullException(nameof(logger));
 	}
 
-	public async Task InitializeAsync()
+	public Task InitializeAsync() =>
+		InitializeAsync(Path.Combine(ApplicationData.Current.LocalFolder.Path, DatabaseFileName));
+
+	public async Task InitializeAsync(string databasePath)
 	{
 		try
 		{
-			var dbPath = Path.Combine(ApplicationData.Current.LocalFolder.Path, DatabaseFileName);
-			_connection = new SQLiteAsyncConnection(dbPath);
+			_connection = new SQLiteAsyncConnection(databasePath);
 			await _connection.CreateTableAsync<EventCountdownEntity>();
 		}
 		catch (Exception ex)
 		{
 			_logger.LogError(ex, "Failed to initialize SQLite database: {FileName}", DatabaseFileName);
+		}
+	}
+
+	/// <summary>
+	/// Reads every countdown straight from a database file, for code that runs without the app (Android boot).
+	/// </summary>
+	public static async Task<List<EventCountdown>> ReadAllAsync(string databasePath)
+	{
+		if (!File.Exists(databasePath))
+		{
+			return new();
+		}
+
+		SQLiteAsyncConnection connection = new(databasePath, SQLiteOpenFlags.ReadOnly | SQLiteOpenFlags.FullMutex);
+		try
+		{
+			var entities = await connection.Table<EventCountdownEntity>().ToListAsync();
+			return entities.Select(EventCountdownMapper.ToModel).ToList();
+		}
+		finally
+		{
+			await connection.CloseAsync();
 		}
 	}
 

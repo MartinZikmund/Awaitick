@@ -24,4 +24,11 @@ public class EventCountdownEntity
 	public double? BackgroundImageVerticalPosition { get; set; }
 
 	public string BackgroundColor { get; set; } = string.Empty;
+
+	// Nullable so rows from before recurring events read as one-offs.
+	public string? RecurrenceRule { get; set; }
+
+	public DateTimeOffset? SeriesStart { get; set; }
+
+	public int? CelebrationMinutes { get; set; }
 }

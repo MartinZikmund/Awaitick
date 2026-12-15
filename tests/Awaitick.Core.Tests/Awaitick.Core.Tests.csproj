@@ -7,6 +7,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<ProjectReference Include="..\..\src\Awaitick.Core\Awaitick.Core.csproj" />
 	</ItemGroup>
 </Project>
