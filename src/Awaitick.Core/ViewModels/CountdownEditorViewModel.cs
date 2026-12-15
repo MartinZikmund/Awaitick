@@ -185,7 +185,8 @@ public partial class CountdownEditorViewModel : PageViewModel
 			if (!string.IsNullOrEmpty(navigationModel.PresetKey)
 				&& EventPresets.GetByKey(navigationModel.PresetKey) is { } preset)
 			{
-				_editedEventCountdown = preset.Create();
+				// Repeating is Pro; with it, a holiday from the list comes back every year by default.
+				_editedEventCountdown = preset.Create(repeating: HasProLicense);
 				_editedEventCountdown.Id = Guid.NewGuid().ToString();
 			}
 			else

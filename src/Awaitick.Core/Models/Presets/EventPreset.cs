@@ -1,4 +1,6 @@
-﻿using Awaitick.Services.Localization;
+﻿using Awaitick.Core.Models.Recurrence;
+using Awaitick.Core.Services.Recurrence;
+using Awaitick.Services.Localization;
 using Microsoft.UI;
 using Windows.UI;
 
@@ -40,6 +42,11 @@ public abstract class EventPreset
 
 	protected abstract DateTimeOffset GetTargetDate();
 
+	/// <summary>
+	/// How the event repeats when created as a repeating one. Same date every year unless overridden.
+	/// </summary>
+	protected virtual RecurrenceRule GetRecurrence() => new() { Frequency = RecurrenceFrequency.Yearly };
+
 	protected DateTimeOffset GetDateInFuture(DateTimeOffset date)
 	{
 		while (date < DateTimeOffset.Now)
@@ -50,12 +57,15 @@ public abstract class EventPreset
 		return date;
 	}
 
-	public EventCountdown Create() =>
-		CreateCore(Name, Localizer.Instance.GetString($"EventCountdown_{Key}_CelebrationMessage"));
+	/// <param name="repeating">True to make the event come back every year (a Pro feature).</param>
+	public EventCountdown Create(bool repeating = false) =>
+		CreateCore(Name, Localizer.Instance.GetString($"EventCountdown_{Key}_CelebrationMessage"), repeating);
 
 	// Split from Create so it can run without the app's string resources.
-	internal EventCountdown CreateCore(string name, string celebrationMessage)
+	internal EventCountdown CreateCore(string name, string celebrationMessage, bool repeating = false)
 	{
+		var targetDate = ToLocalWallClock(GetTargetDate());
+
 		return new EventCountdown
 		{
 			Name = name,
@@ -64,7 +74,10 @@ public abstract class EventPreset
 			BackgroundImageOpacity = BackgroundImageOpacity,
 			BackgroundColor = BackgroundColor is not null ? ColorHelper.ToHex(BackgroundColor.Value) : ColorHelper.ToHex(Colors.Transparent),
 			TextTheme = TextTheme,
-			TargetDateTime = ToLocalWallClock(GetTargetDate()),
+			TargetDateTime = targetDate,
+			Recurrence = repeating ? GetRecurrence() : null,
+			SeriesStart = repeating ? targetDate : null,
+			CelebrationMinutes = repeating ? RecurrenceCalculator.DefaultCelebrationMinutes : null,
 		};
 	}
 

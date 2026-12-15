@@ -1,4 +1,6 @@
-﻿using Windows.UI;
+using Awaitick.Core.Models.Recurrence;
+using Awaitick.Core.Services.Recurrence;
+using Windows.UI;
 
 namespace Awaitick.Core.Models.Presets;
 
@@ -10,50 +12,17 @@ public class EasterEventPreset : EventPreset
 
 	protected override DateTimeOffset GetTargetDate()
 	{
-		try
-		{
-			var easterDate = EasterSunday(DateTimeOffset.Now.Year);
-			if (easterDate < DateTimeOffset.Now)
-			{
-				easterDate = EasterSunday(DateTimeOffset.Now.Year + 1);
-			}
-
-			return easterDate;
-		}
-		catch
-		{
-			// We cannot calculate Easter date, fallback to a fixed date
-			return GetDateInFuture(new DateTimeOffset(2025, 4, 20, 12, 0, 0, DateTimeOffset.Now.Offset));
-		}
+		var now = DateTimeOffset.Now;
+		var easter = EasterSunday(now.Year);
+		return easter < now ? EasterSunday(now.Year + 1) : easter;
 	}
 
-	private void EasterSunday(int year, out int month, out int day)
+	protected override RecurrenceRule GetRecurrence() => new()
 	{
-		int g = year % 19;
-		int c = year / 100;
-		int h = (c - (int)(c / 4) - (int)((8 * c + 13) / 25)
-											+ 19 * g + 15) % 30;
-		int i = h - (int)(h / 28) * (1 - (int)(h / 28) *
-					(int)(29 / (h + 1)) * (int)((21 - g) / 11));
+		Frequency = RecurrenceFrequency.Yearly,
+		CalculatedDate = CalculatedDate.EasterSunday,
+	};
 
-		day = i - ((year + (int)(year / 4) +
-					  i + 2 - c + (int)(c / 4)) % 7) + 28;
-		month = 3;
-
-		if (day > 31)
-		{
-			month++;
-			day -= 31;
-		}
-	}
-
-	private DateTimeOffset EasterSunday(int year)
-	{
-		int month = 0;
-		int day = 0;
-		EasterSunday(year, out month, out day);
-
-		var date = new DateTimeOffset(year, month, day, 0, 0, 0, DateTimeOffset.Now.Offset);
-		return date;
-	}
+	private static DateTimeOffset EasterSunday(int year) =>
+		new(CalculatedDates.Get(CalculatedDate.EasterSunday, year).ToDateTime(TimeOnly.MinValue), DateTimeOffset.Now.Offset);
 }
