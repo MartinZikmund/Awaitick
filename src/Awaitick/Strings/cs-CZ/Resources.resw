@@ -1032,4 +1032,58 @@
   <data name="Recurrence_Nth_Last_Sunday" xml:space="preserve">
     <value>poslední neděli</value>
   </data>
+  <data name="Repeat_None" xml:space="preserve">
+    <value>Neopakuje se</value>
+  </data>
+  <data name="Repeat_MovingDate" xml:space="preserve">
+    <value>Pohyblivý svátek (Velikonoce…)</value>
+  </data>
+  <data name="Repeat_Custom" xml:space="preserve">
+    <value>Vlastní…</value>
+  </data>
+  <data name="Celebration_OneHour" xml:space="preserve">
+    <value>1 hodinu</value>
+  </data>
+  <data name="Celebration_RestOfDay" xml:space="preserve">
+    <value>Do konce dne</value>
+  </data>
+  <data name="Celebration_OneDay" xml:space="preserve">
+    <value>1 den</value>
+  </data>
+  <data name="Celebration_ThreeDays" xml:space="preserve">
+    <value>3 dny</value>
+  </data>
+  <data name="Celebration_OneWeek" xml:space="preserve">
+    <value>1 týden</value>
+  </data>
+  <data name="Celebration_Custom" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="Celebration_Unit_Hours" xml:space="preserve">
+    <value>hodin</value>
+  </data>
+  <data name="Celebration_Unit_Days" xml:space="preserve">
+    <value>dní</value>
+  </data>
+  <data name="CustomRecurrence_OnDay" xml:space="preserve">
+    <value>{0}. den v měsíci</value>
+  </data>
+  <data name="CustomRecurrence_OnThe" xml:space="preserve">
+    <value>Vždy {0}</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily" xml:space="preserve">
+    <value>dnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly" xml:space="preserve">
+    <value>týdnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly" xml:space="preserve">
+    <value>měsících</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly" xml:space="preserve">
+    <value>letech</value>
+  </data>
+  <data name="Recurrence_Occurrence_Format" xml:space="preserve">
+    <value>ddd d. M. yyyy</value>
+  </data>
 </root>

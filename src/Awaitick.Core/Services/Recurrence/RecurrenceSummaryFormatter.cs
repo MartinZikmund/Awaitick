@@ -63,6 +63,11 @@ public sealed class RecurrenceSummaryFormatter
 	/// </summary>
 	public string FormatMonthDay(DateTime date) => date.ToString("M", Culture);
 
+	/// <summary>
+	/// A short date for the list of upcoming occurrences, e.g. "Fri, Dec 24, 2027".
+	/// </summary>
+	public string FormatOccurrence(DateTimeOffset occurrence) => occurrence.ToString(Get("Recurrence_Occurrence_Format"), Culture);
+
 	private string FormatPattern(RecurrenceRule rule, DateTime localStart)
 	{
 		if (rule.CalculatedDate is { } calculatedDate)
