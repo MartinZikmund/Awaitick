@@ -50,21 +50,29 @@ public abstract class EventPreset
 		return date;
 	}
 
-	public EventCountdown Create()
+	public EventCountdown Create() =>
+		CreateCore(Name, Localizer.Instance.GetString($"EventCountdown_{Key}_CelebrationMessage"));
+
+	// Split from Create so it can run without the app's string resources.
+	internal EventCountdown CreateCore(string name, string celebrationMessage)
 	{
-		var celebrationMessageKey = $"EventCountdown_{Key}_CelebrationMessage";
-
-		var celebrationMessage = Localizer.Instance.GetString(celebrationMessageKey);
-
 		return new EventCountdown
 		{
-			Name = Name,
+			Name = name,
 			CelebrationMessage = celebrationMessage,
 			BackgroundImageUri = BackgroundImageUri,
 			BackgroundImageOpacity = BackgroundImageOpacity,
 			BackgroundColor = BackgroundColor is not null ? ColorHelper.ToHex(BackgroundColor.Value) : ColorHelper.ToHex(Colors.Transparent),
 			TextTheme = TextTheme,
-			TargetDateTime = GetTargetDate(),
+			TargetDateTime = ToLocalWallClock(GetTargetDate()),
 		};
+	}
+
+	// Presets build their dates with today's UTC offset, which is an hour off for a date on the other side
+	// of a daylight-saving change. The date and time are what is meant, so the offset is worked out for that day.
+	private static DateTimeOffset ToLocalWallClock(DateTimeOffset date)
+	{
+		var local = DateTime.SpecifyKind(date.DateTime, DateTimeKind.Unspecified);
+		return new DateTimeOffset(local, TimeZoneInfo.Local.GetUtcOffset(local));
 	}
 }
