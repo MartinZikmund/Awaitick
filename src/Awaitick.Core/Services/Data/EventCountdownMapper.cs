@@ -19,7 +19,7 @@ internal static class EventCountdownMapper
 		BackgroundImageVerticalPosition = source.BackgroundImageVerticalPosition,
 		BackgroundColor = source.BackgroundColor,
 		RecurrenceRule = source.RecurrenceRuleText,
-		SeriesStart = source.SeriesStart,
+		SeriesStart = source.SeriesStart?.DateTime,
 		CelebrationMinutes = source.CelebrationMinutes,
 	};
 
@@ -37,9 +37,21 @@ internal static class EventCountdownMapper
 		BackgroundImageVerticalPosition = entity.BackgroundImageVerticalPosition is double position && position >= 0 && position <= 1 ? position : 0.5,
 		BackgroundColor = entity.BackgroundColor,
 		Recurrence = ParseRecurrence(entity),
-		SeriesStart = entity.SeriesStart,
+		SeriesStart = ToLocalWallClock(entity.SeriesStart),
 		CelebrationMinutes = entity.CelebrationMinutes,
 	};
+
+	// A series runs on wall-clock time ("Friday 17:00"), so only the date and time are stored.
+	private static DateTimeOffset? ToLocalWallClock(DateTime? stored)
+	{
+		if (stored is not { } value)
+		{
+			return null;
+		}
+
+		var local = DateTime.SpecifyKind(value, DateTimeKind.Unspecified);
+		return new DateTimeOffset(local, TimeZoneInfo.Local.GetUtcOffset(local));
+	}
 
 	// A rule we cannot read must never cost the user the event: it becomes a one-off.
 	private static RecurrenceRule? ParseRecurrence(EventCountdownEntity entity)

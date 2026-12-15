@@ -49,7 +49,8 @@ public class EventCountdown
 	}
 
 	/// <summary>
-	/// First occurrence of a repeating event. <see cref="TargetDateTime"/> is the occurrence being counted down to.
+	/// First occurrence of a repeating event, as a wall-clock time: only its date and time matter, not its offset.
+	/// <see cref="TargetDateTime"/> is the occurrence being counted down to.
 	/// </summary>
 	public DateTimeOffset? SeriesStart { get; set; }
 

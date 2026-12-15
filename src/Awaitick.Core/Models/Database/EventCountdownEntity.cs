@@ -28,7 +28,8 @@ public class EventCountdownEntity
 	// Nullable so rows from before recurring events read as one-offs.
 	public string? RecurrenceRule { get; set; }
 
-	public DateTimeOffset? SeriesStart { get; set; }
+	// Local wall-clock time of the first occurrence, deliberately without an offset.
+	public DateTime? SeriesStart { get; set; }
 
 	public int? CelebrationMinutes { get; set; }
 }

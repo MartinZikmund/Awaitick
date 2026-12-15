@@ -140,7 +140,8 @@ public class SqliteMigrationTests
 		var untouched = (await reopened.GetCountdownAsync("past"))!;
 
 		Assert.AreEqual("FREQ=YEARLY;X-AWAITICK-DATE=EASTER_SUNDAY", RecurrenceRuleSerializer.Serialize(saved.Recurrence!));
-		Assert.AreEqual(P(2030, 7, 1, 8, 0), saved.SeriesStart);
+		// The series start is a wall-clock time: it must read 08:00 whatever zone the device is in.
+		Assert.AreEqual(new DateTime(2030, 7, 1, 8, 0, 0), saved.SeriesStart!.Value.DateTime);
 		Assert.AreEqual(RecurrenceCalculator.RestOfDay, saved.CelebrationMinutes);
 		Assert.IsNull(untouched.Recurrence);
 		Assert.AreEqual(P(2020, 7, 20, 20, 17), untouched.TargetDateTime);

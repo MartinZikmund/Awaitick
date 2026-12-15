@@ -28,9 +28,25 @@ public class EventCountdownMapperTests
 
 		Assert.AreEqual("FREQ=WEEKLY;BYDAY=FR", entity.RecurrenceRule);
 		Assert.AreEqual("FREQ=WEEKLY;BYDAY=FR", RecurrenceRuleSerializer.Serialize(back.Recurrence!));
-		Assert.AreEqual(P(2027, 1, 1, 17, 0), back.SeriesStart);
+		Assert.AreEqual(new DateTime(2027, 1, 1, 17, 0, 0), back.SeriesStart!.Value.DateTime);
+		Assert.AreEqual(new DateTime(2027, 1, 1, 17, 0, 0), entity.SeriesStart);
 		Assert.AreEqual(60, back.CelebrationMinutes);
 		Assert.IsTrue(back.IsRecurring);
+	}
+
+	[TestMethod]
+	public void SeriesStartKeepsItsWallClockWhateverOffsetItHad()
+	{
+		EventCountdown model = new()
+		{
+			Id = "a",
+			Recurrence = Rule("FREQ=DAILY"),
+			SeriesStart = new DateTimeOffset(2027, 1, 1, 17, 0, 0, TimeSpan.FromHours(-8)),
+		};
+
+		var back = EventCountdownMapper.ToModel(EventCountdownMapper.ToEntity(model));
+
+		Assert.AreEqual(new DateTime(2027, 1, 1, 17, 0, 0), back.SeriesStart!.Value.DateTime);
 	}
 
 	[TestMethod]
@@ -52,7 +68,7 @@ public class EventCountdownMapperTests
 			Name = "Broken",
 			TargetDateTime = P(2027, 1, 8, 17, 0),
 			RecurrenceRule = "garbage",
-			SeriesStart = P(2027, 1, 1, 17, 0),
+			SeriesStart = new DateTime(2027, 1, 1, 17, 0, 0),
 			CelebrationMinutes = 60,
 		};
 
