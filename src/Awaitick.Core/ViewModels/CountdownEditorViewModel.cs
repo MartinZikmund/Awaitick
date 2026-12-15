@@ -6,6 +6,7 @@ using Awaitick.Core.Models;
 using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services;
 using Awaitick.Core.Services.Data;
+using Awaitick.Core.Services.Recurrence;
 using Awaitick.Core.Services.EventCountdownManager;
 using Awaitick.Core.Services.ScheduledNotification;
 using Awaitick.Core.Services.Settings;
@@ -39,6 +40,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 	private readonly IAppPreferences _appPreferences;
 	private readonly IScheduledNotificationService _scheduledNotificationService;
 	private readonly IMessenger _messenger;
+	private readonly RecurrenceSummaryFormatter _recurrenceSummaryFormatter;
 	private readonly UISettings _uiSettings = new();
 	private EventCountdown? _editedEventCountdown;
 
@@ -55,7 +57,9 @@ public partial class CountdownEditorViewModel : PageViewModel
 		INotificationPermissionService notificationPermissionService,
 		IAppPreferences appPreferences,
 		IScheduledNotificationService scheduledNotificationService,
-		IMessenger messenger) :
+		IMessenger messenger,
+		RecurrenceEditorViewModel recurrence,
+		RecurrenceSummaryFormatter recurrenceSummaryFormatter) :
 		base(navigationService)
 	{
 		_eventCountdownManager = eventCountdownManager ?? throw new ArgumentNullException(nameof(eventCountdownManager));
@@ -71,9 +75,23 @@ public partial class CountdownEditorViewModel : PageViewModel
 		_appPreferences = appPreferences ?? throw new ArgumentNullException(nameof(appPreferences));
 		_scheduledNotificationService = scheduledNotificationService ?? throw new ArgumentNullException(nameof(scheduledNotificationService));
 		_messenger = messenger ?? throw new ArgumentNullException(nameof(messenger));
+		_recurrenceSummaryFormatter = recurrenceSummaryFormatter ?? throw new ArgumentNullException(nameof(recurrenceSummaryFormatter));
+		Recurrence = recurrence ?? throw new ArgumentNullException(nameof(recurrence));
+		Recurrence.ProRequired += OnRecurrenceProRequired;
+		Recurrence.CustomRequested += OnCustomRecurrenceRequested;
+		Recurrence.PropertyChanged += OnRecurrencePropertyChanged;
 	}
 
 	public ICountdownEditorViewService? View { get; set; }
+
+	/// <summary>
+	/// The Repeat and "Show celebration for" settings.
+	/// </summary>
+	public RecurrenceEditorViewModel Recurrence { get; }
+
+	public string RepeatDescription => Recurrence.IsRepeating && Recurrence.Summary.Length > 0
+		? Recurrence.Summary
+		: _localizationService.GetString("RepeatDescription");
 
 	[ObservableProperty]
 	public partial bool HasProLicense { get; set; }
@@ -196,6 +214,10 @@ public partial class CountdownEditorViewModel : PageViewModel
 		}
 
 		await LoadEditedCountdownAsync();
+		if (_editedEventCountdown is not null)
+		{
+			Recurrence.Load(_editedEventCountdown, HasProLicense);
+		}
 	}
 
 	partial void OnSelectedDefaultBackgroundChanged(DefaultBackground? value)
@@ -211,6 +233,63 @@ public partial class CountdownEditorViewModel : PageViewModel
 	}
 
 	partial void OnBackgroundImageUriChanged(Uri? value) => LastCustomBackgroundUri = value;
+
+	partial void OnDateChanged(DateTimeOffset value) => Recurrence.SetStart(value, Time);
+
+	partial void OnTimeChanged(TimeSpan value) => Recurrence.SetStart(Date, value);
+
+	private void OnRecurrencePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+	{
+		if (e.PropertyName is nameof(RecurrenceEditorViewModel.Summary) or nameof(RecurrenceEditorViewModel.IsRepeating))
+		{
+			OnPropertyChanged(nameof(RepeatDescription));
+			OnPropertyChanged(nameof(SampleCountdown));
+		}
+	}
+
+	private async void OnRecurrenceProRequired(object? sender, EventArgs e)
+	{
+		try
+		{
+			// Let the list that raised this close before a dialog opens over it.
+			await Task.Yield();
+			await _dialogService.ShowAsync(new ProOnlyFeatureDialog { DescriptionKey = "ProOnlyFeature_Recurrence" });
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to show the Pro dialog.");
+		}
+	}
+
+	private async void OnCustomRecurrenceRequested(object? sender, EventArgs e)
+	{
+		try
+		{
+			await Task.Yield();
+
+			CustomRecurrenceViewModel viewModel = new(_recurrenceSummaryFormatter, _localizationService);
+			viewModel.Load(Recurrence.CustomRule, Recurrence.Start);
+
+			CustomRecurrenceDialog dialog = new(viewModel)
+			{
+				XamlRoot = _xamlRootProvider.XamlRoot,
+			};
+
+			if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+			{
+				Recurrence.ApplyCustomRule(viewModel.ToRule());
+			}
+			else
+			{
+				Recurrence.CancelCustom();
+			}
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to show the custom repeat dialog.");
+			Recurrence.CancelCustom();
+		}
+	}
 
 	private async Task LoadEditedCountdownAsync()
 	{
@@ -334,5 +413,8 @@ public partial class CountdownEditorViewModel : PageViewModel
 		eventCountdown.BackgroundImageOpacity = BackgroundImageOpacity;
 		eventCountdown.BackgroundImageVerticalPosition = BackgroundImageVerticalPosition;
 		eventCountdown.CelebrationMessage = string.IsNullOrWhiteSpace(CelebrationMessage) ? string.Format(CultureInfo.CurrentCulture, _localizationService.GetString("DefaultCelebration"), Name) : CelebrationMessage;
+
+		// For a repeating event this also moves TargetDateTime to the occurrence to count down to.
+		Recurrence.ApplyTo(eventCountdown);
 	}
 }

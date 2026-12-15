@@ -223,6 +223,7 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddTransient<OnboardingViewModel>();
 		services.AddScoped<GetProViewModel>();
 		services.AddTransient<CountdownEditorViewModel>();
+		services.AddTransient<RecurrenceEditorViewModel>();
 		services.AddTransient<CountdownDetailViewModel>();
 		services.AddTransient<NewCountdownViewModel>();
 

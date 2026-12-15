@@ -1086,7 +1086,82 @@
   <data name="Recurrence_Occurrence_Format" xml:space="preserve">
     <value>ddd, MMM d, yyyy</value>
   </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="RepeatDescription" xml:space="preserve">
+    <value>Count down to it again every time it comes around.</value>
+  </data>
+  <data name="Repeat_Upcoming" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="Repeat_EditCustom" xml:space="preserve">
+    <value>Edit repeat pattern</value>
+  </data>
+  <data name="Repeat_ProFeature" xml:space="preserve">
+    <value>Pro feature</value>
+  </data>
+  <data name="Repeat_MovingDate_Name" xml:space="preserve">
+    <value>Moving date</value>
+  </data>
+  <data name="CelebrationDuration" xml:space="preserve">
+    <value>Show celebration for</value>
+  </data>
+  <data name="CelebrationDurationDescription" xml:space="preserve">
+    <value>Then the countdown starts again for the next time.</value>
+  </data>
+  <data name="Celebration_CustomValue_Name" xml:space="preserve">
+    <value>Celebration length</value>
+  </data>
+  <data name="Celebration_CustomUnit_Name" xml:space="preserve">
+    <value>Unit of the celebration length</value>
+  </data>
+  <data name="CustomRecurrence_Title" xml:space="preserve">
+    <value>Custom repeat</value>
+  </data>
+  <data name="CustomRecurrence_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="CustomRecurrence_RepeatEvery" xml:space="preserve">
+    <value>Repeat every</value>
+  </data>
+  <data name="CustomRecurrence_Interval_Name" xml:space="preserve">
+    <value>Repeat interval</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Name" xml:space="preserve">
+    <value>Repeat unit</value>
+  </data>
+  <data name="CustomRecurrence_OnDays" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="CustomRecurrence_Monthly_Name" xml:space="preserve">
+    <value>Day in the month</value>
+  </data>
+  <data name="CustomRecurrence_Ends" xml:space="preserve">
+    <value>Ends</value>
+  </data>
+  <data name="CustomRecurrence_Ends_Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="CustomRecurrence_Ends_OnDate" xml:space="preserve">
+    <value>On a date</value>
+  </data>
+  <data name="CustomRecurrence_Ends_After" xml:space="preserve">
+    <value>After a number of times</value>
+  </data>
+  <data name="CustomRecurrence_Times" xml:space="preserve">
+    <value>times</value>
+  </data>
+  <data name="CustomRecurrence_Count_Name" xml:space="preserve">
+    <value>Number of times</value>
+  </data>
+  <data name="CustomRecurrence_Until_Name" xml:space="preserve">
+    <value>End date</value>
+  </data>
   <data name="ProOnlyFeatureDescription" xml:space="preserve">
     <value>This feature is part of Awaitick Pro.</value>
+  </data>
+  <data name="ProOnlyFeature_Recurrence" xml:space="preserve">
+    <value>Repeating events are part of Awaitick Pro. Set an event once and count down to it again every time it comes around.</value>
   </data>
 </root>

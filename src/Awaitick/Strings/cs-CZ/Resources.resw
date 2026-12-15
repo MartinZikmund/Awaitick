@@ -1086,7 +1086,82 @@
   <data name="Recurrence_Occurrence_Format" xml:space="preserve">
     <value>ddd d. M. yyyy</value>
   </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Opakování</value>
+  </data>
+  <data name="RepeatDescription" xml:space="preserve">
+    <value>Odpočítávejte znovu pokaždé, když událost nastane.</value>
+  </data>
+  <data name="Repeat_Upcoming" xml:space="preserve">
+    <value>Nejbližší termíny</value>
+  </data>
+  <data name="Repeat_EditCustom" xml:space="preserve">
+    <value>Upravit opakování</value>
+  </data>
+  <data name="Repeat_ProFeature" xml:space="preserve">
+    <value>Funkce Pro</value>
+  </data>
+  <data name="Repeat_MovingDate_Name" xml:space="preserve">
+    <value>Pohyblivý svátek</value>
+  </data>
+  <data name="CelebrationDuration" xml:space="preserve">
+    <value>Jak dlouho slavit</value>
+  </data>
+  <data name="CelebrationDurationDescription" xml:space="preserve">
+    <value>Potom se odpočet spustí znovu k dalšímu termínu.</value>
+  </data>
+  <data name="Celebration_CustomValue_Name" xml:space="preserve">
+    <value>Délka oslavy</value>
+  </data>
+  <data name="Celebration_CustomUnit_Name" xml:space="preserve">
+    <value>Jednotka délky oslavy</value>
+  </data>
+  <data name="CustomRecurrence_Title" xml:space="preserve">
+    <value>Vlastní opakování</value>
+  </data>
+  <data name="CustomRecurrence_Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="CustomRecurrence_RepeatEvery" xml:space="preserve">
+    <value>Opakovat po</value>
+  </data>
+  <data name="CustomRecurrence_Interval_Name" xml:space="preserve">
+    <value>Interval opakování</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Name" xml:space="preserve">
+    <value>Jednotka opakování</value>
+  </data>
+  <data name="CustomRecurrence_OnDays" xml:space="preserve">
+    <value>Ve dnech</value>
+  </data>
+  <data name="CustomRecurrence_Monthly_Name" xml:space="preserve">
+    <value>Den v měsíci</value>
+  </data>
+  <data name="CustomRecurrence_Ends" xml:space="preserve">
+    <value>Končí</value>
+  </data>
+  <data name="CustomRecurrence_Ends_Never" xml:space="preserve">
+    <value>Nikdy</value>
+  </data>
+  <data name="CustomRecurrence_Ends_OnDate" xml:space="preserve">
+    <value>Dne</value>
+  </data>
+  <data name="CustomRecurrence_Ends_After" xml:space="preserve">
+    <value>Po daném počtu opakování</value>
+  </data>
+  <data name="CustomRecurrence_Times" xml:space="preserve">
+    <value>opakováních</value>
+  </data>
+  <data name="CustomRecurrence_Count_Name" xml:space="preserve">
+    <value>Počet opakování</value>
+  </data>
+  <data name="CustomRecurrence_Until_Name" xml:space="preserve">
+    <value>Datum konce</value>
+  </data>
   <data name="ProOnlyFeatureDescription" xml:space="preserve">
     <value>Tato funkce je součástí Awaitick Pro.</value>
+  </data>
+  <data name="ProOnlyFeature_Recurrence" xml:space="preserve">
+    <value>Opakované události jsou součástí Awaitick Pro. Nastavte událost jednou a odpočítávejte ji znovu pokaždé, když nastane.</value>
   </data>
 </root>
