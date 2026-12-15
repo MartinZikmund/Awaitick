@@ -1086,4 +1086,7 @@
   <data name="Recurrence_Occurrence_Format" xml:space="preserve">
     <value>ddd, MMM d, yyyy</value>
   </data>
+  <data name="ProOnlyFeatureDescription" xml:space="preserve">
+    <value>This feature is part of Awaitick Pro.</value>
+  </data>
 </root>
