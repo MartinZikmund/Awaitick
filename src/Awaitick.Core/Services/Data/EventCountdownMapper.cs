@@ -28,7 +28,8 @@ internal static class EventCountdownMapper
 		Id = entity.Id,
 		Name = entity.Name,
 		CelebrationMessage = entity.CelebrationMessage,
-		TargetDateTime = entity.TargetDateTime,
+		// SQLite hands dates back in UTC; the app reads their date and time parts as local.
+		TargetDateTime = entity.TargetDateTime.ToLocalTime(),
 		BackgroundImageUri = string.IsNullOrEmpty(entity.BackgroundImageUri) ? null : new Uri(entity.BackgroundImageUri),
 		TextTheme = (TextTheme)entity.TextTheme,
 		BackgroundImageOpacity = entity.BackgroundImageOpacity,
