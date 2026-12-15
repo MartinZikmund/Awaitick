@@ -115,6 +115,17 @@ public class SqliteMigrationTests
 	}
 
 	[TestMethod]
+	public async Task DatesComeBackInLocalTime()
+	{
+		var service = await OpenAsync();
+
+		var future = (await service.GetCountdownAsync("future"))!;
+
+		Assert.AreEqual(TimeZoneInfo.Local.GetUtcOffset(future.TargetDateTime), future.TargetDateTime.Offset);
+		Assert.AreEqual(P(2030, 7, 1, 8, 0), future.TargetDateTime);
+	}
+
+	[TestMethod]
 	public async Task RecurrenceIsSavedNextToUntouchedRows()
 	{
 		var service = await OpenAsync();
