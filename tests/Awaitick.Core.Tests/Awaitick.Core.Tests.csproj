@@ -11,6 +11,11 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- The real strings, so tests check what users read. -->
+		<Content Include="..\..\src\Awaitick\Strings\**\*.resw" LinkBase="Strings" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<ProjectReference Include="..\..\src\Awaitick.Core\Awaitick.Core.csproj" />
 	</ItemGroup>
 </Project>
