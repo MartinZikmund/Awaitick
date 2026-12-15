@@ -10,7 +10,7 @@ Awaitick is a cross-platform event countdown application built with **Uno Platfo
 - Framework: Uno Platform with .NET 10.0
 - UI: XAML with WinUI controls
 - Architecture: MVVM using CommunityToolkit.Mvvm
-- Data Storage: File-based JSON serialization
+- Data Storage: SQLite (sqlite-net) in `awaitick.db`
 - Dependencies: Plugin.InAppBilling, CommunityToolkit.WinUI, MZikmund.Toolkit.WinUI
 
 ## Build and Development Commands
@@ -80,8 +80,9 @@ src/
 
 **Data Layer:**
 - `IDataService` interface abstracts data operations
-- `FileDataService` implementation stores events as JSON in `events.data`
-- Uses `System.Text.Json` with source-generated serialization context (`EventCountdownSerializerContext`)
+- `SqliteDataService` stores events in `awaitick.db` (table `EventCountdowns`); `FileDataService` (`events.data` JSON) is legacy and not registered
+- Schema changes go through `CreateTableAsync`, so new columns must be nullable; `SqliteMigrationTests` opens a database made by the shipped schema
+- SQLite returns dates in UTC; `EventCountdownMapper` hands them out in local time
 - Data initialized asynchronously during app startup (`Host.Services.GetRequiredService<IDataService>().InitializeAsync()`)
 - `ICountdownsDataService` provides higher-level countdown-specific operations
 
@@ -122,7 +123,7 @@ public partial class MyViewModel : ViewModelBase
 ```csharp
 // In App.xaml.cs ConfigureServices():
 services.AddScoped<MainViewModel>();           // ViewModels typically scoped
-services.AddSingleton<IDataService, FileDataService>();  // Data services singleton
+services.AddSingleton<IDataService, SqliteDataService>();  // Data services singleton
 services.AddTransient<CountdownEditorViewModel>();       // Editor can be transient
 ```
 
@@ -172,10 +173,22 @@ public override void ViewNavigatedTo(object? parameter)
 
 ## Testing
 
-Currently no automated tests exist in the codebase. When adding tests:
-- Target `Awaitick.Core` for unit testing ViewModels and services
-- Use mocking frameworks for service dependencies
-- Test cross-platform compatibility where applicable
+Unit tests live in `tests/Awaitick.Core.Tests` (MSTest on Microsoft.Testing.Platform) and target `Awaitick.Core` through its plain `net10.0` target framework.
+
+```bash
+dotnet test tests/Awaitick.Core.Tests/Awaitick.Core.Tests.csproj
+```
+
+- Tests read the real `Resources.resw` files (`ReswStringLocalizer`), so user-facing strings are checked in English and Czech
+- Hand-written fakes live in `tests/Awaitick.Core.Tests/Helpers`; keep UI-free logic in small classes so it can be tested without the app
+
+## Recurring events
+
+- An event repeats when it has a `Recurrence` rule and a `SeriesStart`; `TargetDateTime` is always the occurrence being counted down to
+- `RecurrenceCalculator` (pure; time zone and "now" passed in) works out occurrences; `CountdownRolloverService` moves `TargetDateTime` forward once the celebration (`CelebrationMinutes`) is over: at start-up, on the main page and live
+- Rules are stored as iCalendar `RRULE` text (`RecurrenceRuleSerializer`), calculated dates such as Easter as `X-AWAITICK-DATE`
+- Only the editor is Pro-gated; rollover and notifications never check the licence
+- Add strings to both languages with `perl tools/Add-ResourceStrings.pl <tsv>` (key, en-US, cs-CZ per line)
 
 ## Development Notes
 
