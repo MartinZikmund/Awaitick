@@ -8,6 +8,13 @@ namespace Awaitick.Core.Services.Recurrence;
 public sealed class RecurrenceCalculator
 {
 	// Keeps never-ending series from running into DateTime.MaxValue.
+	/// <summary>
+	/// Celebration length meaning "until the end of the day the event happens on".
+	/// </summary>
+	public const int RestOfDay = -1;
+
+	public const int DefaultCelebrationMinutes = 1440;
+
 	private const int MaxYear = 9000;
 
 	private readonly TimeZoneInfo _timeZone;
@@ -28,10 +35,99 @@ public sealed class RecurrenceCalculator
 	{
 		ArgumentNullException.ThrowIfNull(rule);
 
-		var localStart = TrimToMinutes(seriesStart.DateTime);
 		var skipBefore = GetSkipDate(from);
-		var index = 0;
 
+		foreach (var local in EnumerateBounded(rule, TrimToMinutes(seriesStart.DateTime)))
+		{
+			// Far from the window: not worth a time zone conversion.
+			if (local.Date < skipBefore)
+			{
+				continue;
+			}
+
+			var occurrence = ToDateTimeOffset(local);
+			if (occurrence >= from)
+			{
+				yield return occurrence;
+			}
+		}
+	}
+
+	/// <summary>
+	/// The occurrence the event should be showing at <paramref name="now"/>: the latest one while its celebration
+	/// lasts, otherwise the next one. A finished series stays on its last occurrence.
+	/// </summary>
+	public DateTimeOffset ResolveCurrent(RecurrenceRule rule, DateTimeOffset seriesStart, int? celebrationMinutes, DateTimeOffset now)
+	{
+		ArgumentNullException.ThrowIfNull(rule);
+
+		var localStart = TrimToMinutes(seriesStart.DateTime);
+		var skipBefore = GetSkipDate(now);
+		DateTime? previousLocal = null;
+		DateTimeOffset? next = null;
+
+		foreach (var local in EnumerateBounded(rule, localStart))
+		{
+			if (local.Date < skipBefore)
+			{
+				previousLocal = local;
+				continue;
+			}
+
+			var occurrence = ToDateTimeOffset(local);
+			if (occurrence > now)
+			{
+				next = occurrence;
+				break;
+			}
+
+			previousLocal = local;
+		}
+
+		if (previousLocal is null)
+		{
+			return next ?? ToDateTimeOffset(localStart);
+		}
+
+		var previous = ToDateTimeOffset(previousLocal.Value);
+		if (next is null)
+		{
+			return previous;
+		}
+
+		return now < Earlier(GetCelebrationLimit(previous, celebrationMinutes), next.Value) ? previous : next.Value;
+	}
+
+	/// <summary>
+	/// When the celebration of <paramref name="occurrence"/> ends and the countdown to the next one starts.
+	/// Null when nothing follows: the celebration then stays.
+	/// </summary>
+	public DateTimeOffset? GetCelebrationEnd(RecurrenceRule rule, DateTimeOffset seriesStart, int? celebrationMinutes, DateTimeOffset occurrence)
+	{
+		foreach (var next in GetOccurrences(rule, seriesStart, occurrence))
+		{
+			if (next > occurrence)
+			{
+				return Earlier(GetCelebrationLimit(occurrence, celebrationMinutes), next);
+			}
+		}
+
+		return null;
+	}
+
+	private DateTimeOffset GetCelebrationLimit(DateTimeOffset occurrence, int? celebrationMinutes) => celebrationMinutes switch
+	{
+		null => DateTimeOffset.MaxValue,
+		RestOfDay => ToDateTimeOffset(TimeZoneInfo.ConvertTime(occurrence, _timeZone).Date.AddDays(1)),
+		_ => occurrence.AddMinutes(Math.Max(0, celebrationMinutes.Value)),
+	};
+
+	private static DateTimeOffset Earlier(DateTimeOffset first, DateTimeOffset second) => first < second ? first : second;
+
+	// Local occurrences from the series start, with "after N times" and "until" applied.
+	private static IEnumerable<DateTime> EnumerateBounded(RecurrenceRule rule, DateTime localStart)
+	{
+		var index = 0;
 		foreach (var local in EnumerateLocal(rule, localStart))
 		{
 			index++;
@@ -45,17 +141,7 @@ public sealed class RecurrenceCalculator
 				yield break;
 			}
 
-			// Far from the window: not worth a time zone conversion.
-			if (local.Date < skipBefore)
-			{
-				continue;
-			}
-
-			var occurrence = ToDateTimeOffset(local);
-			if (occurrence >= from)
-			{
-				yield return occurrence;
-			}
+			yield return local;
 		}
 	}
 
