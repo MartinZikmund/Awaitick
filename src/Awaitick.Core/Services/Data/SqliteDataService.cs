@@ -35,23 +35,15 @@ public class SqliteDataService : IDataService
 	/// <summary>
 	/// Reads every countdown straight from a database file, for code that runs without the app (Android boot).
 	/// </summary>
-	public static async Task<List<EventCountdown>> ReadAllAsync(string databasePath)
+	public static List<EventCountdown> ReadAll(string databasePath)
 	{
 		if (!File.Exists(databasePath))
 		{
 			return new();
 		}
 
-		SQLiteAsyncConnection connection = new(databasePath, SQLiteOpenFlags.ReadOnly | SQLiteOpenFlags.FullMutex);
-		try
-		{
-			var entities = await connection.Table<EventCountdownEntity>().ToListAsync();
-			return entities.Select(EventCountdownMapper.ToModel).ToList();
-		}
-		finally
-		{
-			await connection.CloseAsync();
-		}
+		using SQLiteConnection connection = new(databasePath, SQLiteOpenFlags.ReadOnly);
+		return connection.Table<EventCountdownEntity>().ToList().Select(EventCountdownMapper.ToModel).ToList();
 	}
 
 	public async Task<List<EventCountdown>> GetCountdownsAsync()

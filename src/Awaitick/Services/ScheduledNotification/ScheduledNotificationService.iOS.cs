@@ -59,20 +59,24 @@ public class ScheduledNotificationService : IScheduledNotificationService
 
 	public void ScheduleCountdownNotification(EventCountdown eventCountdown)
 	{
-		var targetDate = eventCountdown.TargetDateTime;
-		if (targetDate <= DateTimeOffset.Now.AddSeconds(NotificationConstants.MinimumFutureSecondsForScheduling))
-		{
-			return;
-		}
-
-		if (_suppressedNotifications.Contains(eventCountdown.Id))
-		{
-			return;
-		}
-
 		// Remove any existing notification first
 		UnscheduleCountdownNotification(eventCountdown);
 
+		var times = NotificationOccurrencePlanner.GetTimes(eventCountdown);
+		for (var slot = 0; slot < times.Count; slot++)
+		{
+			// Suppression is for the occurrence on screen, not the ones after it.
+			if (slot == 0 && _suppressedNotifications.Contains(eventCountdown.Id))
+			{
+				continue;
+			}
+
+			ScheduleOccurrence(eventCountdown, times[slot], slot);
+		}
+	}
+
+	private void ScheduleOccurrence(EventCountdown eventCountdown, DateTimeOffset targetDate, int slot)
+	{
 		var content = new UNMutableNotificationContent
 		{
 			Title = eventCountdown.Name ?? "Countdown Complete",
@@ -98,7 +102,7 @@ public class ScheduledNotificationService : IScheduledNotificationService
 		};
 
 		var trigger = UNCalendarNotificationTrigger.CreateTrigger(dateComponents, false);
-		var request = UNNotificationRequest.FromIdentifier(eventCountdown.Id, content, trigger);
+		var request = UNNotificationRequest.FromIdentifier(NotificationConstants.GetSlotIdentifier(eventCountdown.Id, slot), content, trigger);
 
 		UNUserNotificationCenter.Current.AddNotificationRequest(request, error =>
 		{
@@ -111,12 +115,14 @@ public class ScheduledNotificationService : IScheduledNotificationService
 
 	public void UnscheduleCountdownNotification(EventCountdown eventCountdown)
 	{
-		UNUserNotificationCenter.Current.RemovePendingNotificationRequests(
-			new[] { eventCountdown.Id });
+		var identifiers = Enumerable.Range(0, NotificationConstants.RecurringLookAheadCount)
+			.Select(slot => NotificationConstants.GetSlotIdentifier(eventCountdown.Id, slot))
+			.ToArray();
+
+		UNUserNotificationCenter.Current.RemovePendingNotificationRequests(identifiers);
 
 		// Also remove any delivered notifications
-		UNUserNotificationCenter.Current.RemoveDeliveredNotifications(
-			new[] { eventCountdown.Id });
+		UNUserNotificationCenter.Current.RemoveDeliveredNotifications(identifiers);
 	}
 
 	public void SuppressCountdownNotification(EventCountdown eventCountdown)
@@ -176,13 +182,9 @@ public class ScheduledNotificationService : IScheduledNotificationService
 		}
 
 		// Schedule all future countdowns
-		var now = DateTimeOffset.Now;
 		foreach (var countdown in countdowns)
 		{
-			if (countdown.TargetDateTime > now)
-			{
-				ScheduleCountdownNotification(countdown);
-			}
+			ScheduleCountdownNotification(countdown);
 		}
 	}
 }

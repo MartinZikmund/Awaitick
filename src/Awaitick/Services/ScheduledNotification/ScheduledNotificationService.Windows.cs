@@ -24,32 +24,36 @@ public class ScheduledNotificationService : IScheduledNotificationService
 
 	public void ScheduleCountdownNotification(EventCountdown eventCountdown)
 	{
-		var timeUntilTarget = eventCountdown.TargetDateTime - DateTimeOffset.Now;
-		if (timeUntilTarget.TotalSeconds <= NotificationConstants.MinimumFutureSecondsForScheduling)
-		{
-			return;
-		}
-
 		try
 		{
 			// Remove any existing notification first
 			UnscheduleCountdownNotification(eventCountdown);
 
-			var isSuppressed = _suppressedNotifications.Contains(eventCountdown.Id);
-
-			// Build toast XML manually for WinUI 3
-			var toastXml = BuildToastXml(eventCountdown);
-
-			var notification = new ScheduledToastNotification(toastXml, eventCountdown.TargetDateTime)
+			var times = NotificationOccurrencePlanner.GetTimes(eventCountdown);
+			if (times.Count == 0)
 			{
-				Id = GenerateNotificationId(eventCountdown.Id),
-				Tag = "Countdown",
-				Group = eventCountdown.Id,
-				SuppressPopup = isSuppressed
-			};
+				return;
+			}
 
+			var isSuppressed = _suppressedNotifications.Contains(eventCountdown.Id);
 			var notifier = ToastNotificationManager.CreateToastNotifier();
-			notifier.AddToSchedule(notification);
+
+			for (var slot = 0; slot < times.Count; slot++)
+			{
+				// Build toast XML manually for WinUI 3
+				var toastXml = BuildToastXml(eventCountdown);
+
+				var notification = new ScheduledToastNotification(toastXml, times[slot])
+				{
+					Id = GenerateNotificationId(eventCountdown.Id, slot),
+					Tag = "Countdown",
+					Group = eventCountdown.Id,
+					// Suppression is for the occurrence on screen, not the ones after it.
+					SuppressPopup = isSuppressed && slot == 0
+				};
+
+				notifier.AddToSchedule(notification);
+			}
 		}
 		catch (Exception ex)
 		{
@@ -63,11 +67,10 @@ public class ScheduledNotificationService : IScheduledNotificationService
 		{
 			var notifier = ToastNotificationManager.CreateToastNotifier();
 			var scheduledNotifications = notifier.GetScheduledToastNotifications();
-			var notificationId = GenerateNotificationId(eventCountdown.Id);
 
 			foreach (var notification in scheduledNotifications)
 			{
-				if (notification.Id == notificationId || notification.Group == eventCountdown.Id)
+				if (notification.Group == eventCountdown.Id)
 				{
 					notifier.RemoveFromSchedule(notification);
 				}
@@ -153,10 +156,7 @@ public class ScheduledNotificationService : IScheduledNotificationService
 		// Schedule all future countdowns
 		foreach (var countdown in countdowns)
 		{
-			if (countdown.TargetDateTime > DateTimeOffset.Now)
-			{
-				ScheduleCountdownNotification(countdown);
-			}
+			ScheduleCountdownNotification(countdown);
 		}
 
 		return Task.CompletedTask;
@@ -203,6 +203,14 @@ public class ScheduledNotificationService : IScheduledNotificationService
 	/// Generates a notification ID from a countdown GUID.
 	/// Windows has a 15-character limit for notification IDs.
 	/// </summary>
+	private static string GenerateNotificationId(string countdownId, int slot)
+	{
+		var id = GenerateNotificationId(countdownId);
+
+		// Slot 0 keeps the id the app has always used; later occurrences swap the last character for their slot.
+		return slot == 0 ? id : id[..Math.Min(id.Length, NotificationConstants.MaxNotificationIdLength - 1)] + slot;
+	}
+
 	private static string GenerateNotificationId(string countdownId)
 	{
 		try

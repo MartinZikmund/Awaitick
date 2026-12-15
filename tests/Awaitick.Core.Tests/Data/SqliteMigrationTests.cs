@@ -153,17 +153,17 @@ public class SqliteMigrationTests
 		await OpenAsync();
 		SQLiteAsyncConnection.ResetPool();
 
-		var countdowns = await SqliteDataService.ReadAllAsync(_databasePath);
+		var countdowns = SqliteDataService.ReadAll(_databasePath);
 
 		Assert.AreEqual(2, countdowns.Count);
 	}
 
 	[TestMethod]
-	public async Task ReadAllOfMissingDatabaseIsEmpty()
+	public void ReadAllOfMissingDatabaseIsEmpty()
 	{
 		var missing = Path.Combine(Path.GetTempPath(), $"awaitick-missing-{Guid.NewGuid():N}.db");
 
-		Assert.AreEqual(0, (await SqliteDataService.ReadAllAsync(missing)).Count);
+		Assert.AreEqual(0, SqliteDataService.ReadAll(missing).Count);
 		Assert.IsFalse(File.Exists(missing));
 	}
 }
