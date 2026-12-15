@@ -1,7 +1,7 @@
 # Recurring events - design
 
 Date: 2026-12-14
-Status: awaiting approval
+Status: approved by Martin on 2026-12-15
 
 ## Intent
 
@@ -138,7 +138,7 @@ XAML follows the `winui-design` rules: `SettingsCard`/`SettingsExpander` like th
 
 Test-first for the engine and the rule text format: every frequency, intervals, month-end and leap-day clamping, daylight-saving transitions, Ends, each calculated date against known years, `ResolveCurrent` around the celebration window, and the app-not-opened-for-months case. Plus the migration test above, mapper round-trips and editor view-model tests for Pro gating and the summary.
 
-`main` has no test project. PR #497 adds `tests/Awaitick.Core.Tests` but sits in an unmerged stack. See open question 1.
+`main` has no test project. This branch adds a minimal `tests/Awaitick.Core.Tests`; it gets reconciled with the one in PR #497 later (Martin's decision).
 
 ## Calls made after the builder check (mine, not Martin's)
 
@@ -158,7 +158,7 @@ Test-first for the engine and the rule text format: every frequency, intervals, 
 - The notification look-ahead count and id scheme per platform.
 - Splitting the work into commits and, if it helps review, into a small stack (engine and data first, then UI, then notifications).
 
-## Open questions for Martin
+## Answered by Martin (2026-12-15)
 
-1. **Tests:** build on top of #497's test project (the feature then waits for, or stacks on, the template PRs #495-#497), or add a minimal test project in this feature's branch and reconcile later?
-2. **Orthodox Easter** and the country-specific days (Mother's Day, Father's Day, Thanksgiving) are in the first list. Trim or extend?
+- **Tests:** add a minimal test project on this branch; reconcile with #497 later.
+- **Moving dates:** the first-version list stays as written.
