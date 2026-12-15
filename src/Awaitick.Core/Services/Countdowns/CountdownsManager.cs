@@ -4,6 +4,7 @@ using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.EventCountdownManager;
+using Awaitick.Core.Services.Recurrence;
 using Awaitick.Core.ViewModels;
 using Awaitick.Services.Navigation;
 using Awaitick.Services.Store;
@@ -25,6 +26,7 @@ public class CountdownsManager : ICountdownsManager
 	private readonly IStoreService _storeService;
 	private readonly IMessenger _messenger;
 	private readonly IXamlRootProvider _xamlRootProvider;
+	private readonly ICountdownRolloverService _rolloverService;
 
 	public CountdownsManager(
 		IDialogService dialogService,
@@ -35,7 +37,8 @@ public class CountdownsManager : ICountdownsManager
 		IDataService dataService,
 		IStoreService storeService,
 		IMessenger messenger,
-		IXamlRootProvider xamlRootProvider)
+		IXamlRootProvider xamlRootProvider,
+		ICountdownRolloverService rolloverService)
 	{
 		_dialogService = dialogService;
 		_navigationService = navigationService;
@@ -46,6 +49,26 @@ public class CountdownsManager : ICountdownsManager
 		_storeService = storeService;
 		_messenger = messenger;
 		_xamlRootProvider = xamlRootProvider;
+		_rolloverService = rolloverService;
+	}
+
+	public DateTimeOffset? GetRolloverTime(EventCountdown countdown) => _rolloverService.GetRolloverTime(countdown);
+
+	public async Task RollOverAsync(CountdownViewModel countdown)
+	{
+		try
+		{
+			// The detail page listens to no update message, so refresh the caller's view model here.
+			if (await _rolloverService.RollOverAsync(countdown.Id) &&
+				await _dataService.GetCountdownAsync(countdown.Id) is { } fresh)
+			{
+				countdown.UpdateModel(fresh);
+			}
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to roll over countdown {CountdownId}.", countdown.Id);
+		}
 	}
 
 	public async Task<bool> DeleteAsync(CountdownViewModel countdown)
