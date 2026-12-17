@@ -5,6 +5,8 @@ using Awaitick.Core.Services.Display;
 using Awaitick.Core.Services.Settings;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Foundation;
@@ -21,32 +23,43 @@ public sealed partial class MovingPhoto : UserControl
 	private static readonly TimeSpan FadeDuration = TimeSpan.FromMilliseconds(500);
 	private const double GuessedAspect = 1.5;
 
+	// Tall enough for any photo from square to very wide, so previews decode once.
+	private const double PreviewDecodeAspect = 0.75;
+
 	private readonly Canvas _mover = new();
-	private readonly DispatcherQueueTimer _releaseTimer;
-	private Image _front = NewImage();
-	private Image _back = NewImage();
+	private readonly DispatcherQueueTimer _fadeTimer;
+	private readonly DispatcherQueueTimer _motionCheck;
+	private readonly UISettings _uiSettings = new();
+	private Layer _front = new();
+	private Layer _back = new();
 	private BitmapImage? _pending;
 	private Uri? _pendingSource;
 	private int _pendingHeight;
 	private bool _pendingFades;
 	private Uri? _shownSource;
-	private double _aspect = GuessedAspect;
+	private Uri? _failedSource;
 	private int _decodedHeight;
+	private bool _isFading;
 	private PhotoMovement? _runningMovement;
 	private bool _isPaused;
 	private XamlRoot? _xamlRoot;
+	private IAppPreferences? _preferences;
 
 	public MovingPhoto()
 	{
 		IsTabStop = false;
 		IsHitTestVisible = false;
-		_mover.Children.Add(_back);
-		_mover.Children.Add(_front);
+		_mover.Children.Add(_back.Image);
+		_mover.Children.Add(_front.Image);
 		Content = _mover;
-		_releaseTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
-		_releaseTimer.Interval = FadeDuration + TimeSpan.FromMilliseconds(100);
-		_releaseTimer.IsRepeating = false;
-		_releaseTimer.Tick += (_, _) => Hide(_back);
+		_fadeTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
+		_fadeTimer.IsRepeating = false;
+		_fadeTimer.Tick += (_, _) => OnFadeFinished();
+
+		// UISettings.AnimationsEnabledChanged is not raised in a desktop app, so the setting is checked now and then.
+		_motionCheck = DispatcherQueue.GetForCurrentThread().CreateTimer();
+		_motionCheck.Interval = TimeSpan.FromSeconds(2);
+		_motionCheck.Tick += (_, _) => UpdateMotion();
 		SizeChanged += OnSizeChanged;
 		Loaded += OnLoaded;
 		Unloaded += OnUnloaded;
@@ -59,7 +72,7 @@ public sealed partial class MovingPhoto : UserControl
 	}
 
 	public static DependencyProperty SourceProperty { get; } =
-		DependencyProperty.Register(nameof(Source), typeof(Uri), typeof(MovingPhoto), new PropertyMetadata(null, (d, _) => ((MovingPhoto)d).Load(fade: true)));
+		DependencyProperty.Register(nameof(Source), typeof(Uri), typeof(MovingPhoto), new PropertyMetadata(null, (d, _) => ((MovingPhoto)d).OnSourceChanged()));
 
 	/// <summary>
 	/// 0 shows the top of the photo, 1 the bottom; anything in between works.
@@ -91,19 +104,32 @@ public sealed partial class MovingPhoto : UserControl
 	public static DependencyProperty IsMovingProperty { get; } =
 		DependencyProperty.Register(nameof(IsMoving), typeof(bool), typeof(MovingPhoto), new PropertyMetadata(false, (d, _) => ((MovingPhoto)d).UpdateMotion()));
 
-	private static bool AnimationsEnabled => new UISettings().AnimationsEnabled;
+	/// <summary>
+	/// A small preview: never fades or moves, and is decoded once.
+	/// </summary>
+	public bool IsPreview { get; set; }
 
-	private static Image NewImage() => new() { Stretch = Stretch.Fill, Opacity = 0 };
+	private bool AnimationsEnabled => _uiSettings.AnimationsEnabled;
 
 	private void OnLoaded(object sender, RoutedEventArgs e)
 	{
-		_xamlRoot = XamlRoot;
-		if (_xamlRoot is not null)
+		if (!IsPreview)
 		{
-			_xamlRoot.Changed += OnXamlRootChanged;
+			_xamlRoot = XamlRoot;
+			if (_xamlRoot is not null)
+			{
+				_xamlRoot.Changed += OnXamlRootChanged;
+			}
+
+			_motionCheck.Start();
+			_preferences = IoC.GetService<IAppPreferences>();
+			if (_preferences is not null)
+			{
+				_preferences.MovingBackgroundsChanged += OnMovingBackgroundsChanged;
+			}
 		}
 
-		Load(fade: false);
+		LoadIfNeeded();
 		UpdateMotion();
 	}
 
@@ -115,14 +141,24 @@ public sealed partial class MovingPhoto : UserControl
 			_xamlRoot = null;
 		}
 
-		_releaseTimer.Stop();
+		_motionCheck.Stop();
+		if (_preferences is not null)
+		{
+			_preferences.MovingBackgroundsChanged -= OnMovingBackgroundsChanged;
+			_preferences = null;
+		}
+
+		_fadeTimer.Stop();
+		_isFading = false;
 		StopMotion();
 	}
+
+	private void OnMovingBackgroundsChanged(object? sender, EventArgs e) => DispatcherQueue.TryEnqueue(UpdateMotion);
 
 	private void OnXamlRootChanged(XamlRoot sender, XamlRootChangedEventArgs args)
 	{
 		UpdateMotion();
-		LoadSharperIfNeeded();
+		LoadIfNeeded();
 	}
 
 	private void OnSizeChanged(object sender, SizeChangedEventArgs e)
@@ -134,33 +170,72 @@ public sealed partial class MovingPhoto : UserControl
 		ElementCompositionPreview.GetElementVisual(_mover).CenterPoint =
 			new Vector3((float)(ActualWidth * motion.CenterX), (float)(ActualHeight / 2), 0);
 		Arrange();
-
-		if (_shownSource is null && _pending is null)
-		{
-			Load(fade: false);
-		}
-		else
-		{
-			LoadSharperIfNeeded();
-		}
+		LoadIfNeeded();
 	}
 
-	private int NeededHeight() => PhotoFrame.DecodeHeight(
-		_aspect,
+	private void OnSourceChanged()
+	{
+		CancelPending();
+		if (Source is null)
+		{
+			_shownSource = null;
+			FadeOut(_front, IsLoaded && !IsPreview && AnimationsEnabled);
+			UpdateMotion();
+			return;
+		}
+
+		LoadIfNeeded();
+	}
+
+	private int NeededHeight(double aspect) => PhotoFrame.DecodeHeight(
+		aspect,
 		ActualWidth,
 		ActualHeight,
 		XamlRoot?.RasterizationScale ?? 1,
 		PhotoFrame.GetMotion(Movement).Scale);
 
-	private void LoadSharperIfNeeded()
+	private void LoadIfNeeded()
 	{
-		if (_shownSource is not null && _pending is null && Source == _shownSource && PhotoFrame.NeedsSharper(_decodedHeight, NeededHeight()))
+		if (ActualWidth <= 0 || ActualHeight <= 0)
 		{
-			Load(fade: false);
+			return;
+		}
+
+		var state = new PhotoLoadState(
+			Source,
+			_shownSource,
+			_failedSource,
+			_pending is not null && _pendingSource == Source,
+			_isFading,
+			_decodedHeight,
+			IsPreview ? 0 : NeededHeight(_front.Aspect));
+
+		switch (PhotoLoads.Decide(state))
+		{
+			case PhotoLoad.New:
+				Load(Source!, NeededHeight(IsPreview ? PreviewDecodeAspect : GuessedAspect), fade: !IsPreview && _shownSource is not null && AnimationsEnabled);
+				break;
+			case PhotoLoad.Sharper:
+				Load(Source!, NeededHeight(_front.Aspect), fade: false);
+				break;
 		}
 	}
 
-	private void Load(bool fade)
+	private void Load(Uri source, int decodeHeight, bool fade)
+	{
+		CancelPending();
+		_pending = new BitmapImage { DecodePixelHeight = decodeHeight };
+		_pending.ImageOpened += OnImageOpened;
+		_pending.ImageFailed += OnImageFailed;
+		_pendingSource = source;
+		_pendingHeight = decodeHeight;
+		_pendingFades = fade;
+		Hide(_back);
+		_back.Image.Source = _pending;
+		_pending.UriSource = source;
+	}
+
+	private void CancelPending()
 	{
 		if (_pending is not null)
 		{
@@ -168,33 +243,6 @@ public sealed partial class MovingPhoto : UserControl
 			_pending.ImageFailed -= OnImageFailed;
 			_pending = null;
 		}
-
-		var source = Source;
-		if (source is null)
-		{
-			_shownSource = null;
-			_front.OpacityTransition = fade && AnimationsEnabled ? new ScalarTransition { Duration = FadeDuration } : null;
-			_front.Opacity = 0;
-			UpdateMotion();
-			return;
-		}
-
-		if (ActualWidth <= 0 || ActualHeight <= 0)
-		{
-			return;
-		}
-
-		var decodeHeight = NeededHeight();
-		_pending = new BitmapImage { DecodePixelHeight = decodeHeight };
-		_pending.ImageOpened += OnImageOpened;
-		_pending.ImageFailed += OnImageFailed;
-		_pendingSource = source;
-		_pendingHeight = decodeHeight;
-		_pendingFades = fade && source != _shownSource && AnimationsEnabled;
-		_releaseTimer.Stop();
-		Hide(_back);
-		_back.Source = _pending;
-		_pending.UriSource = source;
 	}
 
 	private void OnImageOpened(object sender, RoutedEventArgs e)
@@ -204,76 +252,94 @@ public sealed partial class MovingPhoto : UserControl
 			return;
 		}
 
-		opened.ImageOpened -= OnImageOpened;
-		opened.ImageFailed -= OnImageFailed;
-		if (opened.PixelWidth > 0 && opened.PixelHeight > 0)
-		{
-			_aspect = (double)opened.PixelWidth / opened.PixelHeight;
-		}
-
-		_pending = null;
+		CancelPending();
+		_back.Aspect = opened.PixelWidth > 0 && opened.PixelHeight > 0 ? (double)opened.PixelWidth / opened.PixelHeight : GuessedAspect;
 		_decodedHeight = _pendingHeight;
 		_shownSource = _pendingSource;
-		var fade = _pendingFades;
+		_failedSource = null;
 
 		// Both fade, as opacity is applied to each photo: a see-through photo would show the old one behind it.
 		(_front, _back) = (_back, _front);
-		Canvas.SetZIndex(_front, 1);
-		Canvas.SetZIndex(_back, 0);
+		Canvas.SetZIndex(_front.Image, 1);
+		Canvas.SetZIndex(_back.Image, 0);
 		Arrange();
-		foreach (var (image, opacity) in new[] { (_front, 1.0), (_back, 0.0) })
-		{
-			image.OpacityTransition = fade ? new ScalarTransition { Duration = FadeDuration } : null;
-			image.Opacity = opacity;
-		}
-
-		_releaseTimer.Interval = (fade ? FadeDuration : TimeSpan.Zero) + TimeSpan.FromMilliseconds(100);
-		_releaseTimer.Start();
+		_front.Image.OpacityTransition = _pendingFades ? new ScalarTransition { Duration = FadeDuration } : null;
+		_front.Image.Opacity = 1;
+		FadeOut(_back, _pendingFades);
 		UpdateMotion();
-		LoadSharperIfNeeded();
 	}
 
 	private void OnImageFailed(object sender, ExceptionRoutedEventArgs e)
 	{
-		if (sender == _pending && _pending is { } failed)
+		if (sender != _pending)
 		{
-			failed.ImageOpened -= OnImageOpened;
-			failed.ImageFailed -= OnImageFailed;
-			_pending = null;
-			if (_pendingSource != _shownSource)
-			{
-				_shownSource = null;
-				Hide(_front);
-				UpdateMotion();
-			}
+			return;
+		}
+
+		var fade = _pendingFades;
+		_failedSource = _pendingSource;
+		CancelPending();
+		if (_failedSource != _shownSource)
+		{
+			_shownSource = null;
+			FadeOut(_front, fade);
+			UpdateMotion();
 		}
 	}
 
-	private static void Hide(Image image)
+	// The faded layer is let go once the fade is over; only then may a sharper copy load.
+	private void FadeOut(Layer layer, bool fade)
 	{
-		image.OpacityTransition = null;
-		image.Opacity = 0;
-		image.Source = null;
+		layer.Image.OpacityTransition = fade ? new ScalarTransition { Duration = FadeDuration } : null;
+		layer.Image.Opacity = 0;
+		_isFading = fade;
+		_fadeTimer.Stop();
+		_fadeTimer.Interval = fade ? FadeDuration + TimeSpan.FromMilliseconds(100) : TimeSpan.Zero;
+		_fadeTimer.Start();
+	}
+
+	private void OnFadeFinished()
+	{
+		_isFading = false;
+		if (_back.Image.Opacity == 0)
+		{
+			Hide(_back);
+		}
+
+		if (_front.Image.Opacity == 0)
+		{
+			Hide(_front);
+		}
+
+		LoadIfNeeded();
+	}
+
+	private static void Hide(Layer layer)
+	{
+		layer.Image.OpacityTransition = null;
+		layer.Image.Opacity = 0;
+		layer.Image.Source = null;
 	}
 
 	private void Arrange()
 	{
-		foreach (var image in new[] { _front, _back })
+		foreach (var layer in new[] { _front, _back })
 		{
-			var placement = PhotoFrame.Place(_aspect, ActualWidth, ActualHeight, VerticalPosition);
-			image.Width = placement.Width;
-			image.Height = placement.Height;
-			Canvas.SetLeft(image, placement.Left);
-			Canvas.SetTop(image, placement.Top);
+			var placement = PhotoFrame.Place(layer.Aspect, ActualWidth, ActualHeight, VerticalPosition);
+			layer.Image.Width = placement.Width;
+			layer.Image.Height = placement.Height;
+			Canvas.SetLeft(layer.Image, placement.Left);
+			Canvas.SetTop(layer.Image, placement.Top);
 		}
 	}
 
 	private bool CanMove() =>
 		IsMoving
+		&& !IsPreview
 		&& Movement != PhotoMovement.Still
 		&& _shownSource is not null
 		&& IsLoaded
-		&& IoC.GetService<IAppPreferences>()?.MovingBackgrounds != false
+		&& _preferences?.MovingBackgrounds != false
 		&& AnimationsEnabled;
 
 	private void UpdateMotion()
@@ -336,5 +402,17 @@ public sealed partial class MovingPhoto : UserControl
 		visual.Scale = Vector3.One;
 		_runningMovement = null;
 		_isPaused = false;
+	}
+
+	/// <summary>
+	/// One of the two photos and the shape it really has.
+	/// </summary>
+	private sealed class Layer
+	{
+		public Layer() => AutomationProperties.SetAccessibilityView(Image, AccessibilityView.Raw);
+
+		public Image Image { get; } = new() { Stretch = Stretch.Fill, Opacity = 0 };
+
+		public double Aspect { get; set; } = GuessedAspect;
 	}
 }
