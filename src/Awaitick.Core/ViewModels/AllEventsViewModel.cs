@@ -22,7 +22,6 @@ public partial class AllEventsViewModel : PageViewModel
 	{
 		_home = home;
 		_messenger = messenger;
-		_home.PropertyChanged += OnHomePropertyChanged;
 	}
 
 	public ObservableCollection<CountdownViewModel> Events => _home.Events;
@@ -36,6 +35,12 @@ public partial class AllEventsViewModel : PageViewModel
 	public ICommand MoveEarlierCommand => _home.MoveEarlierCommand;
 
 	public ICommand MoveLaterCommand => _home.MoveLaterCommand;
+
+	public override void ViewNavigatedTo(object? parameter)
+	{
+		_home.PropertyChanged -= OnHomePropertyChanged;
+		_home.PropertyChanged += OnHomePropertyChanged;
+	}
 
 	public override void ViewNavigatedFrom() => _home.PropertyChanged -= OnHomePropertyChanged;
 
