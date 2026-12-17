@@ -53,4 +53,14 @@ public class DisplayKeysTests
 		Assert.AreEqual(CountdownLayout.BigNumber, countdown.Layout);
 		Assert.AreEqual(CountdownFont.Modern, countdown.Font);
 	}
+
+	[TestMethod]
+	public void NewEventsShowTheirPhotoAtFullStrength()
+	{
+		EventCountdown countdown = new() { BackgroundImageOpacity = 0.8 };
+
+		EventCountdown.ApplyNewEventLook(countdown);
+
+		Assert.AreEqual(1, countdown.BackgroundImageOpacity);
+	}
 }

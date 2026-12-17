@@ -24,6 +24,11 @@ public class EventPresetTests
 
 	[TestMethod]
 	[DynamicData(nameof(PresetKeys))]
+	public void PresetsShowTheirPhotoAtFullStrength(string key) =>
+		Assert.AreEqual(1, Preset(key).CreateCore("Name", "Message").BackgroundImageOpacity);
+
+	[TestMethod]
+	[DynamicData(nameof(PresetKeys))]
 	public void RepeatingPresetCountsDownToItsFirstOccurrence(string key)
 	{
 		var countdown = Preset(key).CreateCore("Name", "Message", repeating: true);
