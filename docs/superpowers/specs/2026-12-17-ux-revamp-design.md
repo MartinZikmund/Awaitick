@@ -71,14 +71,32 @@ One page with two modes. There is no separate page for an opened event.
 - Swiping follows the direction of the previews and dots: left and right when they are at the bottom, up and down when they are on the right side.
 - Arrow keys do the same, in all four directions. Selecting a preview jumps to it.
 - The dots are one button that brings the previews back, not one tiny target per event. With many events only some dots show at a time.
-- With one event there are no dots and nothing to swipe. The system's own edge-swipe back gesture wins over swiping events.
+- The system's own edge-swipe back gesture wins over swiping events.
 
 **Other rules**
 
 - Nothing fades while a button, preview or menu has keyboard or screen reader focus, or while a menu, dialog or drag is open.
 - The app opens on the first event in the current order, in previews mode. A notification or tile opens its event in dots mode. Coming back from another page keeps the event and the mode.
-- The very first launch still goes straight to the editor, as today. After that, no events means a photo, one friendly line and a **New event** button. While events load, show only the background, never the empty state (#408).
 - Right click / long press keeps today's menu: edit, share, duplicate, delete.
+
+### No events yet
+
+![No events yet](2026-12-17-ux-revamp/empty.jpg)
+
+- Same shape as the normal home page, so nothing jumps when the first event is added: a full-size photo, "What are you looking forward to?", one short line, and a large **Add your first event** button.
+- Where the previews would be there are ideas: Birthday, A trip, then the next few general and religious holidays from the presets, soonest first, with their real days left. The photo is the one of the soonest holiday, so it changes with the season.
+- Picking an idea opens the editor with it filled in. Birthday and A trip have no date yet, so the editor opens on **When**; Birthday repeats every year for Pro users, like the presets. Cancel comes back here.
+- Only Settings is at the top. Nothing fades, and the ideas do not turn into dots.
+- People see this after onboarding on the very first launch, instead of landing in an empty editor as today, and again whenever the last event is deleted.
+- While events load, show only the app background, never this page (#408).
+
+![No events yet at all sizes](2026-12-17-ux-revamp/sizes-empty.jpg)
+
+### One event
+
+- No previews, no dots, no swiping, and no All events or Sort buttons. The event has the page to itself, with New event, Settings and its own buttons.
+- Buttons fade after 3 seconds or a tap, and come back the same way as in dots mode.
+- Previews appear as soon as there is a second event. Deleting back to one removes them.
 
 ### All events
 
@@ -241,6 +259,7 @@ Exact spacing, timings and easing, how movement and effects are drawn, which bun
 - One-off events celebrate for 24 hours, then quietly show how long ago they were.
 - A notification or tile opens that event in dots mode.
 - All six fonts are free; only layouts are split between free and Pro.
+- The first launch shows the welcome page instead of jumping into the editor.
 - Home fades after 8 seconds in previews mode and 3 seconds in dots mode.
 - Dragging while sorted by date or name switches to My order.
 - Sleeps counts nights.
