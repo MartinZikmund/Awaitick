@@ -162,3 +162,14 @@ Test-first for the engine and the rule text format: every frequency, intervals, 
 
 - **Tests:** add a minimal test project on this branch; reconcile with #497 later.
 - **Moving dates:** the first-version list stays as written.
+
+## What changed while building (2026-12-15)
+
+- **Series start is a wall-clock value in storage.** SQLite returns `DateTimeOffset` in UTC, so the `SeriesStart` column is a `DateTime` (date and time only). The model keeps a `DateTimeOffset` built with the device's current offset.
+- **"Third Friday" lives on the rule** (`WeekdayOrdinal`, stored as `BYDAY=3FR`) instead of being derived from the series start.
+- **Changing only the time keeps the series' first day** (so "day 31" stays 31 and "after N times" keeps counting); changing the date or the pattern restarts the series.
+- **Celebration lengths as long as the shortest gap between occurrences are not offered**; the length an event was saved with is never changed by opening it.
+- **Summary dates follow the culture** ("December 24" in en-US).
+- **The Pro gate shows the existing Awaitick Pro dialog** rather than navigating to the Get Pro page. Without Pro, an existing repeating event can be switched off and back to what it was, nothing else.
+- **Android boot** reschedules only when the notifications switch is on, through a small copy of the switch the receiver can read without starting the app.
+- **Found and fixed on the way:** edit shifted an event's time by the UTC offset; preset dates across a daylight-saving change were an hour off; the Pro dialog showed a missing-string placeholder.
