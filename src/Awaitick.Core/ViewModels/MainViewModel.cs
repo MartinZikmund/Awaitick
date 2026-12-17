@@ -153,10 +153,10 @@ public partial class MainViewModel : PageViewModel
 			Events.Move(index, target);
 		}
 
-		var models = Events.Select(e => e.Model).ToArray();
-		for (var position = 0; position < models.Length; position++)
+		var ids = Events.Select(e => e.Id).ToList();
+		for (var position = 0; position < Events.Count; position++)
 		{
-			models[position].MyOrder = position;
+			Events[position].Model.MyOrder = position;
 		}
 
 		SaveSort(new EventSort(EventSortKey.MyOrder, false));
@@ -165,8 +165,8 @@ public partial class MainViewModel : PageViewModel
 
 		try
 		{
-			// Only the order changes, so notifications and tiles stay as they are.
-			await _dataService.UpdateCountdownsAsync(models);
+			// Only the order is written: an edit or a rollover saved meanwhile stays, and notifications stay as they are.
+			await _dataService.UpdateMyOrderAsync(ids);
 		}
 		catch (Exception ex)
 		{
@@ -225,7 +225,7 @@ public partial class MainViewModel : PageViewModel
 	{
 		var existing = Events.ToDictionary(e => e.Id);
 		var ordered = EventSorter.Sort(models, Sort, _timeProvider.GetLocalNow(), CultureInfo.CurrentCulture)
-			.Select(model => existing.TryGetValue(model.Id, out var known) ? known : new CountdownViewModel(model, _countdownsManager))
+			.Select(model => existing.TryGetValue(model.Id, out var known) ? Refreshed(known, model) : new CountdownViewModel(model, _countdownsManager))
 			.ToList();
 
 		for (var index = 0; index < ordered.Count; index++)
@@ -253,6 +253,16 @@ public partial class MainViewModel : PageViewModel
 		OnPropertyChanged(nameof(IsEmpty));
 		RefreshMoveCommands();
 		ShowCurrent();
+	}
+
+	private static CountdownViewModel Refreshed(CountdownViewModel countdown, EventCountdown model)
+	{
+		if (!ReferenceEquals(countdown.Model, model))
+		{
+			countdown.UpdateModel(model);
+		}
+
+		return countdown;
 	}
 
 	private void ShowCurrent()

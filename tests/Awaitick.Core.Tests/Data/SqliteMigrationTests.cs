@@ -146,6 +146,22 @@ public class SqliteMigrationTests
 	}
 
 	[TestMethod]
+	public async Task SavingTheOrderLeavesTheRestOfTheRowAlone()
+	{
+		var service = await OpenAsync();
+		var edited = (await service.GetCountdownAsync("past"))!;
+		edited.Name = "Apollo";
+		await service.UpdateCountdownAsync(edited);
+
+		await service.UpdateMyOrderAsync(["future", "past"]);
+
+		var past = (await service.GetCountdownAsync("past"))!;
+		Assert.AreEqual("Apollo", past.Name);
+		Assert.AreEqual(1, past.MyOrder);
+		Assert.AreEqual(0, (await service.GetCountdownAsync("future"))!.MyOrder);
+	}
+
+	[TestMethod]
 	public async Task DatesComeBackInLocalTime()
 	{
 		var service = await OpenAsync();

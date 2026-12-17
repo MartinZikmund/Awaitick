@@ -447,6 +447,8 @@ public class MainViewModelTests
 
 		public Task UpdateCountdownsAsync(params EventCountdown[] eventCountdowns) => inner.UpdateCountdownsAsync(eventCountdowns);
 
+		public Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder) => inner.UpdateMyOrderAsync(idsInOrder);
+
 		public Task DeleteCountdownAsync(string id) => inner.DeleteCountdownAsync(id);
 
 		public Task AddCountdownAsync(EventCountdown eventCountdown) => inner.AddCountdownAsync(eventCountdown);

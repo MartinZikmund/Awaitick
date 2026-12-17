@@ -89,6 +89,19 @@ public class FileDataService : IDataService
 		await SaveDataAsync();
 	}
 
+	public async Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder)
+	{
+		for (var position = 0; position < idsInOrder.Count; position++)
+		{
+			if (_eventCountdowns.FirstOrDefault(c => c.Id == idsInOrder[position]) is { } countdown)
+			{
+				countdown.MyOrder = position;
+			}
+		}
+
+		await SaveDataAsync();
+	}
+
 	public async Task DeleteCountdownAsync(string id)
 	{
 		var selectedCountdown =

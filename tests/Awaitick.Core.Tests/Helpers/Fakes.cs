@@ -50,6 +50,19 @@ internal sealed class InMemoryDataService : IDataService
 		}
 	}
 
+	public Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder)
+	{
+		for (var position = 0; position < idsInOrder.Count; position++)
+		{
+			if (_countdowns.TryGetValue(idsInOrder[position], out var countdown))
+			{
+				countdown.MyOrder = position;
+			}
+		}
+
+		return Task.CompletedTask;
+	}
+
 	public Task DeleteCountdownAsync(string id)
 	{
 		_countdowns.Remove(id);
