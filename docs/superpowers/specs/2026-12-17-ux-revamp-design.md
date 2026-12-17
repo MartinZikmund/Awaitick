@@ -144,10 +144,57 @@ One page with two modes. There is no separate page for an opened event.
 - Effects per event: Confetti (default), Fireworks, Snow, Nothing. While an event celebrates, the effect plays for about 10 seconds when the event is shown, and again from a **Celebrate again** button (a tap already switches modes).
 - If the app is open at zero, the change happens live.
 
-### New event, settings, onboarding, Pro page
+### The other pages
 
-- **New event:** a gallery of preset photos plus "Your own event", leading into the editor on the photo. The free limit of 3 events stays.
-- **Settings, onboarding, Pro page:** same steps and options as today, in the new look. Settings gets **Moving backgrounds**. The Pro page lists the extra layouts.
+Martin, 2026-12-17: "Make sure all the other areas of the app are properly redesigned and overhauled", then approved the mockup below.
+
+![The other pages](2026-12-17-ux-revamp/other-pages.jpg)
+
+**New event**
+
+- First a wide **Your own event** tile ("Start with a name and a date"), then **Birthday** and **A trip**.
+- Then **Coming up**: every preset as a photo tile with its real days left, soonest first, with a filter: All, Holidays, National days.
+- Picking anything opens the editor on the photo, filled in. The free limit of 3 events stays.
+
+**First start** (three steps, full-size photos, dots, Skip on the first two)
+
+1. "Good things are coming." / "Awaitick counts down to everything you're looking forward to." / **Get started**
+2. "What's coming up for you?" / "Pick up to three to start with. You can change everything later." Presets as tiles with days left, soonest first; picked ones get a check mark and the photo behind follows the last pick. **Continue** (with the number picked) and "Your own events come right after". At three: "That's three, the free limit", and more cannot be picked.
+3. "Shall we tell you when it's time?" / "One notification when an event arrives. Nothing else, promise." **Yes, tell me** asks the system for permission where needed and switches notifications on; **Not now** switches them off (Settings can switch them on later).
+
+- Skip leaves notifications as they are today (on, with permission asked when the first event is saved).
+- It ends on the home page: with the picked events, or on the welcome page when none were picked.
+- Today's first start lets people add more than three events without Pro; that hole closes.
+
+**Get Pro**
+
+- The event that was showing (or Christmas when there is none) at full size, drawn in a Pro layout. Cards, Rings and Sleeps take turns every 3.5 seconds until one is chosen by hand; no turns when animations are off.
+- Beside it: "Awaitick Pro", "More room for good things", and four reasons:
+
+| | |
+| :-- | :-- |
+| As many events as you like | Free has room for 3 |
+| Events that repeat | Birthdays, Christmas, every Friday, even Easter |
+| All six layouts | Cards, Rings and Sleeps join in |
+| Your own photos | Put your people and places behind the numbers |
+
+- One button, always in view: **Get Pro for {price}** (just "Get Pro" until the price is known), and "One-time purchase. Yours forever."
+- After buying: confetti and "Thank you! Awaitick Pro is yours.", then back to where the person came from. With Pro already: the same page says thank you and has no button.
+- "No ads" is gone from the page and its texts: the app has no ads.
+
+**Settings**
+
+- At the top a banner to Awaitick Pro on the current event's photo ("Repeating events, all layouts, your own photos" / **See what's inside**); with Pro a quiet thank-you line instead.
+- **Look:** Theme as three pictures (System, Light, Dark); Moving backgrounds ("Photos drift slowly behind your countdowns").
+- **When it matters:** Notifications ("One when an event arrives"); Keep the screen on ("While Awaitick is open").
+- **Awaitick:** Rate Awaitick ("It helps more than you'd think"); Send feedback ("Ideas, bugs, kind words"); Credits and licences ("Photos and fonts by generous people"); the version below.
+- Content is at most 760 wide. Debug builds keep their developer tools at the end.
+
+**Credits and licences** (new page): where each photo comes from, and each bundled font with its authors and licence text.
+
+**Pro hint** (when a free user touches a Pro feature): a small live picture of the feature, one sentence, **See Awaitick Pro** and **Not now**. The other dialogs (delete, discard changes, custom repeat, colour, notification permission) keep their job and get checked for wording, themes and high contrast.
+
+Every page here follows the same rules as the rest: all nine sizes, three themes, keyboard and screen reader, English and Czech.
 
 ## Layouts
 
@@ -261,6 +308,7 @@ Exact spacing, timings and easing, how movement and effects are drawn, which bun
 - One-off events celebrate for 24 hours, then quietly show how long ago they were.
 - A notification or tile opens that event in dots mode.
 - All six fonts are free; only layouts are split between free and Pro.
+- Czech addresses people formally throughout ("vyspíte"), as the app already does.
 - The first launch shows the welcome page instead of jumping into the editor.
 - Home fades after 8 seconds in previews mode and 3 seconds in dots mode.
 - Dragging while sorted by date or name switches to My order.
