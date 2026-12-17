@@ -1,11 +1,13 @@
 using Awaitick.Core.Models;
 using Awaitick.Core.Services.Settings;
+using MZikmund.Toolkit.WinUI.Infrastructure;
 
 namespace Awaitick.Core.Services.ScheduledNotification;
 
 /// <summary>
 /// Silences the notification of the event on screen, and only that one.
 /// An event has to stay on screen for a second first, so swiping past it silences nothing.
+/// Call it from the UI thread: the delayed work is posted back to it, as the platform services are not thread-safe.
 /// </summary>
 public class ShownEventNotifications
 {
@@ -14,10 +16,10 @@ public class ShownEventNotifications
 	private readonly IScheduledNotificationService _notificationService;
 	private readonly IAppPreferences _appPreferences;
 	private readonly TimeProvider _timeProvider;
-	private readonly object _gate = new();
 
 	private EventCountdown? _shown;
 	private EventCountdown? _silenced;
+	private SynchronizationContext? _context;
 	private bool _windowActive = true;
 	private ITimer? _timer;
 	private int _generation;
@@ -34,30 +36,26 @@ public class ShownEventNotifications
 
 	public void Show(EventCountdown? eventCountdown)
 	{
-		lock (_gate)
+		_context = SynchronizationContext.Current ?? _context;
+		if (_shown?.Id == eventCountdown?.Id)
 		{
-			if (_shown?.Id == eventCountdown?.Id)
-			{
-				return;
-			}
-
-			_shown = eventCountdown;
-			Update();
+			return;
 		}
+
+		_shown = eventCountdown;
+		Update();
 	}
 
 	public void SetWindowActive(bool isActive)
 	{
-		lock (_gate)
+		_context = SynchronizationContext.Current ?? _context;
+		if (_windowActive == isActive)
 		{
-			if (_windowActive == isActive)
-			{
-				return;
-			}
-
-			_windowActive = isActive;
-			Update();
+			return;
 		}
+
+		_windowActive = isActive;
+		Update();
 	}
 
 	private EventCountdown? Target => _windowActive ? _shown : null;
@@ -75,32 +73,41 @@ public class ShownEventNotifications
 
 		if (Target is not null && _silenced is null)
 		{
-			_timer = _timeProvider.CreateTimer(_ => Apply(generation), null, _wait, Timeout.InfiniteTimeSpan);
+			_timer = _timeProvider.CreateTimer(_ => Post(generation), null, _wait, Timeout.InfiniteTimeSpan);
+		}
+	}
+
+	private void Post(int generation)
+	{
+		if (_context is null)
+		{
+			Apply(generation);
+		}
+		else
+		{
+			_context.Post(_ => Apply(generation), null);
 		}
 	}
 
 	private void Apply(int generation)
 	{
-		lock (_gate)
+		var target = Target;
+		if (generation != _generation || target is null || _silenced is not null)
 		{
-			var target = Target;
-			if (generation != _generation || target is null || _silenced is not null)
-			{
-				return;
-			}
+			return;
+		}
 
-			try
+		try
+		{
+			if (_appPreferences.NotificationsEnabled && _notificationService.HasPermission)
 			{
-				if (_appPreferences.NotificationsEnabled && _notificationService.HasPermission)
-				{
-					_notificationService.SuppressCountdownNotification(target);
-					_silenced = target;
-				}
+				_notificationService.SuppressCountdownNotification(target);
+				_silenced = target;
 			}
-			catch
-			{
-				// A failed silencing is not worth crashing a timer thread for.
-			}
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to silence the notification of {CountdownId}.", target.Id);
 		}
 	}
 
@@ -112,9 +119,9 @@ public class ShownEventNotifications
 		{
 			_notificationService.UnSuppressAllCountdownNotifications();
 		}
-		catch
+		catch (Exception ex)
 		{
-			// Nothing more to do; the toast stays silenced until the next release.
+			this.Log().LogError(ex, "Failed to release silenced notifications.");
 		}
 	}
 }
