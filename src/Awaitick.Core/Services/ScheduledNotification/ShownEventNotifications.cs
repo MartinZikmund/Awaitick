@@ -39,6 +39,8 @@ public class ShownEventNotifications
 		_context = SynchronizationContext.Current ?? _context;
 		if (_shown?.Id == eventCountdown?.Id)
 		{
+			// The same event after an edit or a rollover: keep its fresh dates for silencing.
+			_shown = eventCountdown;
 			return;
 		}
 
