@@ -144,6 +144,20 @@ public class ShownEventNotificationsTests
 	}
 
 	[TestMethod]
+	public void ASilencedEventIsSilencedAgainAfterItsDateChanged()
+	{
+		_shown.Show(Event("a"));
+		_time.Advance(_wait);
+		EventCountdown rolledOver = new() { Id = "a", TargetDateTime = new DateTimeOffset(2027, 12, 25, 0, 0, 0, TimeSpan.Zero) };
+
+		_shown.Show(rolledOver);
+		_time.Advance(_wait);
+
+		CollectionAssert.AreEqual(new[] { "suppress a", "suppress a" }, _service.Calls);
+		Assert.AreSame(rolledOver, _service.LastSuppressed);
+	}
+
+	[TestMethod]
 	public void SwitchingNotificationsOffMeanwhileSchedulesNothing()
 	{
 		_shown.Show(Event("a"));
