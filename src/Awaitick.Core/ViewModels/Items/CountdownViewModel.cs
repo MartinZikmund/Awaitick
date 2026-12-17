@@ -18,6 +18,7 @@ public partial class CountdownViewModel : ObservableObject
 	private DateTimeOffset? _rolloverAt;
 	private int _cachedSleeps;
 	private int _cachedDaysAgo;
+	private DateTimeOffset _celebrationEnd;
 	private CelebrationInfo _celebration = CelebrationInfo.NotYet;
 
 	public CountdownViewModel(EventCountdown eventCountdown, ICountdownsManager? countdownsManager)
@@ -29,6 +30,7 @@ public partial class CountdownViewModel : ObservableObject
 		_cachedTimeLeft = _eventCountdown.TargetDateTime - now;
 		_cachedHasFinished = _eventCountdown.TargetDateTime < now;
 		_rolloverAt = _countdownsManager?.GetRolloverTime(_eventCountdown);
+		_celebrationEnd = CelebrationClock.GetEnd(_eventCountdown);
 		ReadClock(now);
 	}
 
@@ -124,6 +126,7 @@ public partial class CountdownViewModel : ObservableObject
 
 	public void RefreshFromModel()
 	{
+		_celebrationEnd = CelebrationClock.GetEnd(_eventCountdown);
 		OnPropertyChanged(nameof(Name));
 		OnPropertyChanged(nameof(BackgroundImageUri));
 		OnPropertyChanged(nameof(BackgroundImageOpacity));
@@ -224,7 +227,7 @@ public partial class CountdownViewModel : ObservableObject
 	private void ReadClock(DateTimeOffset now)
 	{
 		_cachedSleeps = SleepCounter.Count(now, _eventCountdown.TargetDateTime, TimeZoneInfo.Local);
-		_celebration = CelebrationClock.Get(_eventCountdown, now);
+		_celebration = CelebrationClock.Get(_eventCountdown.TargetDateTime, _celebrationEnd, now);
 		_cachedDaysAgo = _celebration.HasArrived ? SleepCounter.Count(_eventCountdown.TargetDateTime, now, TimeZoneInfo.Local) : 0;
 	}
 }

@@ -1222,7 +1222,7 @@
     <value>{0} days ago</value>
   </data>
   <data name="Celebration_Caption_Repeating" xml:space="preserve">
-    <value>Celebrating until {0}, then counting down again</value>
+    <value>Celebrating until {0}, {1}, then counting down again</value>
   </data>
   <data name="Spoken_Days_One" xml:space="preserve">
     <value>1 day</value>

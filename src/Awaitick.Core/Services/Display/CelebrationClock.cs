@@ -13,22 +13,23 @@ public static class CelebrationClock
 	public static readonly TimeSpan OneOffDuration = TimeSpan.FromHours(24);
 
 	/// <summary>
-	/// Repeating events celebrate as long as the rollover service waits; one-offs, and the last date of a series, for 24 hours.
+	/// When the celebration ends. Repeating events use the rollover rule; one-offs, and the last date of a series, last 24 hours.
+	/// Walks the series, so work it out once and keep it.
 	/// </summary>
-	public static CelebrationInfo Get(EventCountdown countdown, DateTimeOffset now, TimeZoneInfo? zone = null)
+	public static DateTimeOffset GetEnd(EventCountdown countdown, TimeZoneInfo? zone = null)
 	{
 		ArgumentNullException.ThrowIfNull(countdown);
 
-		var target = countdown.TargetDateTime;
-		if (now < target)
-		{
-			return CelebrationInfo.NotYet;
-		}
-
 		DateTimeOffset? repeatingEnd = countdown is { Recurrence: { } rule, SeriesStart: { } seriesStart }
-			? new RecurrenceCalculator(zone ?? TimeZoneInfo.Local).GetCelebrationEnd(rule, seriesStart, countdown.CelebrationMinutes, target)
+			? new RecurrenceCalculator(zone ?? TimeZoneInfo.Local).GetCelebrationEnd(rule, seriesStart, countdown.CelebrationMinutes, countdown.TargetDateTime)
 			: null;
-		var until = repeatingEnd ?? target + OneOffDuration;
-		return new(true, now < until, until, now - target);
+		return repeatingEnd ?? countdown.TargetDateTime + OneOffDuration;
 	}
+
+	public static CelebrationInfo Get(EventCountdown countdown, DateTimeOffset now, TimeZoneInfo? zone = null) =>
+		Get(countdown.TargetDateTime, GetEnd(countdown, zone), now);
+
+	/// <param name="until">From <see cref="GetEnd"/>.</param>
+	public static CelebrationInfo Get(DateTimeOffset target, DateTimeOffset until, DateTimeOffset now) =>
+		now < target ? CelebrationInfo.NotYet : new(true, now < until, until, now - target);
 }

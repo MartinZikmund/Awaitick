@@ -34,7 +34,7 @@ public sealed class CelebrationCaptionFormatter
 		{
 			{ HasArrived: false } => null,
 			{ IsCelebrating: true, Until: { } until } when isRecurring =>
-				DisplayText.Get(_localizer, culture, "Celebration_Caption_Repeating", until.ToLocalTime().ToString("f", culture)),
+				DisplayText.Get(_localizer, culture, "Celebration_Caption_Repeating", until.ToLocalTime().ToString("M", culture), until.ToLocalTime().ToString("t", culture)),
 			{ IsCelebrating: true } => null,
 			_ => _timeAgo.Format(TimeSpan.FromDays(daysAgo)),
 		};

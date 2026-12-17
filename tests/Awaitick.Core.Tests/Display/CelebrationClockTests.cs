@@ -1,5 +1,9 @@
 using Awaitick.Core.Models;
 using Awaitick.Core.Services.Display;
+using Awaitick.Core.Services.Recurrence;
+using Awaitick.Core.Tests.Helpers;
+using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Extensions.Logging.Abstractions;
 using static Awaitick.Core.Tests.Helpers.TestTime;
 
 namespace Awaitick.Core.Tests.Display;
@@ -84,5 +88,23 @@ public class CelebrationClockTests
 		Assert.IsTrue(during.IsCelebrating);
 		Assert.AreEqual(last.AddHours(24), during.Until);
 		Assert.IsFalse(after.IsCelebrating);
+	}
+
+	[TestMethod]
+	[DataRow("FREQ=DAILY", 120)]
+	[DataRow("FREQ=DAILY", null)]
+	[DataRow("FREQ=DAILY", RecurrenceCalculator.RestOfDay)]
+	[DataRow("FREQ=DAILY;COUNT=1", 60)]
+	public void EndsWhenTheRolloverServiceMovesOn(string rule, int? celebrationMinutes)
+	{
+		var countdown = Repeating(rule, celebrationMinutes, _target);
+		InMemoryDataService data = new(countdown);
+		CountdownRolloverService service = new(
+			data, new RecordingCountdownsDataService(data), new RecurrenceCalculator(Prague), new WeakReferenceMessenger(),
+			new FixedTimeProvider(_target, Prague), NullLogger<CountdownRolloverService>.Instance);
+
+		var info = CelebrationClock.Get(countdown, _target.AddMinutes(1), Prague);
+
+		Assert.AreEqual(service.GetRolloverTime(countdown) ?? _target.AddHours(24), info.Until);
 	}
 }

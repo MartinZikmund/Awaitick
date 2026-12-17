@@ -1222,7 +1222,7 @@
     <value>před {0} dny</value>
   </data>
   <data name="Celebration_Caption_Repeating" xml:space="preserve">
-    <value>Slaví se do {0}, pak odpočet začne znovu</value>
+    <value>Slavíme do {0} {1}, pak odpočet začne znovu</value>
   </data>
   <data name="Spoken_Days_One" xml:space="preserve">
     <value>1 den</value>
@@ -1246,7 +1246,7 @@
     <value>méně než hodina</value>
   </data>
   <data name="Spoken_Summary" xml:space="preserve">
-    <value>{0}, zbývá {1}, {2}</value>
+    <value>{0}, ještě {1}, {2}</value>
   </data>
   <data name="Spoken_Summary_Arrived" xml:space="preserve">
     <value>{0}, už je tu, {1}</value>

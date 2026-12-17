@@ -41,4 +41,31 @@ public class SleepsTextTests
 		Assert.AreEqual(english, Ago("en-US", TimeSpan.FromDays(days)));
 		Assert.AreEqual(czech, Ago("cs-CZ", TimeSpan.FromDays(days)));
 	}
+
+	private static DateTimeOffset LocalTime(int month, int day, int hour, int minute) =>
+		new(new DateTime(2026, month, day, hour, minute, 0), TimeZoneInfo.Local.GetUtcOffset(new DateTime(2026, month, day, hour, minute, 0)));
+
+	[TestMethod]
+	[DataRow("en-US", "Celebrating until December 26, 9:42 AM, then counting down again")]
+	[DataRow("cs-CZ", "Slavíme do 26. prosince 9:42, pak odpočet začne znovu")]
+	public void NamesTheEndOfARepeatingCelebrationWithoutWeekday(string culture, string expected)
+	{
+		var info = new CelebrationInfo(true, true, LocalTime(12, 26, 9, 42), TimeSpan.FromHours(1));
+		CelebrationCaptionFormatter formatter = new(
+			new ReswStringLocalizer(culture), new TimeAgoFormatter(new ReswStringLocalizer(culture), CultureInfo.GetCultureInfo(culture)), CultureInfo.GetCultureInfo(culture));
+
+		Assert.AreEqual(expected, formatter.Format(info, true, 0));
+	}
+
+	[TestMethod]
+	[DataRow("en-US", "Christmas, 3 days, 7 hours left, ")]
+	[DataRow("cs-CZ", "Vánoce, ještě 3 dny, 7 hodin, ")]
+	public void SpeaksDaysAndHoursWithoutVerbAgreement(string culture, string expectedStart)
+	{
+		SpokenSummaryFormatter formatter = new(new ReswStringLocalizer(culture), CultureInfo.GetCultureInfo(culture));
+
+		var text = formatter.Format(culture == "cs-CZ" ? "Vánoce" : "Christmas", new TimeSpan(3, 7, 20, 5), LocalTime(12, 25, 9, 0));
+
+		Assert.IsTrue(text.StartsWith(expectedStart), text);
+	}
 }
