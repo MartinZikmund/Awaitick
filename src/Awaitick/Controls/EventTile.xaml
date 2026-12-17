@@ -14,6 +14,7 @@
         <Border Background="{x:Bind local:EventTile.Fill(Countdown.BackgroundColor), Mode=OneWay}" />
         <local:MovingPhoto
             x:Name="Photo"
+            IsPreview="True"
             Opacity="{x:Bind Countdown.BackgroundImageOpacity, Mode=OneWay}"
             Source="{x:Bind Countdown.BackgroundImageUri, Mode=OneWay}"
             VerticalPosition="{x:Bind Countdown.BackgroundImageVerticalPosition, Mode=OneWay}" />
@@ -42,10 +43,10 @@
                 TextWrapping="Wrap" />
             <StackPanel
                 x:Name="TimeText"
+                x:Load="{x:Bind ShowsTime, Mode=OneWay}"
                 AutomationProperties.AccessibilityView="Raw"
                 Orientation="Horizontal"
-                Spacing="4"
-                Visibility="{x:Bind layouts:StageText.Show(ShowsTime), Mode=OneWay}">
+                Spacing="4">
                 <local:DigitText
                     FontSize="12"
                     Foreground="{ThemeResource TileTextBrush}"
