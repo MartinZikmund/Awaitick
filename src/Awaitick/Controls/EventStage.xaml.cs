@@ -20,6 +20,7 @@ namespace Awaitick.Controls;
 public sealed partial class EventStage : UserControl
 {
 	private static readonly TimeSpan SlideDuration = TimeSpan.FromMilliseconds(320);
+	private static readonly TimeSpan RevealDuration = TimeSpan.FromMilliseconds(200);
 	private static readonly Color LightText = Microsoft.UI.Colors.White;
 	private static readonly Color DarkText = Microsoft.UI.Colors.Black;
 
@@ -115,6 +116,16 @@ public sealed partial class EventStage : UserControl
 
 	public static DependencyProperty TextElementThemeProperty { get; } =
 		DependencyProperty.Register(nameof(TextElementTheme), typeof(ElementTheme), typeof(EventStage), new PropertyMetadata(ElementTheme.Dark));
+
+	/// <summary>
+	/// The colour, photo and high contrast veil, for a swipe to move.
+	/// </summary>
+	public UIElement PhotoLayer => PhotoLayerRoot;
+
+	/// <summary>
+	/// The text and the shade under it.
+	/// </summary>
+	public UIElement TextLayer => TextLayerRoot;
 
 	private static bool AnimationsEnabled => new UISettings().AnimationsEnabled;
 
@@ -399,12 +410,19 @@ public sealed partial class EventStage : UserControl
 		var countdown = Countdown;
 
 		// A new photo keeps the old look for the moment its tone is being read, instead of flashing a strong shade.
-		if (_hasLook && countdown?.BackgroundImageUri is { } photo && photo == _toneBeingRead)
+		// The very first look has nothing to keep, so the text waits for the tone.
+		if (countdown?.BackgroundImageUri is { } photo && photo == _toneBeingRead)
 		{
+			if (!_hasLook)
+			{
+				SetTextShown(false);
+			}
+
 			return;
 		}
 
 		_hasLook = true;
+		SetTextShown(true);
 		HighContrastVeil.Visibility = Visibility.Collapsed;
 		var strength = countdown?.BackgroundImageUri is null ? 0 : countdown.BackgroundImageOpacity;
 		var tone = countdown?.BackgroundImageUri is { } source && source == _toneSource ? _tone : null;
@@ -430,6 +448,7 @@ public sealed partial class EventStage : UserControl
 
 	private void ApplyHighContrastLook()
 	{
+		SetTextShown(true);
 		var window = SystemColor("SystemColorWindowColor");
 		var windowText = SystemColor("SystemColorWindowTextColor");
 		HighContrastVeil.Fill = new SolidColorBrush(window);
@@ -447,6 +466,33 @@ public sealed partial class EventStage : UserControl
 		CelebrationText.Foreground = CelebrationCaptionText.Foreground = _state.TextBrush;
 		TextElementTheme = ElementTheme.Default;
 		ContentArea.RequestedTheme = ElementTheme.Default;
+	}
+
+	// A storyboard rather than an opacity transition, as both have render transforms for the inset slide.
+	private void SetTextShown(bool isShown)
+	{
+		var opacity = isShown ? 1 : 0;
+		if (ContentArea.Opacity == opacity)
+		{
+			return;
+		}
+
+		ContentArea.Opacity = Shade.Opacity = opacity;
+		if (!isShown || !AnimationsEnabled)
+		{
+			return;
+		}
+
+		Storyboard reveal = new();
+		foreach (var element in new UIElement[] { ContentArea, Shade })
+		{
+			DoubleAnimation fade = new() { From = 0, To = 1, Duration = RevealDuration };
+			Storyboard.SetTarget(fade, element);
+			Storyboard.SetTargetProperty(fade, nameof(Opacity));
+			reveal.Children.Add(fade);
+		}
+
+		reveal.Begin();
 	}
 
 	private void UpdateShade()
