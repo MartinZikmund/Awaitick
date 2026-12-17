@@ -40,6 +40,17 @@ public class CountdownViewModelDisplayTests
 	}
 
 	[TestMethod]
+	public void AnEventThatIsOverNeverCountsNegativeTime()
+	{
+		CountdownViewModel viewModel = new(Event(-TimeSpan.FromDays(170) - TimeSpan.FromHours(3) - TimeSpan.FromMinutes(7)), null);
+
+		Assert.AreEqual(0, viewModel.DaysLeft);
+		Assert.AreEqual(0, viewModel.HoursLeft);
+		Assert.AreEqual(0, viewModel.MinutesLeft);
+		Assert.AreEqual(0, viewModel.SecondsLeft);
+	}
+
+	[TestMethod]
 	public void RefreshAnnouncesTheLookAndTheTexts()
 	{
 		CountdownViewModel viewModel = new(Event(TimeSpan.FromDays(3)), null);
