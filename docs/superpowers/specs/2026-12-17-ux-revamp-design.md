@@ -41,31 +41,48 @@ It would be a failure if: the app looks great with Christmas and unreadable with
 
 ![Home](2026-12-17-ux-revamp/home.jpg)
 
-### Home (the stage)
+### Home
 
-- One event fills the window: photo, countdown in the event's layout and font, name, date, repeat summary.
-- All events wait in a strip along the bottom, each with its photo, days left and name; the one being shown is highlighted. The previews are there on every size, so several countdowns are always visible: about three at once on a phone, and down the right side when the window is short.
-- Move between events by selecting in the strip, swiping, or the left and right arrow keys.
-- Top right: **New event** (with text), **All events**, **Sort**, **Settings**. On narrow screens Sort is only on the All events page. Users without Pro also get a Get Pro entry in the same place.
-- The app opens on the first event in the current order. A notification or tile opens its event on the opened-event page, as today, and Back then shows that event on the stage. Coming back from another page keeps the event that was showing.
-- The very first launch still goes straight to the editor, as today. After that, no events means a photo, one friendly line and a **New event** button. While events load, show only the background, never the empty state (#408).
-- Right click / long press keeps today's menu: edit, share, duplicate, delete.
+One page with two modes. There is no separate page for an opened event.
 
-### Opened event
+- One event always fills the window: photo, countdown in the event's layout and font, name, date, repeat summary.
+- **Previews mode** (how the app opens): all events wait in a strip along the bottom, each with its photo, days left and name; the one being shown is highlighted. About three are visible at once on a phone. In short windows the strip runs down the right side.
+- **Dots mode**: the strip shrinks to dots, so the event gets the space. The event's own buttons appear: Edit, Share, Delete, Full screen (only where full screen works, which is Windows today).
+- **New event** (with text), **All events**, **Sort** and **Settings** are at the top right in both modes. On narrow screens Sort is only on the All events page. Users without Pro also get a Get Pro entry there.
+
+![Previews mode at all sizes](2026-12-17-ux-revamp/sizes-home.jpg)
+
+![Dots mode at all sizes](2026-12-17-ux-revamp/sizes-dots.jpg)
+
+| What happens | Result |
+| :-- | :-- |
+| Tap the countdown in previews mode | Dots mode |
+| Tap the dots | Previews mode |
+| Nothing for 8 seconds in previews mode | Everything but the event fades out, and the page is in dots mode |
+| Nothing for 3 seconds in dots mode, or a tap on the countdown | Everything but the event fades out |
+| Any pointer move, tap, swipe or key while faded | Buttons and dots come back; that tap does nothing else |
+| Escape or system back | Leaves full screen, then goes to previews mode, then does what the platform does |
 
 ![On a phone](2026-12-17-ux-revamp/phone.jpg)
 
-- Selecting the stage (click, tap, Enter) opens the event: the strip and top buttons go away. Only the event is left.
-- Swipe left and right, or use the left and right arrow keys, to move through the events in the current order. It stops at the first and last event. In editing, swiping does nothing.
-- Dots at the bottom (`PipsPager`) show where you are and can be selected; with many events only some dots show at a time.
-- The dots, Back, Edit, Share, Delete and Full screen show for 3 seconds and fade out; any pointer move, tap, swipe or key brings them back. Today's detail page already does this for its toolbar; Back joins in, and the fade works on every platform.
-- Full screen works only on Windows today, so its button shows only where it works.
-- Back button, Escape and the system back gesture return to the stage, showing the event last swiped to. The system's own edge-swipe back gesture wins over swiping events. In full screen, Escape leaves full screen first.
-- Focused or screen-reader-focused buttons never fade.
+**Moving between events**
+
+- Swipe to the next or previous event in the current order, in both modes. It loops: after the last event comes the first.
+- Swiping follows the direction of the previews and dots: left and right when they are at the bottom, up and down when they are on the right side.
+- Arrow keys do the same, in all four directions. Selecting a preview jumps to it.
+- The dots are one button that brings the previews back, not one tiny target per event. With many events only some dots show at a time.
+- With one event there are no dots and nothing to swipe. The system's own edge-swipe back gesture wins over swiping events.
+
+**Other rules**
+
+- Nothing fades while a button, preview or menu has keyboard or screen reader focus, or while a menu, dialog or drag is open.
+- The app opens on the first event in the current order, in previews mode. A notification or tile opens its event in dots mode. Coming back from another page keeps the event and the mode.
+- The very first launch still goes straight to the editor, as today. After that, no events means a photo, one friendly line and a **New event** button. While events load, show only the background, never the empty state (#408).
+- Right click / long press keeps today's menu: edit, share, duplicate, delete.
 
 ### All events
 
-- A grid of all events in the current order, each with days, hours and minutes left, ticking live. Tiles grow on large screens so a few events do not look lost (the mockup does not show this yet). Selecting one shows it on the stage.
+- A grid of all events in the current order, each with days, hours and minutes left, ticking live. Tiles grow on large screens so a few events do not look lost (the mockup does not show this yet). Selecting one shows it on the home page.
 - This is where phones sort and rearrange.
 
 ### Sorting
@@ -105,7 +122,7 @@ It would be a failure if: the app looks great with Christmas and unreadable with
 
 - When an event reaches zero: its message large on its photo, and for repeating events "Celebrating until …, then counting down again".
 - A one-off event celebrates for 24 hours. After that its message stays until the event is deleted, as today, with a quiet "3 days ago" under it and no effect. The last date of a series that has ended works the same way.
-- Effects per event: Confetti (default), Fireworks, Snow, Nothing. While an event celebrates, the effect plays for about 10 seconds when the event is shown, and again from a **Celebrate again** button (a tap already opens the event).
+- Effects per event: Confetti (default), Fireworks, Snow, Nothing. While an event celebrates, the effect plays for about 10 seconds when the event is shown, and again from a **Celebrate again** button (a tap already switches modes).
 - If the app is open at zero, the change happens live.
 
 ### New event, settings, onboarding, Pro page
@@ -157,14 +174,12 @@ Per event. All six adapt to every screen size.
 
 ## Screen sizes
 
-![Stage at all sizes](2026-12-17-ux-revamp/sizes-home.jpg)
-
 ![Editing at all sizes](2026-12-17-ux-revamp/sizes.jpg)
 
 | Space | Browsing | Editing |
 | :-- | :-- | :-- |
 | Narrow (under 560 wide) | Small previews along the bottom | Event at the top, panel below |
-| Short (up to 520 high, 560 or wider) | Previews down the right side | Event on the left, panel on the right |
+| Short (up to 520 high, 560 or wider) | Previews or dots down the right side | Event on the left, panel on the right |
 | Medium (560 to 1000 wide) | Strip | Event at the top, panel at the bottom |
 | Wide (over 1000) | Strip | Event on the left, floating panel on the right |
 | Very wide (2200 and up) | Strip | As wide, with buttons and panels about a quarter larger (the mockup does not show this yet) |
@@ -175,7 +190,7 @@ Checked at 360x640, 390x844, 844x390, 640x500, 820x1180, 1180x820, 1366x768, 192
 
 ## Keyboard and screen reader
 
-- Everything works without a mouse: arrows browse on the stage and in an opened event, Enter opens, Escape goes back, Ctrl+N adds. Focus moves into a panel when it opens and back to its button when it closes.
+- Everything works without a mouse: arrows browse, Enter switches between previews and dots, Escape goes back, Ctrl+N adds. Focus moves into a panel when it opens and back to its button when it closes.
 - A screen reader hears one sentence per event ("Christmas, 7 days, 7 hours left, Friday 25 December") and is not interrupted every second.
 - Large system text sizes do not cut anything off.
 
@@ -199,7 +214,9 @@ New nullable columns on `EventCountdowns`, so old databases open as they are:
 
 ## How it is built
 
-- Home, opened event and editor stay separate pages with their view models, so notifications, tiles and back navigation keep working. They share one control that draws the event full size, and page changes between them do not animate the background, so it feels like one place.
+- Today's main page and detail page become one page. The detail page goes away; everything that opened it (notifications, tiles, deep links, the event menu) opens the home page on that event instead.
+- The editor stays its own page. Both use one control that draws the event full size, and going between them does not animate the background, so it feels like one place.
+- Opening the detail page today also silences that event's notification. That now applies to the event being shown, and must stop applying when another event is shown or the app is in the background. On Windows this silencing can schedule a notification even when notifications are off, which would now happen for every event shown, so it is fixed here (test first).
 - Logic without UI (sort order, sleeps, layout gating, readability choice, size breakpoints where practical) goes into `Awaitick.Core` with tests first.
 - Standard WinUI controls where they exist: menu flyouts, date and time pickers, toggle and radio patterns. Colours come from theme resources.
 - All text in English and Czech.
@@ -219,12 +236,12 @@ Exact spacing, timings and easing, how movement and effects are drawn, which bun
 ## Calls made for Martin
 
 - The order in date sort puts finished events last.
-- Swiping stops at the ends instead of going round.
 - Existing events get Drift and Confetti, but keep today's layout and thin digits (Classic, Thin).
 - Existing events with "Default" text colour get the automatic one.
 - One-off events celebrate for 24 hours, then quietly show how long ago they were.
-- A notification or tile goes to the opened event, not the stage.
+- A notification or tile opens that event in dots mode.
 - All six fonts are free; only layouts are split between free and Pro.
+- Home fades after 8 seconds in previews mode and 3 seconds in dots mode.
 - Dragging while sorted by date or name switches to My order.
 - Sleeps counts nights.
 
