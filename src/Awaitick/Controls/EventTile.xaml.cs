@@ -27,7 +27,7 @@ public sealed partial class EventTile : UserControl
 	}
 
 	public static DependencyProperty CountdownProperty { get; } =
-		DependencyProperty.Register(nameof(Countdown), typeof(CountdownViewModel), typeof(EventTile), new PropertyMetadata(null));
+		DependencyProperty.Register(nameof(Countdown), typeof(CountdownViewModel), typeof(EventTile), new PropertyMetadata(null, (d, _) => ((EventTile)d).Bindings?.Update()));
 
 	public bool IsCurrent
 	{

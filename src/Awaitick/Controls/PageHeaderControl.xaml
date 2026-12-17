@@ -18,11 +18,15 @@
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+        <!--  Where the window has a title bar of its own, its back button does this.  -->
         <Button
-            Visibility="{x:Bind CanGoBack, Mode=OneWay}"
+            x:Name="BackButton"
+            AutomationProperties.AutomationId="Back"
+            AutomationProperties.Name="{xaml:Localize Key=Back}"
+            Click="OnBackClick"
+            Style="{ThemeResource NavigationBackButtonStyle}"
             ToolTipService.ToolTip="{xaml:Localize Key=Back}"
-            Command="{x:Bind GoBackCommand, Mode=OneWay}"
-            Style="{ThemeResource NavigationBackButtonStyle}" />
+            Visibility="Collapsed" />
         <TextBlock
             Grid.Column="1"
             FontWeight="{x:Bind FontWeight, Mode=OneWay}"

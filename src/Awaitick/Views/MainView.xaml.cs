@@ -33,6 +33,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	private HomeChrome? _chrome;
 	private CaptionButtonsArea? _caption;
 	private WelcomeIdeaTiles? _ideas;
+	private DateOnly _ideasDay;
 	private MainViewModel? _listeningTo;
 	private Window? _window;
 	private bool _isShown;
@@ -47,6 +48,10 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		{
 			ViewModel?.Tick(_chrome?.IsStripShown == true && ViewModel.Home.IsChromeVisible);
 			_ideas?.Tick();
+			if (_ideas is not null && _ideasDay != Today)
+			{
+				UpdateStage();
+			}
 		};
 		_swiper = new StageSwiper(StageHost, Stage.PhotoLayer, Stage.TextLayer);
 		_swiper.Swiped += OnSwiped;
@@ -76,6 +81,8 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 
 	public static string FullScreenGlyph(bool isFullScreen) => isFullScreen ? "" : "";
 
+	private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
+
 	public bool TryHandleBack() => ViewModel?.TryHandleBack() == true;
 
 	protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -83,6 +90,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		base.OnNavigatedTo(e);
 		_isShown = true;
 		_clock.Start();
+		UpdateStage(refreshIdeas: true);
 		OnTextThemeChanged();
 	}
 
@@ -270,7 +278,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	}
 
 	// With no events the stage shows the welcome page on the photo of the soonest holiday.
-	private void UpdateStage()
+	private void UpdateStage(bool refreshIdeas = false)
 	{
 		if (ViewModel is not { } viewModel)
 		{
@@ -278,8 +286,9 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		}
 
 		var isWelcome = viewModel.IsEmpty;
-		if (isWelcome && _ideas is null)
+		if (isWelcome && (_ideas is null || refreshIdeas || _ideasDay != Today))
 		{
+			_ideasDay = Today;
 			_ideas = new WelcomeIdeaTiles(DateTimeOffset.Now);
 			IdeasStrip.ItemsSource = _ideas.Tiles;
 		}
@@ -461,20 +470,12 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 			return;
 		}
 
-		args.Handled = true;
-		FlyoutShowOptions options = new();
-		if (args.TryGetPosition(StageHost, out var point))
-		{
-			options.Position = point;
-		}
-
-		CreateMenu(current).ShowAt(StageHost, options);
+		EventMenu.Show(CreateMenu(current), StageHost, args);
 	}
 
 	private MenuFlyout CreateMenu(CountdownViewModel countdown)
 	{
-		var several = ViewModel?.HasSeveralEvents == true;
-		var menu = EventMenu.Create(countdown, several ? ViewModel!.MoveEarlierCommand : null, several ? ViewModel!.MoveLaterCommand : null, Strip.Orientation);
+		var menu = EventMenu.Create(countdown, ViewModel!.HasSeveralEvents, ViewModel.MoveEarlierCommand, ViewModel.MoveLaterCommand, Strip.Orientation);
 		menu.Opened += OnMenuOpened;
 		menu.Closed += OnMenuClosed;
 		return menu;

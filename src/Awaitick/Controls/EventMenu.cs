@@ -2,6 +2,9 @@ using System.Windows.Input;
 using Awaitick.Core.Models;
 using Awaitick.Services.Localization;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+using Windows.ApplicationModel.DataTransfer;
 
 namespace Awaitick.Controls;
 
@@ -28,6 +31,29 @@ public static class EventMenu
 
 		return menu;
 	}
+
+	/// <param name="canMove">False with a single event, which has nothing to move past.</param>
+	public static MenuFlyout Create(CountdownViewModel countdown, bool canMove, ICommand moveEarlier, ICommand moveLater, Orientation orientation) =>
+		Create(countdown, canMove ? moveEarlier : null, canMove ? moveLater : null, orientation);
+
+	/// <summary>
+	/// Opens the menu where the click or press was, or at the element for the menu key.
+	/// </summary>
+	public static void Show(MenuFlyout menu, FrameworkElement target, ContextRequestedEventArgs args)
+	{
+		args.Handled = true;
+		FlyoutShowOptions options = new();
+		if (args.TryGetPosition(target, out var point))
+		{
+			options.Position = point;
+		}
+
+		menu.ShowAt(target, options);
+	}
+
+	/// <returns>The event that was dragged to a new place, or null when the drag did not move it.</returns>
+	public static CountdownViewModel? GetMoved(DragItemsCompletedEventArgs args) =>
+		args.DropResult == DataPackageOperation.Move ? args.Items.FirstOrDefault() as CountdownViewModel : null;
 
 	private static MenuFlyoutItem Item(string key, string glyph, ICommand command, object? parameter)
 	{

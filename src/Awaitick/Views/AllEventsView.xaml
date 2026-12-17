@@ -23,12 +23,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock
-                VerticalAlignment="Center"
-                AutomationProperties.HeadingLevel="Level1"
-                Style="{ThemeResource TitleTextBlockStyle}"
-                Text="{xaml:Localize Key=AllEvents}"
-                TextTrimming="CharacterEllipsis" />
+            <controls:PageHeaderControl VerticalAlignment="Center" Title="{xaml:Localize Key=AllEvents}" />
             <Button
                 x:Name="SortButton"
                 Grid.Column="1"

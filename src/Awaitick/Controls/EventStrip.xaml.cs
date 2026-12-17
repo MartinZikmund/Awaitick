@@ -238,14 +238,7 @@ public sealed partial class EventStrip : UserControl
 			return;
 		}
 
-		args.Handled = true;
-		FlyoutShowOptions options = new();
-		if (args.TryGetPosition(container, out var point))
-		{
-			options.Position = point;
-		}
-
-		menu.ShowAt(container, options);
+		EventMenu.Show(menu, container, args);
 	}
 
 	private static ListViewItem? FindContainer(DependencyObject element)
@@ -266,7 +259,7 @@ public sealed partial class EventStrip : UserControl
 	private void OnDragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
 	{
 		DraggingChanged?.Invoke(this, false);
-		if (args.DropResult == DataPackageOperation.Move && args.Items.FirstOrDefault() is CountdownViewModel countdown)
+		if (EventMenu.GetMoved(args) is { } countdown)
 		{
 			ItemMoved?.Invoke(this, countdown);
 		}

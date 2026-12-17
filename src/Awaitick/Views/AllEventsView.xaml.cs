@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Awaitick.Controls;
 using Awaitick.Core.Models;
 using Awaitick.Core.Services.Home;
@@ -6,7 +7,6 @@ using Awaitick.Services.Localization;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
-using Windows.ApplicationModel.DataTransfer;
 using VirtualKey = Windows.System.VirtualKey;
 
 namespace Awaitick.Views;
@@ -45,6 +45,12 @@ public sealed partial class AllEventsView : AllEventsViewBase
 
 	private void OnLoaded(object sender, RoutedEventArgs e)
 	{
+		if (ViewModel is { } viewModel)
+		{
+			viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+			viewModel.PropertyChanged += OnViewModelPropertyChanged;
+		}
+
 		_clock.Start();
 		ApplyMetrics();
 		FocusCurrent();
@@ -52,6 +58,11 @@ public sealed partial class AllEventsView : AllEventsViewBase
 
 	private void OnUnloaded(object sender, RoutedEventArgs e)
 	{
+		if (ViewModel is { } viewModel)
+		{
+			viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+		}
+
 		_clock.Stop();
 		_describer.DetachAll();
 	}
@@ -108,6 +119,28 @@ public sealed partial class AllEventsView : AllEventsViewBase
 
 		_describer.Attach(container, countdown);
 		container.Margin = new Thickness((_metrics?.Gap ?? 12) / 2);
+		MarkCurrent(container, countdown);
+	}
+
+	// The marker follows the shown event, also when it is deleted or changed from here.
+	private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		if (e.PropertyName != nameof(AllEventsViewModel.Current))
+		{
+			return;
+		}
+
+		foreach (var container in EventGrid.ItemsPanelRoot?.Children.OfType<GridViewItem>() ?? Enumerable.Empty<GridViewItem>())
+		{
+			if (EventGrid.ItemFromContainer(container) is CountdownViewModel countdown)
+			{
+				MarkCurrent(container, countdown);
+			}
+		}
+	}
+
+	private void MarkCurrent(GridViewItem container, CountdownViewModel countdown)
+	{
 		if (container.ContentTemplateRoot is EventTile tile)
 		{
 			tile.IsCurrent = ReferenceEquals(countdown, ViewModel?.Current);
@@ -124,16 +157,7 @@ public sealed partial class AllEventsView : AllEventsViewBase
 			return;
 		}
 
-		args.Handled = true;
-		var several = viewModel.Events.Count > 1;
-		var menu = EventMenu.Create(countdown, several ? viewModel.MoveEarlierCommand : null, several ? viewModel.MoveLaterCommand : null, Orientation.Horizontal);
-		FlyoutShowOptions options = new();
-		if (args.TryGetPosition(container, out var point))
-		{
-			options.Position = point;
-		}
-
-		menu.ShowAt(container, options);
+		EventMenu.Show(EventMenu.Create(countdown, viewModel.Events.Count > 1, viewModel.MoveEarlierCommand, viewModel.MoveLaterCommand, Orientation.Horizontal), container, args);
 	}
 
 	private static GridViewItem? FindContainer(DependencyObject element)
@@ -151,7 +175,7 @@ public sealed partial class AllEventsView : AllEventsViewBase
 
 	private void OnDragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
 	{
-		if (args.DropResult == DataPackageOperation.Move && args.Items.FirstOrDefault() is CountdownViewModel countdown && ViewModel is { } viewModel)
+		if (EventMenu.GetMoved(args) is { } countdown && ViewModel is { } viewModel)
 		{
 			_ = viewModel.MoveEventAsync(countdown.Id, viewModel.Events.IndexOf(countdown));
 		}
