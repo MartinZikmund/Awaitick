@@ -23,9 +23,9 @@ public class SleepsTextTests
 
 	[TestMethod]
 	[DataRow(0, "Už dnes: Vánoce")]
-	[DataRow(1, "Ještě se jednou vyspíš a je to tu: Vánoce")]
-	[DataRow(3, "Ještě se 3× vyspíš a je to tu: Vánoce")]
-	[DataRow(7, "Ještě se 7× vyspíš a je to tu: Vánoce")]
+	[DataRow(1, "Ještě se jednou vyspíte a je to tu: Vánoce")]
+	[DataRow(3, "Ještě se 3× vyspíte a je to tu: Vánoce")]
+	[DataRow(7, "Ještě se 7× vyspíte a je to tu: Vánoce")]
 	public void SaysSleepsInCzech(int sleeps, string expected) =>
 		Assert.AreEqual(expected, Sleeps("cs-CZ", sleeps, "Vánoce"));
 
