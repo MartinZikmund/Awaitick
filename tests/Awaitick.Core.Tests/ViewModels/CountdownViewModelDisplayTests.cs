@@ -64,6 +64,59 @@ public class CountdownViewModelDisplayTests
 		}
 	}
 
+	private static EventCountdown CopyOf(EventCountdown model) => new()
+	{
+		Id = model.Id,
+		Name = model.Name,
+		CelebrationMessage = model.CelebrationMessage,
+		TargetDateTime = model.TargetDateTime,
+		BackgroundImageUri = model.BackgroundImageUri,
+		BackgroundImageOpacity = model.BackgroundImageOpacity,
+		BackgroundImageVerticalPosition = model.BackgroundImageVerticalPosition,
+		BackgroundColor = model.BackgroundColor,
+		TextTheme = model.TextTheme,
+		LayoutKey = model.LayoutKey,
+		FontKey = model.FontKey,
+		MovementKey = model.MovementKey,
+		EffectKey = model.EffectKey,
+	};
+
+	private static readonly string[] LookProperties =
+	[
+		"Name", "BackgroundImageUri", "BackgroundImageOpacity", "BackgroundImageVerticalPosition", "BackgroundImageVerticalAlignment",
+		"Theme", "BackgroundColor", "TargetDateTime", "TargetDateString", "DateText", "CelebrationMessage", "IsRecurring",
+		"RecurrenceSummary", "Layout", "Font", "Movement", "Effect", "SleepsText", "CelebrationCaption", "IsCelebrating", "SpokenSummary",
+	];
+
+	[TestMethod]
+	public void UpdatingWithTheSameEventAnnouncesNothingSoPreviewsDoNotReload()
+	{
+		var model = Event(TimeSpan.FromDays(3));
+		model.BackgroundImageUri = new Uri("ms-appx:///Assets/EventBackgrounds/Beach.jpg");
+		CountdownViewModel viewModel = new(model, null);
+		var changed = Watch(viewModel);
+
+		viewModel.UpdateModel(CopyOf(model));
+
+		CollectionAssert.AreEqual(Array.Empty<string>(), changed.Intersect(LookProperties).ToArray());
+	}
+
+	[TestMethod]
+	public void UpdatingAnnouncesOnlyWhatChanged()
+	{
+		var model = Event(TimeSpan.FromDays(3));
+		model.BackgroundImageUri = new Uri("ms-appx:///Assets/EventBackgrounds/Beach.jpg");
+		CountdownViewModel viewModel = new(model, null);
+		var changed = Watch(viewModel);
+		var edited = CopyOf(model);
+		edited.Name = "Bigger party";
+		edited.Font = CountdownFont.Round;
+
+		viewModel.UpdateModel(edited);
+
+		CollectionAssert.AreEquivalent(new[] { "Name", "Font", "SpokenSummary" }, changed.Intersect(LookProperties).ToArray());
+	}
+
 	[TestMethod]
 	public void TickingDoesNotAnnounceTheTextsAgain()
 	{
