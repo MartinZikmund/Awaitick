@@ -58,6 +58,17 @@ public class NotificationOccurrencePlannerTests
 		Assert.AreEqual(0, Plan(Recurring("FREQ=DAILY;COUNT=3", P(2026, 11, 1, 12, 0), P(2026, 11, 3, 12, 0))).Length);
 
 	[TestMethod]
+	public void HasUpcomingFollowsThePlan()
+	{
+		Assert.IsTrue(NotificationOccurrencePlanner.HasUpcoming(OneOff(DateTimeOffset.Now.AddDays(1))));
+		Assert.IsFalse(NotificationOccurrencePlanner.HasUpcoming(OneOff(DateTimeOffset.Now.AddDays(-1))));
+
+		// Celebrating right now, but it comes back: still something to schedule.
+		Assert.IsTrue(NotificationOccurrencePlanner.HasUpcoming(
+			Recurring("FREQ=YEARLY", DateTimeOffset.Now.AddHours(-1), DateTimeOffset.Now.AddHours(-1))));
+	}
+
+	[TestMethod]
 	public void SlotZeroKeepsTheIdsOfTheShippedVersion()
 	{
 		var id = Guid.NewGuid().ToString();
