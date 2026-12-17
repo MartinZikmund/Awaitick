@@ -66,13 +66,13 @@ public partial class CountdownViewModel : ObservableObject
 
 	public TimeSpan TimeLeft => _cachedTimeLeft;
 
-	public int DaysLeft => _cachedTimeLeft.Days;
+	public int DaysLeft => Math.Max(0, _cachedTimeLeft.Days);
 
-	public int HoursLeft => _cachedTimeLeft.Hours;
+	public int HoursLeft => Math.Max(0, _cachedTimeLeft.Hours);
 
-	public int MinutesLeft => _cachedTimeLeft.Minutes;
+	public int MinutesLeft => Math.Max(0, _cachedTimeLeft.Minutes);
 
-	public int SecondsLeft => _cachedTimeLeft.Seconds;
+	public int SecondsLeft => Math.Max(0, _cachedTimeLeft.Seconds);
 
 	public DateTimeOffset TargetDateTime => _eventCountdown.TargetDateTime;
 
