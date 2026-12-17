@@ -1344,4 +1344,13 @@
   <data name="EventCountdown_Trip_CelebrationMessage" xml:space="preserve">
     <value>Šťastnou cestu!</value>
   </data>
+  <data name="TileAgo_One" xml:space="preserve">
+    <value>den zpět</value>
+  </data>
+  <data name="TileAgo_Few" xml:space="preserve">
+    <value>dny zpět</value>
+  </data>
+  <data name="TileAgo_Many" xml:space="preserve">
+    <value>dnů zpět</value>
+  </data>
 </root>

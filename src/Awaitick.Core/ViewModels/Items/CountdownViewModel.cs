@@ -10,6 +10,8 @@ namespace Awaitick.Core.Models;
 
 public partial class CountdownViewModel : ObservableObject
 {
+	private const string CelebrationGlyph = "\uEC24";
+
 	private EventCountdown _eventCountdown;
 	private readonly ICountdownsManager? _countdownsManager;
 
@@ -105,6 +107,15 @@ public partial class CountdownViewModel : ObservableObject
 
 	public string? CelebrationCaption => CelebrationCaptionFormatter.Current.Format(_celebration, IsRecurring, _cachedDaysAgo);
 
+	/// <summary>
+	/// Shown on a preview tile where the days go; set for ideas that have no date yet.
+	/// </summary>
+	public string? IdeaGlyph { get; init; }
+
+	public string? TileGlyph => IdeaGlyph ?? (_celebration.IsCelebrating ? CelebrationGlyph : null);
+
+	public TileCount Tile => TileCountFormatter.Current.Format(_celebration, DaysLeft, _cachedDaysAgo);
+
 	public string SpokenSummary => SpokenSummaryFormatter.Current.Format(Name, _cachedTimeLeft, TargetDateTime);
 
 	[RelayCommand]
@@ -181,6 +192,7 @@ public partial class CountdownViewModel : ObservableObject
 		Announce(captionChanged, nameof(CelebrationCaption));
 		Announce(before.IsCelebrating != after.IsCelebrating, nameof(IsCelebrating));
 		Announce(nameChanged || targetChanged, nameof(SpokenSummary));
+		Announce(targetChanged || captionChanged, nameof(Tile), nameof(TileGlyph));
 	}
 
 	private void Announce(bool changed, params string[] properties)
@@ -243,6 +255,7 @@ public partial class CountdownViewModel : ObservableObject
 		if (previousTimeLeft.Days != timeLeft.Days)
 		{
 			OnPropertyChanged(nameof(DaysLeft));
+			OnPropertyChanged(nameof(Tile));
 		}
 
 		if (previousTimeLeft != timeLeft)
@@ -277,6 +290,8 @@ public partial class CountdownViewModel : ObservableObject
 			|| previousDaysAgo != _cachedDaysAgo)
 		{
 			OnPropertyChanged(nameof(CelebrationCaption));
+			OnPropertyChanged(nameof(Tile));
+			OnPropertyChanged(nameof(TileGlyph));
 		}
 
 		if (previousTimeLeft.Days != timeLeft.Days || previousTimeLeft.Hours != timeLeft.Hours || previousTimeLeft.Ticks > 0 != timeLeft.Ticks > 0)

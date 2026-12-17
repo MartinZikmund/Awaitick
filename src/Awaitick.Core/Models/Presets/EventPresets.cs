@@ -46,7 +46,7 @@ public class EventPresets
 	/// </summary>
 	public static readonly PersonalEventPreset[] Personal =
 	[
-		new("Birthday", "AprilFoolsDay", "\uE787", repeatsYearly: true),
+		new("Birthday", "AprilFoolsDay", "\uE719", repeatsYearly: true),
 		new("Trip", "Plane", "\uE709", repeatsYearly: false),
 	];
 
