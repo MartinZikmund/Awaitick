@@ -566,4 +566,17 @@ public class RecurrenceEditorViewModelTests
 		Assert.AreEqual(1, asked);
 		Assert.AreEqual(CalculatedDate.Pentecost, viewModel.SelectedCalculatedDate!.Date);
 	}
+
+	[TestMethod]
+	[DataRow(1, "hour", "day")]
+	[DataRow(2, "hours", "days")]
+	public void CelebrationUnitAgreesWithTheNumber(int value, string hours, string days)
+	{
+		var viewModel = CreateLoaded();
+
+		viewModel.CustomCelebrationValue = value;
+
+		Assert.AreEqual(hours, viewModel.CelebrationUnits[0].Label);
+		Assert.AreEqual(days, viewModel.CelebrationUnits[1].Label);
+	}
 }

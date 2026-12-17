@@ -134,4 +134,21 @@ public class CustomRecurrenceViewModelTests
 
 		Assert.AreEqual("FREQ=WEEKLY;BYDAY=FR;COUNT=1", Text(viewModel));
 	}
+
+	[TestMethod]
+	[DataRow("en-US", 1, "week")]
+	[DataRow("en-US", 2, "weeks")]
+	[DataRow("cs-CZ", 1, "týdnu")]
+	[DataRow("cs-CZ", 2, "týdnech")]
+	[DataRow("cs-CZ", 5, "týdnech")]
+	public void UnitAgreesWithTheNumber(string culture, int interval, string expected)
+	{
+		ReswStringLocalizer localizer = new(culture);
+		CustomRecurrenceViewModel viewModel = new(new RecurrenceSummaryFormatter(localizer, CultureInfo.GetCultureInfo(culture)), localizer);
+		viewModel.Load(null, P(2027, 1, 15, 12, 0));
+
+		viewModel.Interval = interval;
+
+		Assert.AreEqual(expected, viewModel.SelectedFrequency.Label);
+	}
 }
