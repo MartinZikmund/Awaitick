@@ -43,7 +43,9 @@ public class AllEventsViewModelTests
 			new FixedStoreService(),
 			TimeProvider.System);
 		_home.ViewNavigatedTo(null);
-		return new AllEventsViewModel(_navigation, _home, _messenger);
+		AllEventsViewModel viewModel = new(_navigation, _home, _messenger);
+		viewModel.ViewNavigatedTo(null);
+		return viewModel;
 	}
 
 	[TestMethod]
@@ -99,5 +101,49 @@ public class AllEventsViewModelTests
 
 		CollectionAssert.AreEqual(new[] { "a", "c", "b" }, viewModel.Events.Select(e => e.Id).ToArray());
 		Assert.IsFalse(viewModel.MoveLaterCommand.CanExecute(viewModel.Events[2]));
+	}
+
+	private static List<string?> Watch(AllEventsViewModel viewModel)
+	{
+		List<string?> changed = new();
+		viewModel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+		return changed;
+	}
+
+	[TestMethod]
+	public void StopsListeningToTheHomePageWhenTheUserLeaves()
+	{
+		var viewModel = Opened();
+		var changed = Watch(viewModel);
+
+		viewModel.ViewNavigatedFrom();
+		_home.SetSortCommand.Execute(new EventSort(EventSortKey.Name, false));
+
+		CollectionAssert.DoesNotContain(changed, nameof(AllEventsViewModel.Sort));
+	}
+
+	[TestMethod]
+	public void ListensAgainWhenTheUserComesBack()
+	{
+		var viewModel = Opened();
+		viewModel.ViewNavigatedFrom();
+		var changed = Watch(viewModel);
+
+		viewModel.ViewNavigatedTo(null);
+		_home.SetSortCommand.Execute(new EventSort(EventSortKey.Name, false));
+
+		CollectionAssert.Contains(changed, nameof(AllEventsViewModel.Sort));
+	}
+
+	[TestMethod]
+	public void ListensOnlyOnceHoweverOftenItIsShown()
+	{
+		var viewModel = Opened();
+		viewModel.ViewNavigatedTo(null);
+		var changed = Watch(viewModel);
+
+		_home.SetSortCommand.Execute(new EventSort(EventSortKey.Name, false));
+
+		Assert.AreEqual(1, changed.Count(name => name == nameof(AllEventsViewModel.Sort)));
 	}
 }
