@@ -1,6 +1,6 @@
 # Awaitick UX revamp
 
-Date: 2026-12-17. Status: waiting for approval.
+Date: 2026-12-17. Status: approved by Martin 2026-12-17.
 
 ## Why
 
@@ -239,6 +239,7 @@ New nullable columns on `EventCountdowns`, so old databases open as they are:
 - Logic without UI (sort order, sleeps, layout gating, readability choice, size breakpoints where practical) goes into `Awaitick.Core` with tests first.
 - Standard WinUI controls where they exist: menu flyouts, date and time pickers, toggle and radio patterns. Colours come from theme resources.
 - All text in English and Czech.
+- Advanced composition effects may go further on Windows than Uno supports today. Other platforms then get a plainer version that still looks finished, and the gap is recorded and filed for Uno.
 
 ## Checking it
 
