@@ -202,7 +202,7 @@ public class RecurrenceEditorViewModelTests
 	}
 
 	[TestMethod]
-	public void ChangingTheTimeRestartsTheSeries()
+	public void ChangingOnlyTheTimeKeepsTheFirstDay()
 	{
 		var viewModel = Create();
 		var countdown = Recurring("FREQ=DAILY;COUNT=5", P(2026, 12, 13, 9, 0), P(2026, 12, 16, 9, 0), celebration: 60);
@@ -211,8 +211,10 @@ public class RecurrenceEditorViewModelTests
 		viewModel.SetStart(P(2026, 12, 16, 0, 0), TimeSpan.FromHours(11));
 		viewModel.ApplyTo(countdown);
 
-		Assert.AreEqual(new DateTime(2026, 12, 16, 11, 0, 0), countdown.SeriesStart!.Value.DateTime);
-		Assert.AreEqual(P(2026, 12, 16, 11, 0), countdown.TargetDateTime);
+		// Only the time moved: the series keeps its first day, so "after 5 times" keeps counting.
+		Assert.AreEqual(new DateTime(2026, 12, 13, 11, 0, 0), countdown.SeriesStart!.Value.DateTime);
+		// It is 10:00 on the 15th, so today at 11:00 is now the next one.
+		Assert.AreEqual(P(2026, 12, 15, 11, 0), countdown.TargetDateTime);
 	}
 
 	[TestMethod]
@@ -455,5 +457,113 @@ public class RecurrenceEditorViewModelTests
 
 		Assert.AreEqual(RepeatOption.Yearly, viewModel.SelectedRepeatChoice.Option);
 		Assert.IsNotNull(viewModel.SelectedCelebration);
+	}
+
+	[TestMethod]
+	public void ChangingTheDateRestartsTheSeries()
+	{
+		var viewModel = Create();
+		var countdown = Recurring("FREQ=DAILY;COUNT=5", P(2026, 12, 13, 9, 0), P(2026, 12, 16, 9, 0), celebration: 60);
+		viewModel.Load(countdown, hasProLicense: true);
+
+		viewModel.SetStart(P(2026, 12, 20, 0, 0), TimeSpan.FromHours(9));
+		viewModel.ApplyTo(countdown);
+
+		Assert.AreEqual(new DateTime(2026, 12, 20, 9, 0, 0), countdown.SeriesStart!.Value.DateTime);
+		Assert.AreEqual(P(2026, 12, 20, 9, 0), countdown.TargetDateTime);
+	}
+
+	[TestMethod]
+	public void Day31SurvivesATimeChangeInAShortMonth()
+	{
+		// Monthly on day 31, currently showing 30 April. Moving it to 10:00 must not turn it into "day 30".
+		var viewModel = Create(P(2027, 4, 10, 10, 0));
+		var countdown = Recurring("FREQ=MONTHLY", P(2027, 1, 31, 9, 0), P(2027, 4, 30, 9, 0));
+		viewModel.Load(countdown, hasProLicense: true);
+
+		Assert.AreEqual("Every month on day 31", viewModel.SelectedRepeatChoice.Label);
+		Assert.AreEqual("Every month on day 31", viewModel.Summary);
+
+		viewModel.SetStart(P(2027, 4, 30, 0, 0), TimeSpan.FromHours(10));
+		viewModel.ApplyTo(countdown);
+
+		Assert.AreEqual("Every month on day 31", viewModel.Summary);
+		Assert.AreEqual(P(2027, 4, 30, 10, 0), countdown.TargetDateTime);
+		Assert.AreEqual(31, countdown.SeriesStart!.Value.Day);
+		Assert.AreEqual("Mon, May 31, 2027", viewModel.UpcomingOccurrences[1]);
+	}
+
+	[TestMethod]
+	[DataRow("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", 1440, 2026, 12, 15)]
+	[DataRow("FREQ=WEEKLY;BYDAY=WE,FR", 4320, 2026, 12, 14)]
+	[DataRow("FREQ=DAILY", -1, 2027, 3, 27)]
+	[DataRow("FREQ=DAILY", 10080, 2026, 12, 15)]
+	public void OpeningAnEventNeverChangesItsCelebration(string rule, int celebration, int year, int month, int day)
+	{
+		var now = P(year, month, day, 12, 0);
+		var viewModel = Create(now);
+		var countdown = Recurring(rule, P(2026, 1, 5, 8, 0), now.AddHours(20), celebration);
+
+		viewModel.Load(countdown, hasProLicense: false);
+		viewModel.ApplyTo(countdown);
+
+		Assert.AreEqual(celebration, countdown.CelebrationMinutes);
+		Assert.IsTrue(viewModel.CelebrationChoices.Contains(viewModel.SelectedCelebration));
+	}
+
+	[TestMethod]
+	public void UnevenGapsUseTheShortestOne()
+	{
+		// Wednesday and Friday: two days apart, then five. "3 days" would swallow the Friday countdown.
+		var viewModel = Create(P(2026, 12, 14, 12, 0));
+		viewModel.Load(NewEvent(P(2026, 12, 16, 18, 0)), hasProLicense: true);
+		Select(viewModel, RepeatOption.Custom);
+
+		viewModel.ApplyCustomRule(Rule("FREQ=WEEKLY;BYDAY=WE,FR"));
+
+		CollectionAssert.AreEqual(
+			new int?[] { 60, RecurrenceCalculator.RestOfDay, 1440 },
+			viewModel.CelebrationChoices.Where(c => !c.IsCustom).Select(c => c.Minutes).ToArray());
+	}
+
+	[TestMethod]
+	public void DailyKeepsRestOfDayAcrossAClockChange()
+	{
+		var viewModel = Create(P(2027, 3, 27, 12, 0));
+		viewModel.Load(NewEvent(P(2027, 3, 28, 9, 0)), hasProLicense: true);
+
+		Select(viewModel, RepeatOption.Daily);
+
+		Assert.IsTrue(viewModel.CelebrationChoices.Any(c => c.Minutes == RecurrenceCalculator.RestOfDay));
+	}
+
+	[TestMethod]
+	public void WithoutProACustomRuleCannotBeEdited()
+	{
+		var viewModel = Create();
+		var asked = 0;
+		var dialogs = 0;
+		viewModel.ProRequired += (_, _) => asked++;
+		viewModel.CustomRequested += (_, _) => dialogs++;
+		viewModel.Load(Recurring("FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,TH", P(2026, 12, 1, 8, 0), P(2026, 12, 15, 8, 0)), hasProLicense: false);
+
+		viewModel.EditCustomCommand.Execute(null);
+
+		Assert.AreEqual(1, asked);
+		Assert.AreEqual(0, dialogs);
+	}
+
+	[TestMethod]
+	public void WithoutProAMovingDateCannotBeSwapped()
+	{
+		var viewModel = Create();
+		var asked = 0;
+		viewModel.ProRequired += (_, _) => asked++;
+		viewModel.Load(Recurring("FREQ=YEARLY;X-AWAITICK-DATE=PENTECOST", P(2026, 1, 1, 8, 0), P(2027, 5, 16, 8, 0)), hasProLicense: false);
+
+		viewModel.SelectedCalculatedDate = viewModel.CalculatedDateChoices.Single(c => c.Date == CalculatedDate.EasterSunday);
+
+		Assert.AreEqual(1, asked);
+		Assert.AreEqual(CalculatedDate.Pentecost, viewModel.SelectedCalculatedDate!.Date);
 	}
 }
