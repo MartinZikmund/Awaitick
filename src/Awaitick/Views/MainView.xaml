@@ -12,7 +12,8 @@
     UseSystemFocusVisuals="False"
     mc:Ignorable="d">
 
-    <Grid x:Name="Root">
+    <!--  The home page has its own high contrast colours; automatic backplates would box the text of the pills.  -->
+    <Grid x:Name="Root" HighContrastAdjustment="None">
         <!--  The event fills the page; taps and swipes land here, behind the buttons.  -->
         <Grid
             x:Name="StageHost"
