@@ -1204,13 +1204,13 @@
     <value>Už dnes: {0}</value>
   </data>
   <data name="Sleeps_One" xml:space="preserve">
-    <value>Ještě se jednou vyspíš a je to tu: {0}</value>
+    <value>Ještě se jednou vyspíte a je to tu: {0}</value>
   </data>
   <data name="Sleeps_Few" xml:space="preserve">
-    <value>Ještě se {0}× vyspíš a je to tu: {1}</value>
+    <value>Ještě se {0}× vyspíte a je to tu: {1}</value>
   </data>
   <data name="Sleeps_Many" xml:space="preserve">
-    <value>Ještě se {0}× vyspíš a je to tu: {1}</value>
+    <value>Ještě se {0}× vyspíte a je to tu: {1}</value>
   </data>
   <data name="TimeAgo_One" xml:space="preserve">
     <value>před 1 dnem</value>
