@@ -136,6 +136,39 @@ public class MainViewModelTests
 	}
 
 	[TestMethod]
+	public async Task AMoveKeepsAChangeMadeMeanwhile()
+	{
+		var data = ThreeEvents();
+		var viewModel = Opened(data);
+		var edited = (await data.GetCountdownAsync("a"))!;
+		edited.Name = "Apricot";
+		edited.TargetDateTime = Now.AddDays(3);
+		await data.UpdateCountdownAsync(edited);
+
+		await viewModel.MoveEventAsync("c", 0);
+
+		var saved = (await data.GetCountdownAsync("a"))!;
+		Assert.AreEqual("Apricot", saved.Name);
+		Assert.AreEqual(edited.TargetDateTime, saved.TargetDateTime);
+		Assert.AreEqual(1, saved.MyOrder);
+	}
+
+	[TestMethod]
+	public async Task ComingBackShowsWhatChangedMeanwhile()
+	{
+		var data = ThreeEvents();
+		var viewModel = Opened(data);
+		viewModel.ViewNavigatedFrom();
+		var edited = (await data.GetCountdownAsync("b"))!;
+		edited.Name = "Blueberry";
+		await data.UpdateCountdownAsync(edited);
+
+		viewModel.ViewNavigatedTo(null);
+
+		Assert.AreEqual("Blueberry", viewModel.Events.Single(e => e.Id == "b").Name);
+	}
+
+	[TestMethod]
 	public async Task MyOrderIsUsedNextTime()
 	{
 		var data = ThreeEvents();
