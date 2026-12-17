@@ -21,6 +21,7 @@ public sealed partial class EventStage : UserControl
 {
 	private static readonly TimeSpan SlideDuration = TimeSpan.FromMilliseconds(320);
 	private static readonly TimeSpan RevealDuration = TimeSpan.FromMilliseconds(200);
+	private static readonly TimeSpan ToneWait = TimeSpan.FromMilliseconds(300);
 	private static readonly Color LightText = Microsoft.UI.Colors.White;
 	private static readonly Color DarkText = Microsoft.UI.Colors.Black;
 
@@ -28,6 +29,7 @@ public sealed partial class EventStage : UserControl
 	private readonly AccessibilitySettings _accessibility = new();
 	private readonly UISettings _uiSettings = new();
 	private readonly DispatcherQueueTimer _speechTimer;
+	private readonly DispatcherQueueTimer _toneTimeout;
 	private CountdownViewModel? _listeningTo;
 	private CountdownLayout? _shownLayout;
 	private PhotoTone? _tone;
@@ -38,6 +40,7 @@ public sealed partial class EventStage : UserControl
 	private bool _isShadeOutdated;
 	private bool _hasLook;
 	private Uri? _toneBeingRead;
+	private bool _isToneLate;
 
 	public EventStage()
 	{
@@ -45,6 +48,14 @@ public sealed partial class EventStage : UserControl
 		_speechTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
 		_speechTimer.Interval = TimeSpan.FromMinutes(1);
 		_speechTimer.Tick += (_, _) => UpdateSpokenSummary();
+		_toneTimeout = DispatcherQueue.GetForCurrentThread().CreateTimer();
+		_toneTimeout.IsRepeating = false;
+		_toneTimeout.Interval = ToneWait;
+		_toneTimeout.Tick += (_, _) =>
+		{
+			_isToneLate = true;
+			UpdateLook();
+		};
 		_state.DateRequested += (_, _) => DateRequested?.Invoke(this, EventArgs.Empty);
 		_state.PropertyChanged += OnStatePropertyChanged;
 		Loaded += OnLoaded;
@@ -145,6 +156,7 @@ public sealed partial class EventStage : UserControl
 		_uiSettings.ColorValuesChanged -= OnColorValuesChanged;
 		LayoutUpdated -= OnLayoutUpdated;
 		_speechTimer.Stop();
+		_toneTimeout.Stop();
 		_slide?.Stop();
 		Listen(null);
 	}
@@ -389,6 +401,7 @@ public sealed partial class EventStage : UserControl
 		}
 
 		_toneBeingRead = source;
+		_isToneLate = false;
 		var tone = await IoC.GetRequiredService<IPhotoToneReader>().ReadAsync(source);
 		if (Countdown?.BackgroundImageUri == source)
 		{
@@ -410,17 +423,22 @@ public sealed partial class EventStage : UserControl
 		var countdown = Countdown;
 
 		// A new photo keeps the old look for the moment its tone is being read, instead of flashing a strong shade.
-		// The very first look has nothing to keep, so the text waits for the tone.
-		if (countdown?.BackgroundImageUri is { } photo && photo == _toneBeingRead)
+		// The very first look has nothing to keep, so the text waits for the tone, but not for long: then it shows with the safe look.
+		if (countdown?.BackgroundImageUri is { } photo && photo == _toneBeingRead && !_isToneLate)
 		{
 			if (!_hasLook)
 			{
 				SetTextShown(false);
+				if (!_toneTimeout.IsRunning)
+				{
+					_toneTimeout.Start();
+				}
 			}
 
 			return;
 		}
 
+		_toneTimeout.Stop();
 		_hasLook = true;
 		SetTextShown(true);
 		HighContrastVeil.Visibility = Visibility.Collapsed;
