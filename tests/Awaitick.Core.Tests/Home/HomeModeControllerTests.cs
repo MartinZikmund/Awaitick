@@ -232,6 +232,71 @@ public class HomeModeControllerTests
 	}
 
 	[TestMethod]
+	public void TappingTheCountdownWhileHeldDoesNotFade()
+	{
+		var controller = InDots();
+		controller.IsHeld = true;
+
+		controller.TapStage();
+
+		Assert.IsTrue(controller.IsChromeVisible);
+	}
+
+	[TestMethod]
+	public void TappingTheCountdownWhileHeldStillShowsTheDots()
+	{
+		var controller = Controller();
+		controller.IsHeld = true;
+
+		controller.TapStage();
+
+		Assert.AreEqual(HomeMode.Dots, controller.Mode);
+	}
+
+	[TestMethod]
+	public void GoingDownToOneEventRemovesThePreviews()
+	{
+		var controller = Controller(2);
+
+		controller.EventCount = 1;
+
+		Assert.AreEqual(HomeMode.Dots, controller.Mode);
+	}
+
+	[TestMethod]
+	public void GoingDownToOneEventBringsBackTheButtons()
+	{
+		var controller = Faded();
+
+		controller.EventCount = 1;
+
+		Assert.IsTrue(controller.IsChromeVisible);
+	}
+
+	[TestMethod]
+	public void ANewFirstEventAppearsWithItsButtons()
+	{
+		var controller = Controller(1);
+		controller.TapStage();
+		controller.EventCount = 0;
+
+		controller.EventCount = 1;
+
+		Assert.IsTrue(controller.IsChromeVisible);
+	}
+
+	[TestMethod]
+	public void GoBackFromFadedDotsShowsPreviewsWithButtons()
+	{
+		var controller = Faded();
+
+		Assert.IsTrue(controller.GoBack());
+
+		Assert.AreEqual(HomeMode.Previews, controller.Mode);
+		Assert.IsTrue(controller.IsChromeVisible);
+	}
+
+	[TestMethod]
 	public void ChangesAreAnnounced()
 	{
 		var controller = Controller();
