@@ -44,6 +44,9 @@ public partial class CountdownsApp : Application, IApplication
 	public CountdownsApp()
 	{
 		this.InitializeComponent();
+
+		// The app has its own high contrast colours; automatic backplates would box the text of the pills.
+		HighContrastAdjustment = ApplicationHighContrastAdjustment.None;
 		UnhandledException += OnUnhandledException;
 	}
 
@@ -231,7 +234,6 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddScoped<GetProViewModel>();
 		services.AddTransient<CountdownEditorViewModel>();
 		services.AddTransient<RecurrenceEditorViewModel>();
-		services.AddTransient<CountdownDetailViewModel>();
 		services.AddTransient<NewCountdownViewModel>();
 
 		services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);

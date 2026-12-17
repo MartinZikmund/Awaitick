@@ -68,10 +68,25 @@ public class NavigationService : INavigationService
 		}
 	}
 
-	public void Initialize() =>
+	/// <summary>
+	/// Listens to the system back button. Windows desktop apps have none, so there it does nothing.
+	/// </summary>
+	public void Initialize()
+	{
+#if HAS_UNO
 		SystemNavigationManager.GetForCurrentView().BackRequested += NavigationManagerBackRequested;
+#endif
+	}
 
-	private void NavigationManagerBackRequested(object? sender, BackRequestedEventArgs? e) => GoBack();
+	// The page goes first (it may leave full screen or show its previews), then the app goes back.
+	// Left unhandled, the platform does what it does, such as closing the app.
+	private void NavigationManagerBackRequested(object? sender, BackRequestedEventArgs e)
+	{
+		if ((Frame.Content is IHandlesBack page && page.TryHandleBack()) || GoBack())
+		{
+			e.Handled = true;
+		}
+	}
 
 	public void ClearBackStack()
 	{

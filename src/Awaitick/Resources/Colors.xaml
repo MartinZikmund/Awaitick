@@ -12,11 +12,6 @@
                 x:Key="PageBackgroundBrush"
                 TintColor="{ThemeResource PageBackgroundSolidColor}"
                 TintOpacity="0.8" />
-            <AcrylicBrush
-                x:Key="FloatingToolbarBackgroundBrush"
-                FallbackColor="#CC000000"
-                TintColor="#000000"
-                TintOpacity="0.6" />
             <SolidColorBrush x:Key="PillBackgroundBrush" Color="#AA000000" />
             <StaticResource x:Key="PillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
             <SolidColorBrush x:Key="PillBorderBrush" Color="#2EFFFFFF" />
@@ -33,11 +28,16 @@
             <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
             <SolidColorBrush x:Key="TileTextBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TileBorderBrush" Color="Transparent" />
             <LinearGradientBrush x:Key="TileVeilBrush" StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Offset="0.3" Color="#00000000" />
                 <GradientStop Offset="0.65" Color="#59000000" />
                 <GradientStop Offset="1" Color="#B3000000" />
             </LinearGradientBrush>
+            <SolidColorBrush x:Key="PageDotBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="PageDotDimBrush" Color="#99FFFFFF" />
+            <SolidColorBrush x:Key="PageDotsBackgroundBrush" Color="#26000000" />
+            <SolidColorBrush x:Key="PageDotsHoverBrush" Color="#66000000" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <Color x:Key="PageBackgroundSolidColor">#F3F3F3</Color>
@@ -51,11 +51,6 @@
                 x:Key="PageBackgroundBrush"
                 TintColor="{ThemeResource PageBackgroundSolidColor}"
                 TintOpacity="0.8" />
-            <AcrylicBrush
-                x:Key="FloatingToolbarBackgroundBrush"
-                FallbackColor="#CCFFFFFF"
-                TintColor="#FFFFFF"
-                TintOpacity="0.6" />
             <SolidColorBrush x:Key="PillBackgroundBrush" Color="#D9FFFFFF" />
             <StaticResource x:Key="PillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
             <SolidColorBrush x:Key="PillBorderBrush" Color="#22000000" />
@@ -72,11 +67,16 @@
             <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
             <SolidColorBrush x:Key="TileTextBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TileBorderBrush" Color="Transparent" />
             <LinearGradientBrush x:Key="TileVeilBrush" StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Offset="0.3" Color="#00000000" />
                 <GradientStop Offset="0.65" Color="#59000000" />
                 <GradientStop Offset="1" Color="#B3000000" />
             </LinearGradientBrush>
+            <SolidColorBrush x:Key="PageDotBrush" Color="#1A1A1A" />
+            <SolidColorBrush x:Key="PageDotDimBrush" Color="#991A1A1A" />
+            <SolidColorBrush x:Key="PageDotsBackgroundBrush" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="PageDotsHoverBrush" Color="#80FFFFFF" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
             <StaticResource x:Key="PageBackgroundSolidColor" ResourceKey="SystemColorWindowColor" />
@@ -84,7 +84,6 @@
             <SolidColorBrush x:Key="AppOverlayBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="PageHeaderBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="PageBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
-            <SolidColorBrush x:Key="FloatingToolbarBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="PillBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
             <SolidColorBrush x:Key="PillForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
             <SolidColorBrush x:Key="PillBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
@@ -97,7 +96,12 @@
             <SolidColorBrush x:Key="ProForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
             <SolidColorBrush x:Key="TileTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TileBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TileVeilBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PageDotBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="PageDotDimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="PageDotsBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PageDotsHoverBrush" Color="{ThemeResource SystemColorWindowColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

@@ -69,6 +69,13 @@
             </StackPanel>
         </StackPanel>
 
+        <!--  An outline in high contrast only, where the photo is veiled.  -->
+        <Border
+            BorderBrush="{ThemeResource TileBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            IsHitTestVisible="False" />
+
         <!--  The event being shown  -->
         <Border
             BorderBrush="{ThemeResource TileCurrentBorderBrush}"

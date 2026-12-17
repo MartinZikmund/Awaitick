@@ -209,17 +209,6 @@
         <Setter Property="Margin" Value="0" />
     </Style>
 
-    <!--<win:Style x:Key="EventGridViewStyle" TargetType="controls:EventsGridView">
-        <Setter Property="DesiredWidth" Value="500" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="Margin" Value="0" />
-        <Setter Property="ItemHeight" Value="240" />
-        <Setter Property="OneRowModeEnabled" Value="False" />
-        <Setter Property="StretchContentForSingleRow" Value="True" />
-        <Setter Property="IsItemClickEnabled" Value="True" />
-        <Setter Property="SelectionMode" Value="None" />
-    </win:Style>-->
-
     <Style x:Key="NavigationBackButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="{ThemeResource NavigationViewBackButtonBackground}" />
         <Setter Property="Foreground" Value="{ThemeResource NavigationViewItemForeground}" />
@@ -310,18 +299,6 @@
         <Style.Setters>
             <Setter Property="Margin" Value="1,30,0,6" />
         </Style.Setters>
-    </Style>
-
-    <Style x:Key="FloatingToolbarButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Width" Value="44" />
-        <Setter Property="Height" Value="44" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="CornerRadius" Value="22" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
     <!-- Pill buttons and chips: round, themed by the Pill* and Panel* brushes, 40 high at the least. -->

@@ -1,0 +1,52 @@
+<Button
+    x:Class="Awaitick.Controls.PageDots"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml"
+    AutomationProperties.AutomationId="PageDots"
+    AutomationProperties.Name="{xaml:Localize Key=ShowPreviews}"
+    Padding="22,16"
+    HorizontalContentAlignment="Center"
+    VerticalContentAlignment="Center"
+    Background="{ThemeResource PageDotsBackgroundBrush}"
+    BorderBrush="Transparent"
+    BorderThickness="2"
+    CornerRadius="24"
+    ToolTipService.ToolTip="{xaml:Localize Key=ShowPreviews}">
+    <Button.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="PageDotsHoverBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="PageDotsHoverBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="PageDotsHoverBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="PageDotsHoverBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="PageDotsHoverBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="PageDotsHoverBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="PageDotsHoverBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="PageDotsHoverBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SystemColorWindowColorBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SystemColorWindowColorBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="SystemColorHighlightColorBrush" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="DotStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource PageDotDimBrush}" />
+            </Style>
+            <Style x:Key="CurrentDotStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource PageDotBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </Button.Resources>
+
+    <StackPanel
+        x:Name="DotsPanel"
+        VerticalAlignment="Center"
+        Orientation="Horizontal"
+        Spacing="8" />
+</Button>

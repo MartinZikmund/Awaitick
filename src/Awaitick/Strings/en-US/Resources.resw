@@ -1287,4 +1287,49 @@
   <data name="Unit_Seconds_Short" xml:space="preserve">
     <value>s</value>
   </data>
+  <data name="NewEvent" xml:space="preserve">
+    <value>New event</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Sort_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Sort_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Sort_MyOrder" xml:space="preserve">
+    <value>My order</value>
+  </data>
+  <data name="Sort_SoonestFirst" xml:space="preserve">
+    <value>Soonest first</value>
+  </data>
+  <data name="Sort_LatestFirst" xml:space="preserve">
+    <value>Latest first</value>
+  </data>
+  <data name="Sort_AToZ" xml:space="preserve">
+    <value>A to Z</value>
+  </data>
+  <data name="Sort_ZToA" xml:space="preserve">
+    <value>Z to A</value>
+  </data>
+  <data name="MoveEarlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveLater" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="ShowPreviews" xml:space="preserve">
+    <value>Show previews of all events</value>
+  </data>
+  <data name="GetPro" xml:space="preserve">
+    <value>Get Pro</value>
+  </data>
+  <data name="ExitFullScreen" xml:space="preserve">
+    <value>Exit full screen</value>
+  </data>
+  <data name="EventPreviews" xml:space="preserve">
+    <value>Events</value>
+  </data>
 </root>

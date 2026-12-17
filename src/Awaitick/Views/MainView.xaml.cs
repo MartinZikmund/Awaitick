@@ -1,106 +1,413 @@
-﻿using Awaitick.Core.Models;
+﻿using System.Collections.Specialized;
+using System.ComponentModel;
+using Awaitick.Controls;
+using Awaitick.Controls.Composition;
+using Awaitick.Core.Infrastructure;
+using Awaitick.Core.Messages;
+using Awaitick.Core.Models;
+using Awaitick.Core.Services.Home;
 using Awaitick.Core.ViewModels;
+using Awaitick.Services.Localization;
+using Awaitick.Services.Navigation;
+using Awaitick.Views.Home;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+using VirtualKey = Windows.System.VirtualKey;
+#if HAS_UNO
+using WindowActivationState = Windows.UI.Core.CoreWindowActivationState;
+#endif
 
 namespace Awaitick.Views;
 
-public sealed partial class MainView : MainViewBase
+/// <summary>
+/// The home page: one event full size, with previews of the others or dots, and buttons that fade when not needed.
+/// </summary>
+public sealed partial class MainView : MainViewBase, IHandlesBack
 {
-	private DispatcherQueueTimer _timer;
+	private readonly DispatcherQueueTimer _clock;
+	private readonly StageSwiper _swiper;
+	private readonly IMessenger _messenger = IoC.GetRequiredService<IMessenger>();
+	private HomeIdle? _idle;
+	private HomeChrome? _chrome;
+	private CaptionButtonsArea? _caption;
+	private MainViewModel? _listeningTo;
+	private Window? _window;
+	private bool _isShown;
 
 	public MainView()
 	{
 		InitializeComponent();
 		NavigationCacheMode = NavigationCacheMode.Required;
-		_timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
-		_timer.Interval = TimeSpan.FromMilliseconds(1000);
-		_timer.Tick += _timer_Tick;
-
-		Unloaded += MainView_Unloaded;
+		_clock = DispatcherQueue.GetForCurrentThread().CreateTimer();
+		_clock.Interval = TimeSpan.FromSeconds(1);
+		_clock.Tick += (_, _) => ViewModel?.Tick(_chrome?.IsStripShown == true && ViewModel.Home.IsChromeVisible);
+		_swiper = new StageSwiper(StageHost, Stage.PhotoLayer, Stage.TextLayer);
+		_swiper.Swiped += OnSwiped;
+		Stage.RegisterPropertyChangedCallback(EventStage.TextElementThemeProperty, (_, _) => OnTextThemeChanged());
+#if HAS_UNO
+		FullScreenButton.Visibility = Visibility.Collapsed;
+#endif
+		Loaded += OnLoaded;
+		Unloaded += OnUnloaded;
+		SizeChanged += (_, _) => ApplyLayout(animate: false);
+		TopBar.SizeChanged += (_, _) => ReserveTitleBar();
+		Root.GotFocus += (_, _) => _chrome?.UpdateFocusHold(XamlRoot);
+		Root.LostFocus += (_, _) => _chrome?.UpdateFocusHold(XamlRoot);
 	}
 
-	private void MainView_Unloaded(object sender, RoutedEventArgs e) => _timer.Stop();
+	public override bool BlendsInTitleBar => true;
 
-	private void _timer_Tick(DispatcherQueueTimer sender, object args)
-	{
-		if (ViewModel is not null)
-		{
-			//update data on view model
-			ViewModel.UpdateCountdowns();
-		}
-	}
+	public static Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
+
+	public static Visibility Hide(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
+
+	public static string FullScreenText(bool isFullScreen) => Localizer.Instance.GetString(isFullScreen ? "ExitFullScreen" : "FullScreen");
+
+	public static string FullScreenGlyph(bool isFullScreen) => isFullScreen ? "" : "";
+
+	public bool TryHandleBack() => ViewModel?.TryHandleBack() == true;
 
 	protected override void OnNavigatedTo(NavigationEventArgs e)
 	{
 		base.OnNavigatedTo(e);
-		_timer.Start();
+		_isShown = true;
+		_clock.Start();
+		OnTextThemeChanged();
 	}
 
 	protected override void OnNavigatedFrom(NavigationEventArgs e)
 	{
 		base.OnNavigatedFrom(e);
-		_timer.Stop();
+		_isShown = false;
+		_clock.Stop();
+		_chrome?.Reset();
+		_caption?.SetPassthrough(false);
 	}
 
-	private void ItemsView_ItemInvoked(ItemsView sender, ItemsViewItemInvokedEventArgs args)
+	protected override void OnKeyDown(KeyRoutedEventArgs e)
 	{
-		if (args.InvokedItem is CountdownViewModel vm)
+		base.OnKeyDown(e);
+		if (ViewModel is not { } viewModel || e.Handled)
 		{
-			vm.GoToDetail();
-		}
-	}
-
-	private const double ListLayoutThreshold = 520;
-	private const double ScrollViewerEdgePadding = 12;
-	private const double GridMinItemWidth = 480;
-	private const double GridMinItemHeight = 320;
-	private const double GridSpacing = 20;
-
-	private readonly UniformGridLayout _gridLayout = new()
-	{
-		ItemsJustification = UniformGridLayoutItemsJustification.Center,
-		ItemsStretch = UniformGridLayoutItemsStretch.Fill,
-		MaximumRowsOrColumns = 3,
-		MinColumnSpacing = GridSpacing,
-		MinItemHeight = GridMinItemHeight,
-		MinItemWidth = GridMinItemWidth,
-		MinRowSpacing = GridSpacing,
-		Orientation = Orientation.Horizontal,
-	};
-
-	private readonly StackLayout _listLayout = new()
-	{
-		Spacing = 20,
-	};
-
-	private void EventsGrid_SizeChanged(object sender, SizeChangedEventArgs e)
-	{
-		if (e.NewSize.Width < ListLayoutThreshold)
-		{
-			if (CountdownItemsView.Layout != _listLayout)
-			{
-				CountdownItemsView.Layout = _listLayout;
-			}
-
 			return;
 		}
 
-		// Compute how many columns fit the available width (minus ScrollViewer padding),
-		// allowing for the inter-column spacing. No upper cap, so wide/ultra-wide displays
-		// can show more than three columns.
-		var availableWidth = e.NewSize.Width - (ScrollViewerEdgePadding * 2);
-		var columns = Math.Max(1, (int)Math.Floor((availableWidth + GridSpacing) / (GridMinItemWidth + GridSpacing)));
-
-		_gridLayout.MaximumRowsOrColumns = columns;
-
-		// Reassign the layout when transitioning from the list (or the XAML-seeded layout)
-		// to force the ItemsView to pick up the responsive grid; the column change above
-		// re-lays out subsequent resizes in place.
-		if (CountdownItemsView.Layout != _gridLayout)
+		switch (e.Key)
 		{
-			CountdownItemsView.Layout = _gridLayout;
+			case VirtualKey.Left or VirtualKey.Up when viewModel.HasSeveralEvents:
+				_swiper.Go(-1);
+				e.Handled = true;
+				break;
+			case VirtualKey.Right or VirtualKey.Down when viewModel.HasSeveralEvents:
+				_swiper.Go(1);
+				e.Handled = true;
+				break;
+			case VirtualKey.Enter when viewModel.HasSeveralEvents:
+				if (viewModel.Home.Mode == HomeMode.Previews)
+				{
+					viewModel.Home.TapStage();
+				}
+				else
+				{
+					viewModel.Home.TapDots();
+				}
+
+				e.Handled = true;
+				break;
+			case VirtualKey.Escape:
+				e.Handled = viewModel.TryHandleBack();
+				break;
 		}
 	}
+
+	private void OnLoaded(object sender, RoutedEventArgs e)
+	{
+		if (ViewModel is not { } viewModel)
+		{
+			return;
+		}
+
+		Listen(viewModel);
+		Strip.ItemsSource = viewModel.Events;
+		Strip.ItemMenu = CreateMenu;
+		_chrome = new HomeChrome(viewModel.Home, Chrome, Strip, Dots, EventButtons, _messenger);
+		_idle = new HomeIdle(viewModel.Home, this, Dots, IsSomethingOpen);
+		_idle.Start();
+		_caption?.Stop();
+		_caption = new CaptionButtonsArea(TopBar, (Application.Current as CountdownsApp)?.MainWindow, Shell?.HasCustomTitleBar == true);
+		_caption.Changed += OnCaptionChanged;
+		_caption.Start();
+		UpdateEvents();
+		ApplyLayout(animate: false);
+		OnTextThemeChanged();
+
+		_window = (Application.Current as CountdownsApp)?.MainWindow;
+		if (_window is not null)
+		{
+			_window.Activated -= OnWindowActivated;
+			_window.Activated += OnWindowActivated;
+		}
+
+		TakeFocus();
+	}
+
+	private void OnUnloaded(object sender, RoutedEventArgs e)
+	{
+		Listen(null);
+		if (_window is not null)
+		{
+			_window.Activated -= OnWindowActivated;
+			_window = null;
+		}
+
+		_idle?.Stop();
+		if (_caption is not null)
+		{
+			_caption.Changed -= OnCaptionChanged;
+			_caption.Stop();
+		}
+	}
+
+	// Arrows, Enter and Escape need the focus on the page; after loading or coming back to the window nothing may have it.
+	private void TakeFocus() => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+	{
+		if (XamlRoot is { } root && !IsInside(FocusManager.GetFocusedElement(root) as DependencyObject))
+		{
+			Focus(FocusState.Programmatic);
+		}
+	});
+
+	private bool IsInside(DependencyObject? element)
+	{
+		for (var current = element; current is not null; current = VisualTreeHelper.GetParent(current))
+		{
+			if (current == this)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private void OnWindowActivated(object sender, WindowActivatedEventArgs args)
+	{
+		if (args.WindowActivationState != WindowActivationState.Deactivated)
+		{
+			TakeFocus();
+		}
+	}
+
+	private void Listen(MainViewModel? viewModel)
+	{
+		if (_listeningTo is not null)
+		{
+			_listeningTo.PropertyChanged -= OnViewModelPropertyChanged;
+			_listeningTo.Events.CollectionChanged -= OnEventsChanged;
+			_listeningTo.Home.Changed -= OnHomeChanged;
+		}
+
+		_listeningTo = viewModel;
+		if (viewModel is not null)
+		{
+			viewModel.PropertyChanged += OnViewModelPropertyChanged;
+			viewModel.Events.CollectionChanged += OnEventsChanged;
+			viewModel.Home.Changed += OnHomeChanged;
+		}
+	}
+
+	private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		switch (e.PropertyName)
+		{
+			case nameof(MainViewModel.Current):
+				UpdateEvents();
+				Strip.BringCurrentIntoView(animate: true);
+				break;
+			case nameof(MainViewModel.HasSeveralEvents):
+				ApplyLayout(animate: true);
+				break;
+		}
+	}
+
+	private void OnEventsChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateEvents();
+
+	private void OnHomeChanged(object? sender, EventArgs e) => ApplyLayout(animate: true);
+
+	private void OnCaptionChanged(object? sender, EventArgs e) => ApplyLayout(animate: false);
+
+	private void UpdateEvents()
+	{
+		if (ViewModel is not { } viewModel)
+		{
+			return;
+		}
+
+		Dots.Count = viewModel.Events.Count;
+		Dots.CurrentIndex = viewModel.Current is { } current ? viewModel.Events.IndexOf(current) : 0;
+		_swiper.IsEnabled = viewModel.HasSeveralEvents;
+	}
+
+	private void ApplyLayout(bool animate)
+	{
+		if (ViewModel is not { } viewModel || _chrome is null || _caption is null || ActualWidth <= 0)
+		{
+			return;
+		}
+
+		var titleBarHeight = (double)Application.Current.Resources["TitleBarHeight"];
+		var inTitleBar = _caption.HasCaptionButtons;
+		var top = inTitleBar ? (titleBarHeight - 40) / 2 : 14;
+		var right = inTitleBar ? _caption.RightInset + 4 : 18;
+		var topBarBottom = inTitleBar ? titleBarHeight + 8 : top + 44;
+		TopBar.Margin = new Thickness(0, top, right, 0);
+		AppNameText.Visibility = Hide(inTitleBar);
+		AppNameText.Margin = new Thickness(18, top + 10, 0, 0);
+
+		var metrics = HomeMetrics.Get(ActualWidth, ActualHeight, topBarBottom);
+		var home = viewModel.Home;
+		var onSide = metrics.HasSideStrip;
+		SortButton.Visibility = Show(metrics.ShowsSort && viewModel.HasSeveralEvents);
+		EditLabel.Visibility = Show(metrics.ShowsButtonLabels);
+
+		// New event keeps its label unless the buttons would reach the left edge.
+		NewEventLabel.Visibility = Visibility.Visible;
+		TopBar.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+		NewEventLabel.Visibility = Show(TopBar.DesiredSize.Width <= ActualWidth - right - 12);
+
+		Strip.SetLayout(onSide ? Orientation.Vertical : Orientation.Horizontal, metrics.TileWidth, metrics.TileHeight, metrics.TileGap, metrics.StripPadding);
+		Strip.HorizontalAlignment = onSide ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
+		Strip.VerticalAlignment = onSide ? VerticalAlignment.Stretch : VerticalAlignment.Bottom;
+		Strip.Width = onSide ? metrics.StripExtent : double.NaN;
+		Strip.Height = onSide ? double.NaN : metrics.StripExtent;
+
+		Dots.Orientation = onSide ? Orientation.Vertical : Orientation.Horizontal;
+		Dots.HorizontalAlignment = onSide ? HorizontalAlignment.Right : HorizontalAlignment.Center;
+		Dots.VerticalAlignment = onSide ? VerticalAlignment.Center : VerticalAlignment.Bottom;
+		Dots.Margin = onSide ? new Thickness(0, 0, 8, 0) : new Thickness(0, 0, 0, 8);
+
+		var isSolo = home.EventCount == 1;
+		EventButtons.HorizontalAlignment = metrics.CentresEventButtons ? HorizontalAlignment.Center : HorizontalAlignment.Right;
+		EventButtons.VerticalAlignment = VerticalAlignment.Bottom;
+		EventButtons.Margin = new Thickness(0, 0, metrics.CentresEventButtons ? 0 : 18, isSolo ? metrics.SoloEventButtonsBottom : metrics.EventButtonsBottom);
+
+		Stage.ContentInset = home.EventCount switch
+		{
+			0 => new Thickness(0, topBarBottom, 0, 0),
+			1 => metrics.SoloInset,
+			_ => home.Mode == HomeMode.Previews ? metrics.PreviewsInset : metrics.DotsInset,
+		};
+
+		_swiper.Orientation = onSide ? Orientation.Vertical : Orientation.Horizontal;
+		var wasStripShown = _chrome.IsStripShown;
+		_chrome.IsStripOnSide = onSide;
+		_chrome.Apply(animate);
+		_caption.SetPassthrough(_isShown && home.IsChromeVisible);
+		ReserveTitleBar();
+		if (_chrome.IsStripShown && !wasStripShown)
+		{
+			Strip.BringCurrentIntoView(animate: false);
+		}
+	}
+
+	private void ReserveTitleBar()
+	{
+		if (_caption?.HasCaptionButtons == true)
+		{
+			Shell?.ReserveTitleBarRight(TopBar.Margin.Right + TopBar.ActualWidth + 8);
+		}
+	}
+
+	// Title bar buttons, the dots and the app name are on the photo, so they follow the event's text.
+	private void OnTextThemeChanged()
+	{
+		var theme = ViewModel?.Current is null ? ElementTheme.Default : Stage.TextElementTheme;
+		Dots.RequestedTheme = theme;
+		AppNameText.RequestedTheme = theme;
+		if (_isShown)
+		{
+			_messenger.Send(new TitleBarThemeOverrideMessage(theme switch
+			{
+				ElementTheme.Dark => ApplicationTheme.Dark,
+				ElementTheme.Light => ApplicationTheme.Light,
+				_ => null,
+			}));
+		}
+	}
+
+	private bool IsSomethingOpen() =>
+		XamlRoot is { } root && VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Any(popup => popup.Child is not ToolTip);
+
+	private void OnSwiped(object? sender, int direction)
+	{
+		if (direction > 0)
+		{
+			ViewModel?.NextCommand.Execute(null);
+		}
+		else
+		{
+			ViewModel?.PreviousCommand.Execute(null);
+		}
+
+		_idle?.Wake();
+	}
+
+	private void OnStageTapped(object sender, TappedRoutedEventArgs e)
+	{
+		Focus(FocusState.Pointer);
+		if (_idle?.IsTapSwallowed != false || ViewModel is not { HasEvents: true } viewModel)
+		{
+			return;
+		}
+
+		viewModel.Home.TapStage();
+	}
+
+	private void OnStageContextRequested(UIElement sender, ContextRequestedEventArgs args)
+	{
+		if (ViewModel?.Current is not { } current)
+		{
+			return;
+		}
+
+		args.Handled = true;
+		FlyoutShowOptions options = new();
+		if (args.TryGetPosition(StageHost, out var point))
+		{
+			options.Position = point;
+		}
+
+		CreateMenu(current).ShowAt(StageHost, options);
+	}
+
+	private MenuFlyout CreateMenu(CountdownViewModel countdown)
+	{
+		var several = ViewModel?.HasSeveralEvents == true;
+		var menu = EventMenu.Create(countdown, several ? ViewModel!.MoveEarlierCommand : null, several ? ViewModel!.MoveLaterCommand : null, Strip.Orientation);
+		menu.Opened += OnMenuOpened;
+		menu.Closed += OnMenuClosed;
+		return menu;
+	}
+
+	private void OnMenuOpened(object? sender, object e) => _chrome?.SetHeld("menu", true);
+
+	private void OnMenuClosed(object? sender, object e) => _chrome?.SetHeld("menu", false);
+
+	private void OnDotsClick(object sender, RoutedEventArgs e) => ViewModel?.Home.TapDots();
+
+	private void OnStripItemInvoked(object? sender, CountdownViewModel countdown) => ViewModel?.SelectCommand.Execute(countdown);
+
+	private void OnStripItemMoved(object? sender, CountdownViewModel countdown)
+	{
+		if (ViewModel is { } viewModel)
+		{
+			_ = viewModel.MoveEventAsync(countdown.Id, viewModel.Events.IndexOf(countdown));
+		}
+	}
+
+	private void OnStripDraggingChanged(object? sender, bool isDragging) => _chrome?.SetHeld("drag", isDragging);
 }
 
 public abstract partial class MainViewBase : PageBase<MainViewModel>

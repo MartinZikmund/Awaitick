@@ -1287,4 +1287,49 @@
   <data name="Unit_Seconds_Short" xml:space="preserve">
     <value>s</value>
   </data>
+  <data name="NewEvent" xml:space="preserve">
+    <value>Nová událost</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Řazení</value>
+  </data>
+  <data name="Sort_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Sort_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Sort_MyOrder" xml:space="preserve">
+    <value>Vlastní pořadí</value>
+  </data>
+  <data name="Sort_SoonestFirst" xml:space="preserve">
+    <value>Nejbližší první</value>
+  </data>
+  <data name="Sort_LatestFirst" xml:space="preserve">
+    <value>Nejvzdálenější první</value>
+  </data>
+  <data name="Sort_AToZ" xml:space="preserve">
+    <value>A až Z</value>
+  </data>
+  <data name="Sort_ZToA" xml:space="preserve">
+    <value>Z až A</value>
+  </data>
+  <data name="MoveEarlier" xml:space="preserve">
+    <value>Posunout dopředu</value>
+  </data>
+  <data name="MoveLater" xml:space="preserve">
+    <value>Posunout dozadu</value>
+  </data>
+  <data name="ShowPreviews" xml:space="preserve">
+    <value>Zobrazit náhledy všech událostí</value>
+  </data>
+  <data name="GetPro" xml:space="preserve">
+    <value>Získat Pro</value>
+  </data>
+  <data name="ExitFullScreen" xml:space="preserve">
+    <value>Ukončit celou obrazovku</value>
+  </data>
+  <data name="EventPreviews" xml:space="preserve">
+    <value>Události</value>
+  </data>
 </root>
