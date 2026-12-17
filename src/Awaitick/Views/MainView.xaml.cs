@@ -143,6 +143,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		Strip.ItemsSource = viewModel.Events;
 		Strip.ItemMenu = CreateMenu;
 		_chrome = new HomeChrome(viewModel.Home, Chrome, Strip, Dots, EventButtons, _messenger);
+		_idle?.Stop();
 		_idle = new HomeIdle(viewModel.Home, this, Dots, IsSomethingOpen);
 		_idle.Start();
 		_caption?.Stop();
