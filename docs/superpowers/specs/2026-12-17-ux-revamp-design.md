@@ -44,7 +44,7 @@ It would be a failure if: the app looks great with Christmas and unreadable with
 ### Home (the stage)
 
 - One event fills the window: photo, countdown in the event's layout and font, name, date, repeat summary.
-- All events wait in a strip along the bottom, each with its photo, days left and name; the one being shown is highlighted. On narrow or short windows the strip becomes dots.
+- All events wait in a strip along the bottom, each with its photo, days left and name; the one being shown is highlighted. The previews are there on every size, so several countdowns are always visible: about three at once on a phone, and down the right side when the window is short.
 - Move between events by selecting in the strip, swiping, or the left and right arrow keys.
 - Top right: **New event** (with text), **All events**, **Sort**, **Settings**. On narrow screens Sort is only on the All events page. Users without Pro also get a Get Pro entry in the same place.
 - The app opens on the first event in the current order. A notification or tile opens its event on the opened-event page, as today, and Back then shows that event on the stage. Coming back from another page keeps the event that was showing.
@@ -53,15 +53,19 @@ It would be a failure if: the app looks great with Christmas and unreadable with
 
 ### Opened event
 
-- Selecting the stage (click, tap, Enter) opens the event: the strip, dots and top buttons go away. Only the event is left.
-- Back, Edit, Share, Delete and Full screen show for 3 seconds and fade out; any pointer move, tap or key brings them back. Today's detail page already does this for its toolbar; Back joins in, and the fade works on every platform.
+![On a phone](2026-12-17-ux-revamp/phone.jpg)
+
+- Selecting the stage (click, tap, Enter) opens the event: the strip and top buttons go away. Only the event is left.
+- Swipe left and right, or use the left and right arrow keys, to move through the events in the current order. It stops at the first and last event. In editing, swiping does nothing.
+- Dots at the bottom (`PipsPager`) show where you are and can be selected; with many events only some dots show at a time.
+- The dots, Back, Edit, Share, Delete and Full screen show for 3 seconds and fade out; any pointer move, tap, swipe or key brings them back. Today's detail page already does this for its toolbar; Back joins in, and the fade works on every platform.
 - Full screen works only on Windows today, so its button shows only where it works.
-- Back button, Escape and the system back gesture return to the stage. In full screen, Escape leaves full screen first.
+- Back button, Escape and the system back gesture return to the stage, showing the event last swiped to. The system's own edge-swipe back gesture wins over swiping events. In full screen, Escape leaves full screen first.
 - Focused or screen-reader-focused buttons never fade.
 
 ### All events
 
-- A grid of all events in the current order. Selecting one shows it on the stage.
+- A grid of all events in the current order, each with days, hours and minutes left, ticking live. Tiles grow on large screens so a few events do not look lost (the mockup does not show this yet). Selecting one shows it on the stage.
 - This is where phones sort and rearrange.
 
 ### Sorting
@@ -153,12 +157,14 @@ Per event. All six adapt to every screen size.
 
 ## Screen sizes
 
-![All sizes](2026-12-17-ux-revamp/sizes.jpg)
+![Stage at all sizes](2026-12-17-ux-revamp/sizes-home.jpg)
+
+![Editing at all sizes](2026-12-17-ux-revamp/sizes.jpg)
 
 | Space | Browsing | Editing |
 | :-- | :-- | :-- |
-| Narrow (under 560 wide) | Dots | Event at the top, panel below |
-| Short (up to 520 high, 560 or wider) | Dots | Event on the left, panel on the right |
+| Narrow (under 560 wide) | Small previews along the bottom | Event at the top, panel below |
+| Short (up to 520 high, 560 or wider) | Previews down the right side | Event on the left, panel on the right |
 | Medium (560 to 1000 wide) | Strip | Event at the top, panel at the bottom |
 | Wide (over 1000) | Strip | Event on the left, floating panel on the right |
 | Very wide (2200 and up) | Strip | As wide, with buttons and panels about a quarter larger (the mockup does not show this yet) |
@@ -169,7 +175,7 @@ Checked at 360x640, 390x844, 844x390, 640x500, 820x1180, 1180x820, 1366x768, 192
 
 ## Keyboard and screen reader
 
-- Everything works without a mouse: arrows browse, Enter opens, Escape goes back, Ctrl+N adds. Focus moves into a panel when it opens and back to its button when it closes.
+- Everything works without a mouse: arrows browse on the stage and in an opened event, Enter opens, Escape goes back, Ctrl+N adds. Focus moves into a panel when it opens and back to its button when it closes.
 - A screen reader hears one sentence per event ("Christmas, 7 days, 7 hours left, Friday 25 December") and is not interrupted every second.
 - Large system text sizes do not cut anything off.
 
@@ -213,6 +219,7 @@ Exact spacing, timings and easing, how movement and effects are drawn, which bun
 ## Calls made for Martin
 
 - The order in date sort puts finished events last.
+- Swiping stops at the ends instead of going round.
 - Existing events get Drift and Confetti, but keep today's layout and thin digits (Classic, Thin).
 - Existing events with "Default" text colour get the automatic one.
 - One-off events celebrate for 24 hours, then quietly show how long ago they were.
