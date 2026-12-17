@@ -8,6 +8,7 @@
     <!--  "7 sleeps until Christmas". The name ends the sentence, so editing puts the box there.  -->
     <StackPanel MaxWidth="{x:Bind State.Metrics.SleepsMaxWidth, Mode=OneWay}" HorizontalAlignment="Left">
         <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
             FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
             FontSize="{x:Bind State.Metrics.SleepsSize, Mode=OneWay}"
             FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"

@@ -99,7 +99,9 @@ public sealed partial class DigitText : UserControl
 
 		while (_cells.Children.Count < text.Length)
 		{
-			_cells.Children.Add(new TextBlock { TextAlignment = TextAlignment.Center, IsTextScaleFactorEnabled = false });
+			TextBlock cell = new() { TextAlignment = TextAlignment.Center, IsTextScaleFactorEnabled = false };
+			AutomationProperties.SetAccessibilityView(cell, AccessibilityView.Raw);
+			_cells.Children.Add(cell);
 		}
 
 		for (var i = 0; i < text.Length; i++)

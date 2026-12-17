@@ -56,8 +56,9 @@
     </UserControl.Resources>
 
     <StackPanel x:Name="Root" Spacing="4">
-        <!--  Name, read only  -->
+        <!--  Name, read only; the stage already says it  -->
         <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
             FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
             FontSize="{x:Bind NameSize, Mode=OneWay}"
             FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
@@ -115,12 +116,13 @@
                 StrokeThickness="2" />
         </Grid>
 
-        <!--  Date and repeat, read only  -->
+        <!--  Date and repeat, read only; the stage already says it  -->
         <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
             FontSize="{x:Bind DateSize, Mode=OneWay}"
             Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
             MaxLines="2"
-            Text="{x:Bind local:StageText.DateLine(State.Countdown.TargetDateString, State.Countdown.RecurrenceSummary), Mode=OneWay}"
+            Text="{x:Bind local:StageText.DateLine(State.Countdown.DateText, State.Countdown.RecurrenceSummary), Mode=OneWay}"
             TextAlignment="{x:Bind TextAlignment, Mode=OneWay}"
             TextTrimming="CharacterEllipsis"
             TextWrapping="Wrap"
@@ -139,7 +141,7 @@
                     HorizontalAlignment="Left"
                     FontSize="{x:Bind DateSize, Mode=OneWay}"
                     SizeChanged="OnDateSizeChanged"
-                    Text="{x:Bind local:StageText.DateLine(State.Countdown.TargetDateString, State.Countdown.RecurrenceSummary), Mode=OneWay}"
+                    Text="{x:Bind local:StageText.DateLine(State.Countdown.DateText, State.Countdown.RecurrenceSummary), Mode=OneWay}"
                     TextAlignment="{x:Bind TextAlignment, Mode=OneWay}"
                     TextWrapping="Wrap" />
                 <Line
