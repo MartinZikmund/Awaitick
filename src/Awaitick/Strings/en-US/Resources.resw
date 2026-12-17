@@ -1200,4 +1200,55 @@
   <data name="Celebration_Unit_Days_Many" xml:space="preserve">
     <value>days</value>
   </data>
+  <data name="Sleeps_Today" xml:space="preserve">
+    <value>It's today: {0}</value>
+  </data>
+  <data name="Sleeps_One" xml:space="preserve">
+    <value>1 sleep until {0}</value>
+  </data>
+  <data name="Sleeps_Few" xml:space="preserve">
+    <value>{0} sleeps until {1}</value>
+  </data>
+  <data name="Sleeps_Many" xml:space="preserve">
+    <value>{0} sleeps until {1}</value>
+  </data>
+  <data name="TimeAgo_One" xml:space="preserve">
+    <value>1 day ago</value>
+  </data>
+  <data name="TimeAgo_Few" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="TimeAgo_Many" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="Celebration_Caption_Repeating" xml:space="preserve">
+    <value>Celebrating until {0}, then counting down again</value>
+  </data>
+  <data name="Spoken_Days_One" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Spoken_Days_Few" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Spoken_Days_Many" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Spoken_Hours_One" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="Spoken_Hours_Few" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="Spoken_Hours_Many" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="Spoken_Less_Than_Hour" xml:space="preserve">
+    <value>less than an hour</value>
+  </data>
+  <data name="Spoken_Summary" xml:space="preserve">
+    <value>{0}, {1} left, {2}</value>
+  </data>
+  <data name="Spoken_Summary_Arrived" xml:space="preserve">
+    <value>{0}, it is here, {1}</value>
+  </data>
 </root>

@@ -1200,4 +1200,55 @@
   <data name="Celebration_Unit_Days_Many" xml:space="preserve">
     <value>dní</value>
   </data>
+  <data name="Sleeps_Today" xml:space="preserve">
+    <value>Už dnes: {0}</value>
+  </data>
+  <data name="Sleeps_One" xml:space="preserve">
+    <value>Ještě se jednou vyspíš a je to tu: {0}</value>
+  </data>
+  <data name="Sleeps_Few" xml:space="preserve">
+    <value>Ještě se {0}× vyspíš a je to tu: {1}</value>
+  </data>
+  <data name="Sleeps_Many" xml:space="preserve">
+    <value>Ještě se {0}× vyspíš a je to tu: {1}</value>
+  </data>
+  <data name="TimeAgo_One" xml:space="preserve">
+    <value>před 1 dnem</value>
+  </data>
+  <data name="TimeAgo_Few" xml:space="preserve">
+    <value>před {0} dny</value>
+  </data>
+  <data name="TimeAgo_Many" xml:space="preserve">
+    <value>před {0} dny</value>
+  </data>
+  <data name="Celebration_Caption_Repeating" xml:space="preserve">
+    <value>Slaví se do {0}, pak odpočet začne znovu</value>
+  </data>
+  <data name="Spoken_Days_One" xml:space="preserve">
+    <value>1 den</value>
+  </data>
+  <data name="Spoken_Days_Few" xml:space="preserve">
+    <value>{0} dny</value>
+  </data>
+  <data name="Spoken_Days_Many" xml:space="preserve">
+    <value>{0} dní</value>
+  </data>
+  <data name="Spoken_Hours_One" xml:space="preserve">
+    <value>1 hodina</value>
+  </data>
+  <data name="Spoken_Hours_Few" xml:space="preserve">
+    <value>{0} hodiny</value>
+  </data>
+  <data name="Spoken_Hours_Many" xml:space="preserve">
+    <value>{0} hodin</value>
+  </data>
+  <data name="Spoken_Less_Than_Hour" xml:space="preserve">
+    <value>méně než hodina</value>
+  </data>
+  <data name="Spoken_Summary" xml:space="preserve">
+    <value>{0}, zbývá {1}, {2}</value>
+  </data>
+  <data name="Spoken_Summary_Arrived" xml:space="preserve">
+    <value>{0}, už je tu, {1}</value>
+  </data>
 </root>

@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Globalization;
+using Awaitick.Core.Models.Display;
 using Awaitick.Core.Services.Countdowns;
+using Awaitick.Core.Services.Display;
 using Awaitick.Core.Services.Recurrence;
 using Microsoft.UI.Xaml.Media;
 
@@ -14,6 +16,9 @@ public partial class CountdownViewModel : ObservableObject
 	private TimeSpan _cachedTimeLeft;
 	private bool _cachedHasFinished;
 	private DateTimeOffset? _rolloverAt;
+	private int _cachedSleeps;
+	private int _cachedDaysAgo;
+	private CelebrationInfo _celebration = CelebrationInfo.NotYet;
 
 	public CountdownViewModel(EventCountdown eventCountdown, ICountdownsManager? countdownsManager)
 	{
@@ -24,6 +29,7 @@ public partial class CountdownViewModel : ObservableObject
 		_cachedTimeLeft = _eventCountdown.TargetDateTime - now;
 		_cachedHasFinished = _eventCountdown.TargetDateTime < now;
 		_rolloverAt = _countdownsManager?.GetRolloverTime(_eventCountdown);
+		ReadClock(now);
 	}
 
 	public EventCountdown Model => _eventCountdown;
@@ -78,6 +84,22 @@ public partial class CountdownViewModel : ObservableObject
 		? RecurrenceSummaryFormatter.Current.Format(rule, seriesStart)
 		: null;
 
+	public CountdownLayout Layout => _eventCountdown.Layout;
+
+	public CountdownFont Font => _eventCountdown.Font;
+
+	public PhotoMovement Movement => _eventCountdown.Movement;
+
+	public CelebrationEffect Effect => _eventCountdown.Effect;
+
+	public string SleepsText => SleepsTextFormatter.Current.Format(_cachedSleeps, Name);
+
+	public bool IsCelebrating => _celebration.IsCelebrating;
+
+	public string? CelebrationCaption => CelebrationCaptionFormatter.Current.Format(_celebration, IsRecurring, _cachedDaysAgo);
+
+	public string SpokenSummary => SpokenSummaryFormatter.Current.Format(Name, _cachedTimeLeft, TargetDateTime);
+
 	[RelayCommand]
 	public void GoToDetail() => _countdownsManager?.GoToDetail(this);
 
@@ -114,6 +136,14 @@ public partial class CountdownViewModel : ObservableObject
 		OnPropertyChanged(nameof(CelebrationMessage));
 		OnPropertyChanged(nameof(IsRecurring));
 		OnPropertyChanged(nameof(RecurrenceSummary));
+		OnPropertyChanged(nameof(Layout));
+		OnPropertyChanged(nameof(Font));
+		OnPropertyChanged(nameof(Movement));
+		OnPropertyChanged(nameof(Effect));
+		OnPropertyChanged(nameof(SleepsText));
+		OnPropertyChanged(nameof(CelebrationCaption));
+		OnPropertyChanged(nameof(IsCelebrating));
+		OnPropertyChanged(nameof(SpokenSummary));
 		UpdateBindings();
 	}
 
@@ -156,11 +186,45 @@ public partial class CountdownViewModel : ObservableObject
 			OnPropertyChanged(nameof(HasFinished));
 		}
 
+		var previousSleeps = _cachedSleeps;
+		var previousDaysAgo = _cachedDaysAgo;
+		var previousCelebration = _celebration;
+		ReadClock(now);
+
+		if (previousSleeps != _cachedSleeps)
+		{
+			OnPropertyChanged(nameof(SleepsText));
+		}
+
+		if (previousCelebration.IsCelebrating != _celebration.IsCelebrating)
+		{
+			OnPropertyChanged(nameof(IsCelebrating));
+		}
+
+		if (previousCelebration.HasArrived != _celebration.HasArrived
+			|| previousCelebration.IsCelebrating != _celebration.IsCelebrating
+			|| previousDaysAgo != _cachedDaysAgo)
+		{
+			OnPropertyChanged(nameof(CelebrationCaption));
+		}
+
+		if (previousTimeLeft.Days != timeLeft.Days || previousTimeLeft.Hours != timeLeft.Hours || previousTimeLeft.Ticks > 0 != timeLeft.Ticks > 0)
+		{
+			OnPropertyChanged(nameof(SpokenSummary));
+		}
+
 		// The celebration of a repeating event is over: move on to the next occurrence, once.
 		if (_rolloverAt is { } rolloverAt && now >= rolloverAt)
 		{
 			_rolloverAt = null;
 			_ = _countdownsManager?.RollOverAsync(this);
 		}
+	}
+
+	private void ReadClock(DateTimeOffset now)
+	{
+		_cachedSleeps = SleepCounter.Count(now, _eventCountdown.TargetDateTime, TimeZoneInfo.Local);
+		_celebration = CelebrationClock.Get(_eventCountdown, now);
+		_cachedDaysAgo = _celebration.HasArrived ? SleepCounter.Count(_eventCountdown.TargetDateTime, now, TimeZoneInfo.Local) : 0;
 	}
 }
