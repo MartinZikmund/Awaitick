@@ -16,7 +16,7 @@ public class ShownEventNotificationsTests
 
 	public ShownEventNotificationsTests() => _shown = new(_service, _preferences, _time);
 
-	private static EventCountdown Event(string id) => new() { Id = id };
+	private static EventCountdown Event(string id) => new() { Id = id, TargetDateTime = new DateTimeOffset(2026, 12, 25, 0, 0, 0, TimeSpan.Zero) };
 
 	[TestMethod]
 	public void NothingIsTouchedWhenNotificationsAreOff()

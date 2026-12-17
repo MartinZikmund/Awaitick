@@ -39,8 +39,15 @@ public class ShownEventNotifications
 		_context = SynchronizationContext.Current ?? _context;
 		if (_shown?.Id == eventCountdown?.Id)
 		{
-			// The same event after an edit or a rollover: keep its fresh dates for silencing.
+			// The same event after an edit or a rollover: keep its fresh dates, and silence the new date too.
+			var dateChanged = _silenced is not null && eventCountdown is not null && _silenced.TargetDateTime != eventCountdown.TargetDateTime;
 			_shown = eventCountdown;
+			if (dateChanged)
+			{
+				_silenced = null;
+				Update();
+			}
+
 			return;
 		}
 
