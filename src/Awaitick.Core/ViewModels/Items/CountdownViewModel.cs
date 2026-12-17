@@ -78,6 +78,11 @@ public partial class CountdownViewModel : ObservableObject
 
 	public string TargetDateString => TargetDateTime.ToLocalTime().ToString("f", CultureInfo.CurrentCulture);
 
+	/// <summary>
+	/// The date as the event shows it: without the time when it is midnight.
+	/// </summary>
+	public string DateText => EventDateText.Format(TargetDateTime.ToLocalTime().DateTime, CultureInfo.CurrentCulture);
+
 	public string CelebrationMessage => _eventCountdown.CelebrationMessage;
 
 	public bool IsRecurring => _eventCountdown.IsRecurring;
@@ -136,6 +141,7 @@ public partial class CountdownViewModel : ObservableObject
 		OnPropertyChanged(nameof(BackgroundColor));
 		OnPropertyChanged(nameof(TargetDateTime));
 		OnPropertyChanged(nameof(TargetDateString));
+		OnPropertyChanged(nameof(DateText));
 		OnPropertyChanged(nameof(CelebrationMessage));
 		OnPropertyChanged(nameof(IsRecurring));
 		OnPropertyChanged(nameof(RecurrenceSummary));
