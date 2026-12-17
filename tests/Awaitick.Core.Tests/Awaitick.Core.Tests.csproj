@@ -8,11 +8,16 @@
 
 	<ItemGroup>
 		<PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
+		<!-- Same version the Uno heads bring. -->
+		<PackageReference Include="SkiaSharp" Version="3.119.2" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.2" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<!-- The real strings, so tests check what users read. -->
 		<Content Include="..\..\src\Awaitick\Strings\**\*.resw" LinkBase="Strings" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="..\..\src\Awaitick\Assets\EventBackgrounds\*.jpg" LinkBase="Assets\EventBackgrounds" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="..\..\src\Awaitick\Assets\Fonts\*.ttf" LinkBase="Assets\Fonts" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 	<ItemGroup>
