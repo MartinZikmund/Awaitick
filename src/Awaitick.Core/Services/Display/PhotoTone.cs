@@ -5,6 +5,17 @@ namespace Awaitick.Core.Services.Display;
 /// </summary>
 public record PhotoTone(double Dark, double Average, double Bright)
 {
+	private const int MaxSide = 64;
+
+	/// <summary>
+	/// The size to decode a photo at: its shape, at most 64 pixels on the long side.
+	/// </summary>
+	public static (int Width, int Height) ScaledSize(int width, int height)
+	{
+		var scale = Math.Min(1.0, (double)MaxSide / Math.Max(width, height));
+		return (Math.Max(1, (int)Math.Round(width * scale)), Math.Max(1, (int)Math.Round(height * scale)));
+	}
+
 	public static PhotoTone FromPixels(ReadOnlySpan<byte> rgba)
 	{
 		List<double> values = new(rgba.Length / 4);

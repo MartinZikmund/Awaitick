@@ -42,7 +42,8 @@ public class BuiltInPhotosTests
 	private static PhotoTone Measure(string path)
 	{
 		using var source = SKBitmap.Decode(path);
-		using var small = source.Resize(new SKImageInfo(64, 64, SKColorType.Rgba8888, SKAlphaType.Unpremul), new SKSamplingOptions(SKFilterMode.Linear));
+		var (width, height) = PhotoTone.ScaledSize(source.Width, source.Height);
+		using var small = source.Resize(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Unpremul), new SKSamplingOptions(SKFilterMode.Linear));
 		return PhotoTone.FromPixels(small.GetPixelSpan());
 	}
 }

@@ -12,7 +12,7 @@ public partial class PhotoToneReader
 		var file = await StorageFile.GetFileFromApplicationUriAsync(photo);
 		using var stream = await file.OpenReadAsync();
 		var decoder = await BitmapDecoder.CreateAsync(stream);
-		var (width, height) = FitInside((int)decoder.PixelWidth, (int)decoder.PixelHeight);
+		var (width, height) = PhotoTone.ScaledSize((int)decoder.PixelWidth, (int)decoder.PixelHeight);
 
 		var data = await decoder.GetPixelDataAsync(
 			BitmapPixelFormat.Rgba8,

@@ -109,4 +109,25 @@ public class TextLegibilityTests
 	[TestMethod]
 	public void PixelsWithoutAnythingToMeasureThrow() =>
 		Assert.Throws<ArgumentException>(() => PhotoTone.FromPixels(new byte[8]));
+
+	[TestMethod]
+	[DataRow(0.01, 0.17, 0.85)]
+	[DataRow(0.05, 0.30, 0.81)]
+	[DataRow(0.14, 0.35, 0.57)]
+	public void AutomaticKeepsLightTextOnPhotosThatAreMostlyDark(double dark, double average, double bright)
+	{
+		var look = TextLegibility.Choose(new PhotoTone(dark, average, bright), 1, Dark, TextTheme.Default);
+
+		Assert.IsTrue(look.IsLight);
+	}
+
+	[TestMethod]
+	[DataRow(255, 255, 255)]
+	[DataRow(255, 250, 205)]
+	public void AutomaticUsesDarkTextOnPaleColours(int r, int g, int b)
+	{
+		var look = TextLegibility.Choose(null, 0, Color.FromArgb(255, (byte)r, (byte)g, (byte)b), TextTheme.Default);
+
+		Assert.IsFalse(look.IsLight);
+	}
 }

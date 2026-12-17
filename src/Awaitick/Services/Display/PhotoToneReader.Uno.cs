@@ -13,7 +13,7 @@ public partial class PhotoToneReader
 		using var stream = await file.OpenStreamForReadAsync();
 
 		using var source = SKBitmap.Decode(stream) ?? throw new InvalidDataException("The photo could not be decoded.");
-		var (width, height) = FitInside(source.Width, source.Height);
+		var (width, height) = PhotoTone.ScaledSize(source.Width, source.Height);
 		using var small = source.Resize(
 			new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Unpremul),
 			new SKSamplingOptions(SKFilterMode.Linear));

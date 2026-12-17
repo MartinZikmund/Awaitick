@@ -25,17 +25,14 @@ public static class TextLegibility
 		}
 
 		photo ??= new PhotoTone(0, 0, 0);
-		var lightShade = ShadeNeeded(photo, photoStrength, backdrop, isLight: true);
-		var darkShade = ShadeNeeded(photo, photoStrength, backdrop, isLight: false);
-
 		var isLight = chosen switch
 		{
 			TextTheme.Light => true,
 			TextTheme.Dark => false,
-			_ => lightShade <= darkShade,
+			_ => AverageBehindText(photo, photoStrength, backdrop) <= 0.5,
 		};
 
-		return new TextLook(isLight, isLight ? lightShade : darkShade);
+		return new TextLook(isLight, ShadeNeeded(photo, photoStrength, backdrop, isLight));
 	}
 
 	internal static double WorstContrast(PhotoTone photo, double photoStrength, Color backdrop, TextLook look)
@@ -51,6 +48,10 @@ public static class TextLegibility
 		linear <= 0.0031308 ? linear * 12.92 : 1.055 * Math.Pow(linear, 1 / 2.4) - 0.055;
 
 	private static double Worst(PhotoTone photo, bool isLight) => isLight ? photo.Bright : photo.Dark;
+
+	// Light text unless what is behind it is, on average, light.
+	private static double AverageBehindText(PhotoTone photo, double photoStrength, Color backdrop) =>
+		ShadedLuminance(photo.Average, photoStrength, backdrop, isLight: true, shade: 0);
 
 	private static double ShadeNeeded(PhotoTone photo, double photoStrength, Color backdrop, bool isLight)
 	{
