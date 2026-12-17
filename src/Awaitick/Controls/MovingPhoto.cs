@@ -56,7 +56,6 @@ public sealed partial class MovingPhoto : UserControl
 		_fadeTimer.IsRepeating = false;
 		_fadeTimer.Tick += (_, _) => OnFadeFinished();
 
-		// UISettings.AnimationsEnabledChanged is not raised in a desktop app, so the setting is checked now and then.
 		_motionCheck = DispatcherQueue.GetForCurrentThread().CreateTimer();
 		_motionCheck.Interval = TimeSpan.FromSeconds(2);
 		_motionCheck.Tick += (_, _) => UpdateMotion();
@@ -115,13 +114,14 @@ public sealed partial class MovingPhoto : UserControl
 	{
 		if (!IsPreview)
 		{
+			// Loaded can come twice without Unloaded in between, so handlers are never added twice.
+			Unhook();
 			_xamlRoot = XamlRoot;
 			if (_xamlRoot is not null)
 			{
 				_xamlRoot.Changed += OnXamlRootChanged;
 			}
 
-			_motionCheck.Start();
 			_preferences = IoC.GetService<IAppPreferences>();
 			if (_preferences is not null)
 			{
@@ -135,22 +135,26 @@ public sealed partial class MovingPhoto : UserControl
 
 	private void OnUnloaded(object sender, RoutedEventArgs e)
 	{
+		Unhook();
+		_motionCheck.Stop();
+		_fadeTimer.Stop();
+		_isFading = false;
+		StopMotion();
+	}
+
+	private void Unhook()
+	{
 		if (_xamlRoot is not null)
 		{
 			_xamlRoot.Changed -= OnXamlRootChanged;
 			_xamlRoot = null;
 		}
 
-		_motionCheck.Stop();
 		if (_preferences is not null)
 		{
 			_preferences.MovingBackgroundsChanged -= OnMovingBackgroundsChanged;
 			_preferences = null;
 		}
-
-		_fadeTimer.Stop();
-		_isFading = false;
-		StopMotion();
 	}
 
 	private void OnMovingBackgroundsChanged(object? sender, EventArgs e) => DispatcherQueue.TryEnqueue(UpdateMotion);
@@ -164,8 +168,6 @@ public sealed partial class MovingPhoto : UserControl
 	private void OnSizeChanged(object sender, SizeChangedEventArgs e)
 	{
 		Clip = new RectangleGeometry { Rect = new Rect(0, 0, ActualWidth, ActualHeight) };
-		_mover.Width = ActualWidth;
-		_mover.Height = ActualHeight;
 		var motion = PhotoFrame.GetMotion(Movement);
 		ElementCompositionPreview.GetElementVisual(_mover).CenterPoint =
 			new Vector3((float)(ActualWidth * motion.CenterX), (float)(ActualHeight / 2), 0);
@@ -333,25 +335,39 @@ public sealed partial class MovingPhoto : UserControl
 		}
 	}
 
-	private bool CanMove() =>
+	private bool MayMove() =>
 		IsMoving
 		&& !IsPreview
 		&& Movement != PhotoMovement.Still
 		&& _shownSource is not null
 		&& IsLoaded
-		&& _preferences?.MovingBackgrounds != false
-		&& AnimationsEnabled;
+		&& _preferences?.MovingBackgrounds != false;
 
 	private void UpdateMotion()
 	{
-		if (!CanMove())
+		var mayMove = MayMove();
+		var isHidden = XamlRoot?.IsHostVisible == false;
+
+		// The system animation setting raises no event in a desktop app: it is checked now and then, only while a shown photo may move.
+		if (mayMove && !isHidden)
+		{
+			if (!_motionCheck.IsRunning)
+			{
+				_motionCheck.Start();
+			}
+		}
+		else
+		{
+			_motionCheck.Stop();
+		}
+
+		if (!mayMove || !AnimationsEnabled)
 		{
 			StopMotion();
 			return;
 		}
 
 		var visual = ElementCompositionPreview.GetElementVisual(_mover);
-		var isHidden = XamlRoot?.IsHostVisible == false;
 		if (_runningMovement == Movement)
 		{
 			// Hidden windows keep their place and carry on where they were when shown again.
