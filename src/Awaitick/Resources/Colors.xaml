@@ -31,6 +31,13 @@
             <StaticResource x:Key="PanelBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
             <SolidColorBrush x:Key="ProBrush" Color="#F8D605" />
             <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
+            <SolidColorBrush x:Key="TileTextBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="#FFFFFF" />
+            <LinearGradientBrush x:Key="TileVeilBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0.3" Color="#00000000" />
+                <GradientStop Offset="0.65" Color="#59000000" />
+                <GradientStop Offset="1" Color="#B3000000" />
+            </LinearGradientBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <Color x:Key="PageBackgroundSolidColor">#F3F3F3</Color>
@@ -63,6 +70,13 @@
             <StaticResource x:Key="PanelBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
             <SolidColorBrush x:Key="ProBrush" Color="#F8D605" />
             <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
+            <SolidColorBrush x:Key="TileTextBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="#FFFFFF" />
+            <LinearGradientBrush x:Key="TileVeilBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0.3" Color="#00000000" />
+                <GradientStop Offset="0.65" Color="#59000000" />
+                <GradientStop Offset="1" Color="#B3000000" />
+            </LinearGradientBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
             <StaticResource x:Key="PageBackgroundSolidColor" ResourceKey="SystemColorWindowColor" />
@@ -81,6 +95,9 @@
             <SolidColorBrush x:Key="PanelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="ProBrush" Color="{ThemeResource SystemColorHighlightColor}" />
             <SolidColorBrush x:Key="ProForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="TileTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TileVeilBrush" Color="{ThemeResource SystemColorWindowColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

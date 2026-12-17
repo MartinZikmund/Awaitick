@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="Awaitick.Controls.EventStage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls"
+    AutomationProperties.AutomationId="EventStage"
+    IsTabStop="False">
+
+    <Grid x:Name="Root">
+        <!--  Colour behind the photo; transparent lets the app background show.  -->
+        <Border x:Name="Backdrop" />
+
+        <local:MovingPhoto x:Name="Photo" />
+
+        <local:StageShade x:Name="Shade">
+            <local:StageShade.RenderTransform>
+                <TranslateTransform x:Name="ShadeShift" />
+            </local:StageShade.RenderTransform>
+        </local:StageShade>
+
+        <!--  High contrast: the photo is veiled so system text colours read on it.  -->
+        <Rectangle
+            x:Name="HighContrastVeil"
+            IsHitTestVisible="False"
+            Opacity="0.85"
+            Visibility="Collapsed" />
+
+        <Grid x:Name="ContentArea">
+            <Grid.RenderTransform>
+                <TranslateTransform x:Name="ContentShift" />
+            </Grid.RenderTransform>
+
+            <!--  Shrinks the layout only when it would not fit, e.g. with large system text.  -->
+            <Viewbox x:Name="LayoutBox" StretchDirection="DownOnly" />
+
+            <StackPanel
+                x:Name="CelebrationPanel"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="12"
+                Visibility="Collapsed">
+                <TextBlock
+                    x:Name="CelebrationText"
+                    MaxLines="3"
+                    TextAlignment="Center"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="WrapWholeWords" />
+                <TextBlock
+                    x:Name="CelebrationCaptionText"
+                    FontSize="18"
+                    TextAlignment="Center"
+                    TextWrapping="WrapWholeWords" />
+                <!--  Task 11 puts Celebrate again here.  -->
+                <StackPanel
+                    x:Name="CelebrationActions"
+                    Margin="0,12,0,0"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="8" />
+            </StackPanel>
+        </Grid>
+
+        <!--  Task 11 plays the celebration effects here.  -->
+        <Grid x:Name="CelebrationEffects" IsHitTestVisible="False" />
+    </Grid>
+</UserControl>

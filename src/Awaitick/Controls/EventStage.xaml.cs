@@ -1,0 +1,456 @@
+using System.ComponentModel;
+using Awaitick.Controls.Layouts;
+using Awaitick.Core.Infrastructure;
+using Awaitick.Core.Models;
+using Awaitick.Core.Models.Display;
+using Awaitick.Core.Resources;
+using Awaitick.Core.Services.Display;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Media.Animation;
+using Windows.Foundation;
+using Windows.UI;
+using Windows.UI.ViewManagement;
+
+namespace Awaitick.Controls;
+
+/// <summary>
+/// One event drawn full size: colour, moving photo, a shade where the text is, and the text in the event's layout and font.
+/// </summary>
+public sealed partial class EventStage : UserControl
+{
+	private static readonly TimeSpan SlideDuration = TimeSpan.FromMilliseconds(320);
+	private static readonly Color LightText = Microsoft.UI.Colors.White;
+	private static readonly Color DarkText = Microsoft.UI.Colors.Black;
+
+	private readonly StageState _state = new();
+	private readonly AccessibilitySettings _accessibility = new();
+	private readonly UISettings _uiSettings = new();
+	private readonly DispatcherQueueTimer _speechTimer;
+	private CountdownViewModel? _listeningTo;
+	private CountdownLayout? _shownLayout;
+	private PhotoTone? _tone;
+	private Uri? _toneSource;
+	private Storyboard? _slide;
+	private Color _shadeColor = Microsoft.UI.Colors.Black;
+	private double _shadeStrength;
+
+	public EventStage()
+	{
+		InitializeComponent();
+		_speechTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
+		_speechTimer.Interval = TimeSpan.FromMinutes(1);
+		_speechTimer.Tick += (_, _) => UpdateSpokenSummary();
+		_state.DateRequested += (_, _) => DateRequested?.Invoke(this, EventArgs.Empty);
+		_state.PropertyChanged += OnStatePropertyChanged;
+		Loaded += OnLoaded;
+		Unloaded += OnUnloaded;
+		SizeChanged += (_, _) => Place();
+		ActualThemeChanged += (_, _) => UpdateLook();
+		LayoutBox.SizeChanged += (_, _) => UpdateShade();
+		CelebrationPanel.SizeChanged += (_, _) => UpdateShade();
+	}
+
+	public event EventHandler? DateRequested;
+
+	public CountdownViewModel? Countdown
+	{
+		get => (CountdownViewModel?)GetValue(CountdownProperty);
+		set => SetValue(CountdownProperty, value);
+	}
+
+	public static DependencyProperty CountdownProperty { get; } =
+		DependencyProperty.Register(nameof(Countdown), typeof(CountdownViewModel), typeof(EventStage), new PropertyMetadata(null, (d, _) => ((EventStage)d).OnCountdownChanged()));
+
+	/// <summary>
+	/// Space taken by the strip, the dots or a panel. The text moves out of it; the photo stays.
+	/// </summary>
+	public Thickness ContentInset
+	{
+		get => (Thickness)GetValue(ContentInsetProperty);
+		set => SetValue(ContentInsetProperty, value);
+	}
+
+	public static DependencyProperty ContentInsetProperty { get; } =
+		DependencyProperty.Register(nameof(ContentInset), typeof(Thickness), typeof(EventStage), new PropertyMetadata(default(Thickness), (d, _) => ((EventStage)d).SlideToInset()));
+
+	public bool IsPhotoMoving
+	{
+		get => (bool)GetValue(IsPhotoMovingProperty);
+		set => SetValue(IsPhotoMovingProperty, value);
+	}
+
+	public static DependencyProperty IsPhotoMovingProperty { get; } =
+		DependencyProperty.Register(nameof(IsPhotoMoving), typeof(bool), typeof(EventStage), new PropertyMetadata(false, (d, e) => ((EventStage)d).Photo.IsMoving = (bool)e.NewValue));
+
+	public bool IsNameEditable
+	{
+		get => (bool)GetValue(IsNameEditableProperty);
+		set => SetValue(IsNameEditableProperty, value);
+	}
+
+	public static DependencyProperty IsNameEditableProperty { get; } =
+		DependencyProperty.Register(nameof(IsNameEditable), typeof(bool), typeof(EventStage), new PropertyMetadata(false, (d, e) => ((EventStage)d)._state.IsNameEditable = (bool)e.NewValue));
+
+	public string EditableName
+	{
+		get => (string)GetValue(EditableNameProperty);
+		set => SetValue(EditableNameProperty, value);
+	}
+
+	public static DependencyProperty EditableNameProperty { get; } =
+		DependencyProperty.Register(nameof(EditableName), typeof(string), typeof(EventStage), new PropertyMetadata("", (d, e) => ((EventStage)d)._state.EditableName = (string?)e.NewValue ?? ""));
+
+	/// <summary>
+	/// Dark when the text is light and the other way round, for the title bar buttons.
+	/// </summary>
+	public ElementTheme TextElementTheme
+	{
+		get => (ElementTheme)GetValue(TextElementThemeProperty);
+		private set => SetValue(TextElementThemeProperty, value);
+	}
+
+	public static DependencyProperty TextElementThemeProperty { get; } =
+		DependencyProperty.Register(nameof(TextElementTheme), typeof(ElementTheme), typeof(EventStage), new PropertyMetadata(ElementTheme.Dark));
+
+	private static bool AnimationsEnabled => new UISettings().AnimationsEnabled;
+
+	private bool IsCentred => _shownLayout is CountdownLayout.Classic or CountdownLayout.Cards or CountdownLayout.Rings || Countdown?.HasFinished == true;
+
+	private void OnLoaded(object sender, RoutedEventArgs e)
+	{
+		_uiSettings.ColorValuesChanged += OnColorValuesChanged;
+		_speechTimer.Start();
+		Listen(Countdown);
+		Refresh();
+	}
+
+	private void OnUnloaded(object sender, RoutedEventArgs e)
+	{
+		_uiSettings.ColorValuesChanged -= OnColorValuesChanged;
+		_speechTimer.Stop();
+		_slide?.Stop();
+		Listen(null);
+	}
+
+	// Also raised when high contrast is switched on or off.
+	private void OnColorValuesChanged(UISettings sender, object args) => DispatcherQueue.TryEnqueue(UpdateLook);
+
+	private void OnStatePropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		if (e.PropertyName == nameof(StageState.EditableName) && EditableName != _state.EditableName)
+		{
+			EditableName = _state.EditableName;
+		}
+	}
+
+	private void OnCountdownChanged()
+	{
+		if (IsLoaded)
+		{
+			Listen(Countdown);
+			Refresh();
+		}
+	}
+
+	private void Listen(CountdownViewModel? countdown)
+	{
+		if (_listeningTo is not null)
+		{
+			_listeningTo.PropertyChanged -= OnCountdownPropertyChanged;
+		}
+
+		_listeningTo = countdown;
+		if (_listeningTo is not null)
+		{
+			_listeningTo.PropertyChanged += OnCountdownPropertyChanged;
+		}
+	}
+
+	private void OnCountdownPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		switch (e.PropertyName)
+		{
+			case nameof(CountdownViewModel.Layout):
+			case nameof(CountdownViewModel.HasFinished):
+			case nameof(CountdownViewModel.CelebrationMessage):
+			case nameof(CountdownViewModel.CelebrationCaption):
+				ShowLayout();
+				break;
+			case nameof(CountdownViewModel.Font):
+				ApplyFont();
+				break;
+			case nameof(CountdownViewModel.Movement):
+			case nameof(CountdownViewModel.BackgroundImageVerticalPosition):
+				ApplyPhoto();
+				break;
+			case nameof(CountdownViewModel.BackgroundImageUri):
+				ApplyPhoto();
+				_ = ReadToneAsync();
+				break;
+			case nameof(CountdownViewModel.BackgroundImageOpacity):
+			case nameof(CountdownViewModel.BackgroundColor):
+			case nameof(CountdownViewModel.Theme):
+				ApplyPhoto();
+				UpdateLook();
+				break;
+			case nameof(CountdownViewModel.Name):
+				UpdateSpokenSummary();
+				break;
+		}
+	}
+
+	private void Refresh()
+	{
+		_state.Countdown = Countdown;
+		ApplyFont();
+		ApplyPhoto();
+		ShowLayout();
+		UpdateSpokenSummary();
+		UpdateLook();
+		_ = ReadToneAsync();
+	}
+
+	private void ApplyFont()
+	{
+		var font = Countdown?.Font ?? CountdownFont.Modern;
+		_state.EventFont = CountdownFonts.Get(font);
+		_state.EventFontWeight = CountdownFonts.GetWeight(font);
+		CelebrationText.FontFamily = _state.EventFont;
+		CelebrationText.FontWeight = _state.EventFontWeight;
+	}
+
+	private void ApplyPhoto()
+	{
+		var countdown = Countdown;
+		Backdrop.Background = new SolidColorBrush(countdown?.BackgroundColor ?? Microsoft.UI.Colors.Transparent);
+		Photo.Source = countdown?.BackgroundImageUri;
+		Photo.Opacity = countdown?.BackgroundImageOpacity ?? 1;
+		Photo.VerticalPosition = countdown?.BackgroundImageVerticalPosition ?? 0.5;
+		Photo.Movement = countdown?.Movement ?? PhotoMovement.Still;
+	}
+
+	private void ShowLayout()
+	{
+		var countdown = Countdown;
+		var hasFinished = countdown?.HasFinished == true;
+		CelebrationPanel.Visibility = hasFinished ? Visibility.Visible : Visibility.Collapsed;
+		LayoutBox.Visibility = hasFinished || countdown is null ? Visibility.Collapsed : Visibility.Visible;
+		CelebrationText.Text = countdown?.CelebrationMessage ?? "";
+		CelebrationCaptionText.Text = countdown?.CelebrationCaption ?? "";
+		CelebrationCaptionText.Visibility = string.IsNullOrEmpty(CelebrationCaptionText.Text) ? Visibility.Collapsed : Visibility.Visible;
+
+		var layout = countdown?.Layout ?? CountdownLayout.BigNumber;
+		if (layout != _shownLayout)
+		{
+			_shownLayout = layout;
+			LayoutBox.Child = layout switch
+			{
+				CountdownLayout.Classic => new ClassicLayout(_state),
+				CountdownLayout.PhotoFirst => new PhotoFirstLayout(_state),
+				CountdownLayout.Cards => new CardsLayout(_state),
+				CountdownLayout.Rings => new RingsLayout(_state),
+				CountdownLayout.Sleeps => new SleepsLayout(_state),
+				_ => new BigNumberLayout(_state),
+			};
+		}
+
+		Place();
+	}
+
+	private void Place()
+	{
+		var width = ActualWidth;
+		var height = ActualHeight;
+		if (width <= 0 || height <= 0)
+		{
+			return;
+		}
+
+		var metrics = StageMetrics.Get(width, height);
+		var inset = ContentInset;
+		_state.Metrics = metrics;
+		_state.ContentWidth = Math.Max(0, width - inset.Left - inset.Right - 2 * metrics.SideMargin);
+
+		ContentArea.Margin = inset;
+		if (LayoutBox.Child is FrameworkElement layout)
+		{
+			layout.MaxWidth = _state.ContentWidth;
+		}
+
+		// Text on the left sits low, a little above whatever is below it; centred text sits in the middle.
+		var bottom = Math.Max(24, 0.12 * height - inset.Bottom);
+		LayoutBox.HorizontalAlignment = IsCentred ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+		LayoutBox.VerticalAlignment = IsCentred ? VerticalAlignment.Center : VerticalAlignment.Bottom;
+		LayoutBox.Margin = new Thickness(metrics.SideMargin, 16, metrics.SideMargin, IsCentred ? 16 : bottom);
+
+		CelebrationText.FontSize = Math.Clamp(0.1 * width, 44, 120);
+		CelebrationText.LineHeight = Math.Round(CelebrationText.FontSize * 1.05);
+		CelebrationPanel.MaxWidth = _state.ContentWidth;
+		CelebrationPanel.Margin = new Thickness(metrics.SideMargin, 16, metrics.SideMargin, 16);
+		UpdateShade();
+	}
+
+	private void SlideToInset()
+	{
+		if (!IsLoaded || ActualWidth <= 0)
+		{
+			Place();
+			return;
+		}
+
+		var before = TextArea();
+		_slide?.Stop();
+		Place();
+		UpdateLayout();
+		var after = TextArea();
+		if (before.IsEmpty || after.IsEmpty)
+		{
+			return;
+		}
+
+		var dx = before.X - after.X;
+		var dy = before.Y - after.Y;
+		if (!AnimationsEnabled || (Math.Abs(dx) < 1 && Math.Abs(dy) < 1))
+		{
+			return;
+		}
+
+		_slide = new Storyboard();
+		foreach (var shift in new[] { ContentShift, ShadeShift })
+		{
+			_slide.Children.Add(Slide(shift, "X", dx));
+			_slide.Children.Add(Slide(shift, "Y", dy));
+		}
+
+		_slide.Begin();
+	}
+
+	private static DoubleAnimation Slide(TranslateTransform target, string property, double from)
+	{
+		DoubleAnimation animation = new()
+		{
+			From = from,
+			To = 0,
+			Duration = SlideDuration,
+			EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+		};
+		Storyboard.SetTarget(animation, target);
+		Storyboard.SetTargetProperty(animation, property);
+		return animation;
+	}
+
+	private Rect TextArea()
+	{
+		FrameworkElement text = CelebrationPanel.Visibility == Visibility.Visible ? CelebrationPanel : LayoutBox;
+		if (text.ActualWidth <= 0 || text.ActualHeight <= 0)
+		{
+			return Rect.Empty;
+		}
+
+		return text.TransformToVisual(Root).TransformBounds(new Rect(0, 0, text.ActualWidth, text.ActualHeight));
+	}
+
+	private async Task ReadToneAsync()
+	{
+		var source = Countdown?.BackgroundImageUri;
+		if (source is null || source == _toneSource)
+		{
+			return;
+		}
+
+		_tone = null;
+		_toneSource = null;
+		var tone = await IoC.GetRequiredService<IPhotoToneReader>().ReadAsync(source);
+		if (Countdown?.BackgroundImageUri == source)
+		{
+			_tone = tone;
+			_toneSource = source;
+			UpdateLook();
+		}
+	}
+
+	private void UpdateLook()
+	{
+		if (_accessibility.HighContrast)
+		{
+			ApplyHighContrastLook();
+			return;
+		}
+
+		HighContrastVeil.Visibility = Visibility.Collapsed;
+		var countdown = Countdown;
+		var strength = countdown?.BackgroundImageUri is null ? 0 : countdown.BackgroundImageOpacity;
+		var tone = countdown?.BackgroundImageUri is { } source && source == _toneSource ? _tone : null;
+		var look = TextLegibility.Choose(tone, strength, BackdropColor(countdown), countdown?.Model.TextTheme ?? TextTheme.Default);
+
+		var text = look.IsLight ? LightText : DarkText;
+		var glass = look.IsLight ? Microsoft.UI.Colors.Black : Microsoft.UI.Colors.White;
+		_state.TextColor = text;
+		_state.TextBrush = new SolidColorBrush(text);
+		_state.GlassColor = WithAlpha(glass, 0x88);
+		_state.GlassBlur = 16;
+		_state.GlassBorderBrush = new SolidColorBrush(WithAlpha(text, 0x2E));
+		_state.RingTrackColor = WithAlpha(text, 0x38);
+		_state.DiscBrush = new SolidColorBrush(WithAlpha(glass, 0x66));
+		CelebrationText.Foreground = CelebrationCaptionText.Foreground = _state.TextBrush;
+		_shadeColor = glass;
+		_shadeStrength = look.Shade;
+
+		TextElementTheme = look.IsLight ? ElementTheme.Dark : ElementTheme.Light;
+		ContentArea.RequestedTheme = TextElementTheme;
+		UpdateShade();
+	}
+
+	private void ApplyHighContrastLook()
+	{
+		var window = SystemColor("SystemColorWindowColor");
+		var windowText = SystemColor("SystemColorWindowTextColor");
+		HighContrastVeil.Fill = new SolidColorBrush(window);
+		HighContrastVeil.Visibility = Visibility.Visible;
+		Shade.Hide();
+		_shadeStrength = 0;
+
+		_state.TextColor = windowText;
+		_state.TextBrush = new SolidColorBrush(windowText);
+		_state.GlassColor = window;
+		_state.GlassBlur = 0;
+		_state.GlassBorderBrush = new SolidColorBrush(windowText);
+		_state.RingTrackColor = SystemColor("SystemColorGrayTextColor");
+		_state.DiscBrush = new SolidColorBrush(window);
+		CelebrationText.Foreground = CelebrationCaptionText.Foreground = _state.TextBrush;
+		TextElementTheme = ElementTheme.Default;
+		ContentArea.RequestedTheme = ElementTheme.Default;
+	}
+
+	private void UpdateShade()
+	{
+		if (_shadeStrength <= 0 || Countdown is null)
+		{
+			Shade.Hide();
+			return;
+		}
+
+		var area = TextArea();
+		if (!area.IsEmpty)
+		{
+			Shade.Show(area, _shadeColor, _shadeStrength, IsCentred);
+		}
+	}
+
+	private Color BackdropColor(CountdownViewModel? countdown)
+	{
+		var page = ResourceAccessor.GetThemeResource<Color>("PageBackgroundSolidColor", ActualTheme);
+		var color = countdown?.BackgroundColor ?? Microsoft.UI.Colors.Transparent;
+		var alpha = color.A / 255.0;
+		byte Mix(byte top, byte bottom) => (byte)Math.Round(top * alpha + bottom * (1 - alpha));
+		return Color.FromArgb(0xFF, Mix(color.R, page.R), Mix(color.G, page.G), Mix(color.B, page.B));
+	}
+
+	private void UpdateSpokenSummary() =>
+		AutomationProperties.SetName(this, Countdown?.SpokenSummary ?? "");
+
+	private static Color WithAlpha(Color color, byte alpha) => Color.FromArgb(alpha, color.R, color.G, color.B);
+
+	private static Color SystemColor(string key) => (Color)Application.Current.Resources[key];
+}
