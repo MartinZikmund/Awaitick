@@ -106,12 +106,13 @@ public class EventCountdown
 	}
 
 	/// <summary>
-	/// What events created from now on look like; existing ones keep Classic and Thin.
+	/// What events created from now on look like; existing ones keep Classic, Thin and their photo strength.
 	/// </summary>
 	public static void ApplyNewEventLook(EventCountdown countdown)
 	{
 		countdown.Layout = CountdownLayout.BigNumber;
 		countdown.Font = CountdownFont.Modern;
+		countdown.BackgroundImageOpacity = 1;
 	}
 
 	[JsonIgnore]
