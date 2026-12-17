@@ -153,6 +153,79 @@ public class ShownEventNotificationsTests
 		Assert.AreEqual(1, failing.Attempts);
 	}
 
+	[TestMethod]
+	public void SwitchedOffWhileSilencedStillReleasesTheEvent()
+	{
+		_shown.Show(Event("a"));
+		_time.Advance(_wait);
+		_preferences.NotificationsEnabled = false;
+		_shown.Show(null);
+
+		CollectionAssert.AreEqual(new[] { "suppress a", "unsuppress" }, _service.Calls);
+	}
+
+	[TestMethod]
+	public void TheServiceIsCalledOnTheCallingContext()
+	{
+		RecordingContext context = new();
+		RunWith(context, () =>
+		{
+			_shown.Show(Event("a"));
+			_time.Advance(_wait);
+
+			CollectionAssert.AreEqual(Array.Empty<string>(), _service.Calls);
+			context.RunPosted();
+			CollectionAssert.AreEqual(new[] { "suppress a" }, _service.Calls);
+		});
+	}
+
+	[TestMethod]
+	public void ARunThatWasPostedBeforeAnotherEventWasShownDoesNothing()
+	{
+		RecordingContext context = new();
+		RunWith(context, () =>
+		{
+			_shown.Show(Event("a"));
+			_time.Advance(_wait);
+			_shown.Show(Event("b"));
+			context.RunPosted();
+
+			CollectionAssert.AreEqual(Array.Empty<string>(), _service.Calls);
+			_time.Advance(_wait);
+			context.RunPosted();
+			CollectionAssert.AreEqual(new[] { "suppress b" }, _service.Calls);
+		});
+	}
+
+	private static void RunWith(SynchronizationContext context, Action action)
+	{
+		var previous = SynchronizationContext.Current;
+		SynchronizationContext.SetSynchronizationContext(context);
+		try
+		{
+			action();
+		}
+		finally
+		{
+			SynchronizationContext.SetSynchronizationContext(previous);
+		}
+	}
+
+	private sealed class RecordingContext : SynchronizationContext
+	{
+		private readonly Queue<(SendOrPostCallback Callback, object? State)> _posted = new();
+
+		public override void Post(SendOrPostCallback d, object? state) => _posted.Enqueue((d, state));
+
+		public void RunPosted()
+		{
+			while (_posted.TryDequeue(out var work))
+			{
+				work.Callback(work.State);
+			}
+		}
+	}
+
 	private sealed class FailingService : IScheduledNotificationService
 	{
 		public int Attempts { get; private set; }
