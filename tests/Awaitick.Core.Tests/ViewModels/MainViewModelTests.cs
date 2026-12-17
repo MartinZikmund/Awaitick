@@ -1,6 +1,7 @@
 using System.Reflection;
 using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
+using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services.Countdowns;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.DeepLink;
@@ -348,6 +349,67 @@ public class MainViewModelTests
 		viewModel.ViewNavigatedFrom();
 
 		CollectionAssert.AreEqual(new[] { "suppress a", "unsuppress", "suppress b", "unsuppress" }, _notifications.Calls);
+	}
+
+	[TestMethod]
+	public void IsEmptyOnlyOnceLoadedWithoutEvents()
+	{
+		var viewModel = Create(new InMemoryDataService());
+		Assert.IsFalse(viewModel.IsEmpty);
+
+		viewModel.ViewNavigatedTo(null);
+
+		Assert.IsTrue(viewModel.IsEmpty);
+		Assert.IsFalse(viewModel.HasEvents);
+	}
+
+	[TestMethod]
+	public void ABirthdayIdeaOpensTheEditorOnWhen()
+	{
+		var viewModel = Opened(new InMemoryDataService());
+		var idea = WelcomeIdeas.Get(DateTimeOffset.Now).First(i => i.Preset.Key == "Birthday");
+
+		viewModel.PickIdeaCommand.Execute(idea);
+
+		CollectionAssert.AreEqual(new[] { nameof(CountdownEditorViewModel) }, _navigation.Navigations);
+		var model = (CountdownEditorViewModel.NavigationModel)_navigation.Parameters[0]!;
+		Assert.AreEqual("Birthday", model.PresetKey);
+		Assert.AreEqual(EditorPanel.When, model.OpenPanel);
+		Assert.AreEqual(CountdownEditorViewModel.EditorMode.Add, model.Mode);
+	}
+
+	[TestMethod]
+	public void AHolidayIdeaOpensTheEditorFilledIn()
+	{
+		var viewModel = Opened(new InMemoryDataService());
+		var idea = WelcomeIdeas.Get(DateTimeOffset.Now).Last();
+
+		viewModel.PickIdeaCommand.Execute(idea);
+
+		var model = (CountdownEditorViewModel.NavigationModel)_navigation.Parameters[0]!;
+		Assert.AreEqual(idea.Preset.Key, model.PresetKey);
+		Assert.IsNull(model.OpenPanel);
+	}
+
+	[TestMethod]
+	public void IdeasLeadToGetProWhenThreeEventsExist()
+	{
+		var viewModel = Opened(ThreeEvents());
+		viewModel.HasProLicense = false;
+
+		viewModel.PickIdeaCommand.Execute(WelcomeIdeas.Get(DateTimeOffset.Now)[0]);
+
+		CollectionAssert.AreEqual(new[] { nameof(GetProViewModel) }, _navigation.Navigations);
+	}
+
+	[TestMethod]
+	public void AllEventsOpensItsPage()
+	{
+		var viewModel = Opened(ThreeEvents());
+
+		viewModel.GoToAllEventsCommand.Execute(null);
+
+		CollectionAssert.AreEqual(new[] { nameof(AllEventsViewModel) }, _navigation.Navigations);
 	}
 
 	[TestMethod]

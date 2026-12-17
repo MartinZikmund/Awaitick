@@ -3,6 +3,7 @@ using System.Globalization;
 using Awaitick.Core.Configuration;
 using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
+using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services.Countdowns;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.DeepLink;
@@ -432,14 +433,37 @@ public partial class MainViewModel : PageViewModel
 	[RelayCommand]
 	private void Add()
 	{
+		if (CanStartNewEvent())
+		{
+			_navigationService.Navigate<NewCountdownViewModel>();
+		}
+	}
+
+	[RelayCommand]
+	private void PickIdea(WelcomeIdea? idea)
+	{
+		if (idea is not null && CanStartNewEvent())
+		{
+			// Ideas without a date open on When, where the date is picked.
+			_navigationService.Navigate<CountdownEditorViewModel>(
+				CountdownEditorViewModel.NavigationModel.CreateAddFromPreset(idea.Preset.Key, idea.Date is null ? EditorPanel.When : null));
+		}
+	}
+
+	// Without Pro the free limit sends people to the Pro page instead.
+	private bool CanStartNewEvent()
+	{
 		if (!HasProLicense && Events.Count >= FreeTierLimits.MaxCountdowns)
 		{
 			_navigationService.Navigate<GetProViewModel>();
-			return;
+			return false;
 		}
 
-		_navigationService.Navigate<NewCountdownViewModel>();
+		return true;
 	}
+
+	[RelayCommand]
+	private void GoToAllEvents() => _navigationService.Navigate<AllEventsViewModel>();
 
 	[RelayCommand]
 	private void GoToGetPro() => _navigationService.Navigate<GetProViewModel>();
