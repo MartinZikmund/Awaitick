@@ -16,7 +16,13 @@ internal sealed class RecordingNotificationService : IScheduledNotificationServi
 
 	public void UnscheduleCountdownNotification(EventCountdown eventCountdown) => Calls.Add($"unschedule {eventCountdown.Id}");
 
-	public void SuppressCountdownNotification(EventCountdown eventCountdown) => Calls.Add($"suppress {eventCountdown.Id}");
+	public EventCountdown? LastSuppressed { get; private set; }
+
+	public void SuppressCountdownNotification(EventCountdown eventCountdown)
+	{
+		Calls.Add($"suppress {eventCountdown.Id}");
+		LastSuppressed = eventCountdown;
+	}
 
 	public void UnSuppressAllCountdownNotifications() => Calls.Add("unsuppress");
 

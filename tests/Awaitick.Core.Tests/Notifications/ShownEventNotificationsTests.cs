@@ -132,6 +132,18 @@ public class ShownEventNotificationsTests
 	}
 
 	[TestMethod]
+	public void AnEditedEventIsSilencedWithItsNewDate()
+	{
+		_shown.Show(Event("a"));
+		EventCountdown edited = new() { Id = "a", TargetDateTime = new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero) };
+		_shown.Show(edited);
+		_time.Advance(_wait);
+
+		CollectionAssert.AreEqual(new[] { "suppress a" }, _service.Calls);
+		Assert.AreSame(edited, _service.LastSuppressed);
+	}
+
+	[TestMethod]
 	public void SwitchingNotificationsOffMeanwhileSchedulesNothing()
 	{
 		_shown.Show(Event("a"));
