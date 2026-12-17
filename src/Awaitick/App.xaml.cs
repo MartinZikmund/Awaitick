@@ -21,6 +21,8 @@ using CommunityToolkit.Mvvm.Messaging;
 using Uno.Resizetizer;
 using MZikmund.Toolkit.WinUI.Infrastructure;
 using Awaitick.Core.Services.Countdowns;
+using Awaitick.Core.Services.Display;
+using Awaitick.Services.Display;
 using MZikmund.Toolkit.WinUI.Services;
 using Awaitick.Services.Theming;
 using Awaitick.Services.Store;
@@ -253,6 +255,7 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddSingleton<ICountdownRolloverService, CountdownRolloverService>();
 		services.AddScoped<IImagePickerService, ImagePickerService>();
 		services.AddSingleton<IDefaultBackgrounds, DefaultBackgrounds>();
+		services.AddSingleton<IPhotoToneReader, PhotoToneReader>();
 		services.AddSingleton<IFileService, FileService>();
 		services.AddSingleton<ITileService, TileService>();
 		services.AddSingleton<IMailService, MailService>();
