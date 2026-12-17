@@ -1251,4 +1251,40 @@
   <data name="Spoken_Summary_Arrived" xml:space="preserve">
     <value>{0}, it is here, {1}</value>
   </data>
+  <data name="Unit_Hours_One" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="Unit_Hours_Few" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Unit_Hours_Many" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Unit_Minutes_One" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="Unit_Minutes_Few" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Unit_Minutes_Many" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Unit_Seconds_One" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="Unit_Seconds_Few" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Unit_Seconds_Many" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Unit_Hours_Short" xml:space="preserve">
+    <value>h</value>
+  </data>
+  <data name="Unit_Minutes_Short" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Unit_Seconds_Short" xml:space="preserve">
+    <value>s</value>
+  </data>
 </root>
