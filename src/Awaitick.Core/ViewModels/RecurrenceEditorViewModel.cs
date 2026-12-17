@@ -11,6 +11,7 @@ namespace Awaitick.Core.ViewModels;
 public partial class RecurrenceEditorViewModel : ObservableObject
 {
 	private const int UpcomingCount = 4;
+	private const int GapLookAhead = 9;
 	private const int MinutesPerHour = 60;
 	private const int MinutesPerDay = 1440;
 
@@ -34,6 +35,7 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 	private DateTimeOffset? _loadedSeriesStart;
 	private RecurrenceRule? _loadedRule;
 	private RepeatOption _loadedOption;
+	private CelebrationChoice? _loadedCelebration;
 
 	public RecurrenceEditorViewModel(
 		RecurrenceCalculator calculator,
@@ -144,7 +146,7 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 			? new RecurrenceRule { Frequency = RecurrenceFrequency.Yearly, CalculatedDate = choice.Date }
 			: null,
 		// Untouched, the loaded rule is kept as it was written (it may lack parts we would add).
-		var option when option == _loadedOption && _loadedRule is not null && _start == _loadedStart => _loadedRule,
+		var option when option == _loadedOption && _loadedRule is not null && _start.Date == _loadedStart.Date => _loadedRule,
 		var option => BuildSimpleRule(option, _start),
 	};
 
@@ -170,6 +172,7 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 
 			SelectedRepeatChoice = RepeatChoices.First(c => c.Option == _loadedOption);
 			LoadCelebration(_loadedRule is null ? null : countdown.CelebrationMinutes);
+			_loadedCelebration = _loadedRule is null ? null : SelectedCelebration;
 		}
 		finally
 		{
@@ -241,6 +244,12 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 	[RelayCommand]
 	private void EditCustom()
 	{
+		if (!HasProLicense)
+		{
+			ProRequired?.Invoke(this, EventArgs.Empty);
+			return;
+		}
+
 		_choiceBeforeCustom = SelectedRepeatChoice;
 		CustomRequested?.Invoke(this, EventArgs.Empty);
 	}
@@ -287,12 +296,24 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 		}
 	}
 
-	partial void OnSelectedCalculatedDateChanged(CalculatedDateChoice? value)
+	partial void OnSelectedCalculatedDateChanged(CalculatedDateChoice? oldValue, CalculatedDateChoice? newValue)
 	{
-		if (!_isLoading)
+		if (_isLoading)
 		{
-			Refresh();
+			return;
 		}
+
+		// Swapping the date is a new pattern, which needs Pro like any other.
+		if (!HasProLicense && oldValue is not null && newValue?.Date != _loadedRule?.CalculatedDate)
+		{
+			_isLoading = true;
+			SelectedCalculatedDate = oldValue;
+			_isLoading = false;
+			ProRequired?.Invoke(this, EventArgs.Empty);
+			return;
+		}
+
+		Refresh();
 	}
 
 	partial void OnSelectedCelebrationChanged(CelebrationChoice? oldValue, CelebrationChoice newValue)
@@ -327,7 +348,7 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 			var upcoming = _calculator.GetOccurrences(rule, seriesStart, _timeProvider.GetLocalNow()).Take(UpcomingCount).ToArray();
 			Summary = _formatter.Format(rule, seriesStart);
 			UpcomingOccurrences = upcoming.Select(_formatter.FormatOccurrence).ToArray();
-			UpdateCelebrationChoices(upcoming);
+			UpdateCelebrationChoices(rule, seriesStart);
 		}
 
 		OnPropertyChanged(nameof(IsRepeating));
@@ -340,6 +361,7 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 	private void UpdateRepeatLabels()
 	{
 		var start = ToOffset(_start);
+		var keepsLoadedRule = _loadedRule is not null && _loadedSeriesStart is not null && _start.Date == _loadedStart.Date;
 		foreach (var choice in RepeatChoices)
 		{
 			choice.Label = choice.Option switch
@@ -347,17 +369,21 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 				RepeatOption.None => Text("Repeat_None"),
 				RepeatOption.MovingDate => Text("Repeat_MovingDate"),
 				RepeatOption.Custom => _customRule is not null && IsCustomRepeat ? _formatter.Format(_customRule, start) : Text("Repeat_Custom"),
+				// A series on day 31 may be showing 30 April; it is still "day 31".
+				var option when keepsLoadedRule && option == _loadedOption => _formatter.Format(_loadedRule!, _loadedSeriesStart!.Value),
 				var option => _formatter.Format(BuildSimpleRule(option, _start), start),
 			};
 		}
 	}
 
 	// A celebration as long as the wait for the next occurrence would never show a countdown, so those are not offered.
-	private void UpdateCelebrationChoices(DateTimeOffset[] upcoming)
+	private void UpdateCelebrationChoices(RecurrenceRule rule, DateTimeOffset seriesStart)
 	{
-		var gapMinutes = upcoming.Length >= 2 ? (upcoming[1] - upcoming[0]).TotalMinutes : double.MaxValue;
+		var gapMinutes = GetShortestGapMinutes(rule, seriesStart);
 		var allowed = _allCelebrationChoices
-			.Where(c => c.IsCustom || (c.Minutes == RecurrenceCalculator.RestOfDay ? gapMinutes >= MinutesPerDay : c.Minutes < gapMinutes))
+			// What the event was saved with always stays: opening the editor must never change it.
+			.Where(c => c.IsCustom || c == _loadedCelebration ||
+				(c.Minutes == RecurrenceCalculator.RestOfDay ? gapMinutes >= MinutesPerDay : c.Minutes < gapMinutes))
 			.ToArray();
 
 		if (!allowed.Contains(SelectedCelebration))
@@ -380,6 +406,20 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 				CelebrationChoices.Insert(index, allowed[index]);
 			}
 		}
+	}
+
+	// Looks a few occurrences ahead, as gaps can be uneven (Wednesday and Friday). Measured on the wall clock,
+	// so a daily event still has a 24-hour gap on the night the clocks change.
+	private double GetShortestGapMinutes(RecurrenceRule rule, DateTimeOffset seriesStart)
+	{
+		var occurrences = _calculator.GetOccurrences(rule, seriesStart, _timeProvider.GetLocalNow()).Take(GapLookAhead).ToArray();
+		var shortest = double.MaxValue;
+		for (var index = 1; index < occurrences.Length; index++)
+		{
+			shortest = Math.Min(shortest, (occurrences[index].DateTime - occurrences[index - 1].DateTime).TotalMinutes);
+		}
+
+		return shortest;
 	}
 
 	private void LoadCelebration(int? minutes)
@@ -418,11 +458,15 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 	private DateTimeOffset GetSeriesStart(RecurrenceRule rule)
 	{
 		var isMovingDate = rule.CalculatedDate is not null;
-		var sameStart = isMovingDate ? _start.TimeOfDay == _loadedStart.TimeOfDay : _start == _loadedStart;
-		if (_loadedSeriesStart is { } loadedSeriesStart && _loadedRule is not null && sameStart &&
-			RecurrenceRuleSerializer.Serialize(rule) == RecurrenceRuleSerializer.Serialize(_loadedRule))
+		if (_loadedSeriesStart is { } loadedSeriesStart && _loadedRule is not null &&
+			RecurrenceRuleSerializer.Serialize(rule) == RecurrenceRuleSerializer.Serialize(_loadedRule) &&
+			(isMovingDate || _start.Date == _loadedStart.Date))
 		{
-			return loadedSeriesStart;
+			// Same pattern, same day: at most the time moved. Keep the first day, so "day 31" stays 31
+			// and "after N times" keeps counting.
+			return _start.TimeOfDay == _loadedStart.TimeOfDay
+				? loadedSeriesStart
+				: ToOffset(loadedSeriesStart.Date + _start.TimeOfDay);
 		}
 
 		// The date of a moving event comes from the calendar, not the picker.
