@@ -34,6 +34,9 @@ public sealed partial class EventStage : UserControl
 	private Storyboard? _slide;
 	private Color _shadeColor = Microsoft.UI.Colors.Black;
 	private double _shadeStrength;
+	private bool _isShadeOutdated;
+	private bool _hasLook;
+	private Uri? _toneBeingRead;
 
 	public EventStage()
 	{
@@ -47,8 +50,8 @@ public sealed partial class EventStage : UserControl
 		Unloaded += OnUnloaded;
 		SizeChanged += (_, _) => Place();
 		ActualThemeChanged += (_, _) => UpdateLook();
-		LayoutBox.SizeChanged += (_, _) => UpdateShade();
-		CelebrationPanel.SizeChanged += (_, _) => UpdateShade();
+		LayoutBox.SizeChanged += (_, _) => _isShadeOutdated = true;
+		CelebrationPanel.SizeChanged += (_, _) => _isShadeOutdated = true;
 	}
 
 	public event EventHandler? DateRequested;
@@ -120,6 +123,7 @@ public sealed partial class EventStage : UserControl
 	private void OnLoaded(object sender, RoutedEventArgs e)
 	{
 		_uiSettings.ColorValuesChanged += OnColorValuesChanged;
+		LayoutUpdated += OnLayoutUpdated;
 		_speechTimer.Start();
 		Listen(Countdown);
 		Refresh();
@@ -128,9 +132,20 @@ public sealed partial class EventStage : UserControl
 	private void OnUnloaded(object sender, RoutedEventArgs e)
 	{
 		_uiSettings.ColorValuesChanged -= OnColorValuesChanged;
+		LayoutUpdated -= OnLayoutUpdated;
 		_speechTimer.Stop();
 		_slide?.Stop();
 		Listen(null);
+	}
+
+	// The shade follows the text once layout has placed it.
+	private void OnLayoutUpdated(object? sender, object e)
+	{
+		if (_isShadeOutdated)
+		{
+			_isShadeOutdated = false;
+			UpdateShade();
+		}
 	}
 
 	// Also raised when high contrast is switched on or off.
@@ -207,8 +222,8 @@ public sealed partial class EventStage : UserControl
 		ApplyPhoto();
 		ShowLayout();
 		UpdateSpokenSummary();
-		UpdateLook();
 		_ = ReadToneAsync();
+		UpdateLook();
 	}
 
 	private void ApplyFont()
@@ -288,7 +303,7 @@ public sealed partial class EventStage : UserControl
 		CelebrationText.LineHeight = Math.Round(CelebrationText.FontSize * 1.05);
 		CelebrationPanel.MaxWidth = _state.ContentWidth;
 		CelebrationPanel.Margin = new Thickness(metrics.SideMargin, 16, metrics.SideMargin, 16);
-		UpdateShade();
+		_isShadeOutdated = true;
 	}
 
 	private void SlideToInset()
@@ -309,6 +324,7 @@ public sealed partial class EventStage : UserControl
 			return;
 		}
 
+		UpdateShade();
 		var dx = before.X - after.X;
 		var dy = before.Y - after.Y;
 		if (!AnimationsEnabled || (Math.Abs(dx) < 1 && Math.Abs(dy) < 1))
@@ -340,6 +356,7 @@ public sealed partial class EventStage : UserControl
 		return animation;
 	}
 
+	// Where layout put the text, leaving out the slide that is moving it there.
 	private Rect TextArea()
 	{
 		FrameworkElement text = CelebrationPanel.Visibility == Visibility.Visible ? CelebrationPanel : LayoutBox;
@@ -348,7 +365,8 @@ public sealed partial class EventStage : UserControl
 			return Rect.Empty;
 		}
 
-		return text.TransformToVisual(Root).TransformBounds(new Rect(0, 0, text.ActualWidth, text.ActualHeight));
+		var area = text.TransformToVisual(ContentArea).TransformBounds(new Rect(0, 0, text.ActualWidth, text.ActualHeight));
+		return new Rect(area.X + ContentArea.Margin.Left, area.Y + ContentArea.Margin.Top, area.Width, area.Height);
 	}
 
 	private async Task ReadToneAsync()
@@ -359,11 +377,11 @@ public sealed partial class EventStage : UserControl
 			return;
 		}
 
-		_tone = null;
-		_toneSource = null;
+		_toneBeingRead = source;
 		var tone = await IoC.GetRequiredService<IPhotoToneReader>().ReadAsync(source);
 		if (Countdown?.BackgroundImageUri == source)
 		{
+			_toneBeingRead = null;
 			_tone = tone;
 			_toneSource = source;
 			UpdateLook();
@@ -378,8 +396,16 @@ public sealed partial class EventStage : UserControl
 			return;
 		}
 
-		HighContrastVeil.Visibility = Visibility.Collapsed;
 		var countdown = Countdown;
+
+		// A new photo keeps the old look for the moment its tone is being read, instead of flashing a strong shade.
+		if (_hasLook && countdown?.BackgroundImageUri is { } photo && photo == _toneBeingRead)
+		{
+			return;
+		}
+
+		_hasLook = true;
+		HighContrastVeil.Visibility = Visibility.Collapsed;
 		var strength = countdown?.BackgroundImageUri is null ? 0 : countdown.BackgroundImageOpacity;
 		var tone = countdown?.BackgroundImageUri is { } source && source == _toneSource ? _tone : null;
 		var look = TextLegibility.Choose(tone, strength, BackdropColor(countdown), countdown?.Model.TextTheme ?? TextTheme.Default);
@@ -399,7 +425,7 @@ public sealed partial class EventStage : UserControl
 
 		TextElementTheme = look.IsLight ? ElementTheme.Dark : ElementTheme.Light;
 		ContentArea.RequestedTheme = TextElementTheme;
-		UpdateShade();
+		_isShadeOutdated = true;
 	}
 
 	private void ApplyHighContrastLook()
