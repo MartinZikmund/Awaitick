@@ -11,7 +11,7 @@ public static class CountdownFonts
 		[CountdownFont.Thin] = new("ms-appx:///Assets/Fonts/Inter-Light.ttf#Inter"),
 		[CountdownFont.Modern] = new("ms-appx:///Assets/Fonts/Inter-Bold.ttf#Inter"),
 		[CountdownFont.Round] = new("ms-appx:///Assets/Fonts/Nunito-Black.ttf#Nunito"),
-		[CountdownFont.Elegant] = new("ms-appx:///Assets/Fonts/PlayfairDisplay-SemiBold.ttf#Playfair Display"),
+		[CountdownFont.Elegant] = new("ms-appx:///Assets/Fonts/AwaitickElegant-SemiBold.ttf#Awaitick Elegant"),
 		[CountdownFont.Handwritten] = new("ms-appx:///Assets/Fonts/Caveat-Bold.ttf#Caveat"),
 		[CountdownFont.Digital] = new("ms-appx:///Assets/Fonts/ChakraPetch-SemiBold.ttf#Chakra Petch"),
 	};

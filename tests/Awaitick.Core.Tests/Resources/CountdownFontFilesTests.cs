@@ -53,6 +53,18 @@ public partial class CountdownFontFilesTests
 		Assert.IsFalse(TableNames(Path.Combine(FontsFolder, file)).Contains("fvar"), $"{file} is a variable font");
 
 	[TestMethod]
+	[DynamicData(nameof(FontFiles))]
+	public void ReservedFontNamesAreOnlyUsedByUnchangedFonts(string file)
+	{
+		var licence = File.ReadAllText(Path.Combine(FontsFolder, "Licenses", $"{file.Split('-')[0]}-OFL.txt"));
+		var reserved = ReservedName().Matches(licence).Select(m => m.Groups["name"].Value);
+		var usesIt = FamilyNames(Path.Combine(FontsFolder, file)).Intersect(reserved).Any();
+		var row = File.ReadAllLines(Path.Combine(FontsFolder, "Licenses", "README.md")).FirstOrDefault(l => l.Contains(file));
+
+		Assert.IsTrue(!usesIt || (row?.Contains("Unchanged", StringComparison.Ordinal) ?? false), $"{file} uses a Reserved Font Name but is not marked Unchanged");
+	}
+
+	[TestMethod]
 	public void EveryCountdownFontPointsToARealFileAndFamily()
 	{
 		var source = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Sources", "CountdownFonts.cs"));
@@ -70,6 +82,9 @@ public partial class CountdownFontFilesTests
 	[TestMethod]
 	public void FontPathsDoNotCarryTheProjectFolder() =>
 		Assert.DoesNotContain("ms-appx:///Awaitick/", File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Sources", "CountdownFonts.cs")));
+
+	[GeneratedRegex(@"Reserved Font Name ""(?<name>[^""]+)""")]
+	private static partial Regex ReservedName();
 
 	[GeneratedRegex(@"ms-appx:///Assets/Fonts/(?<file>[^#""]+)#(?<family>[^""]+)""")]
 	private static partial Regex PathPattern();
