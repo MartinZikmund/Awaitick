@@ -70,10 +70,11 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 
 		CelebrationUnits =
 		[
-			new(MinutesPerHour, Text("Celebration_Unit_Hours")),
-			new(MinutesPerDay, Text("Celebration_Unit_Days")),
+			new(MinutesPerHour, "Celebration_Unit_Hours"),
+			new(MinutesPerDay, "Celebration_Unit_Days"),
 		];
 		SelectedCelebrationUnit = CelebrationUnits[0];
+		UpdateCelebrationUnitLabels();
 
 		_start = TrimToMinutes(_timeProvider.GetLocalNow().DateTime);
 		Refresh();
@@ -321,6 +322,16 @@ public partial class RecurrenceEditorViewModel : ObservableObject
 		if (newValue is null && oldValue is not null)
 		{
 			SelectedCelebration = oldValue;
+		}
+	}
+
+	partial void OnCustomCelebrationValueChanged(double value) => UpdateCelebrationUnitLabels();
+
+	private void UpdateCelebrationUnitLabels()
+	{
+		foreach (var unit in CelebrationUnits)
+		{
+			unit.Label = Text($"{unit.Key}_{PluralForm.Get(CustomCelebrationValue)}");
 		}
 	}
 

@@ -189,7 +189,7 @@
                                         Visibility="{x:Bind ViewModel.Recurrence.IsCustomCelebration, Mode=OneWay}">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate x:DataType="viewmodels:CelebrationUnit">
-                                                <TextBlock Text="{x:Bind Label}" />
+                                                <TextBlock Text="{x:Bind Label, Mode=OneWay}" />
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>
                                     </ComboBox>

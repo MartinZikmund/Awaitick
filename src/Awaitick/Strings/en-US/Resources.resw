@@ -1059,29 +1059,11 @@
   <data name="Celebration_Custom" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Celebration_Unit_Hours" xml:space="preserve">
-    <value>hours</value>
-  </data>
-  <data name="Celebration_Unit_Days" xml:space="preserve">
-    <value>days</value>
-  </data>
   <data name="CustomRecurrence_OnDay" xml:space="preserve">
     <value>On day {0}</value>
   </data>
   <data name="CustomRecurrence_OnThe" xml:space="preserve">
     <value>On the {0}</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Daily" xml:space="preserve">
-    <value>days</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Weekly" xml:space="preserve">
-    <value>weeks</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Monthly" xml:space="preserve">
-    <value>months</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Yearly" xml:space="preserve">
-    <value>years</value>
   </data>
   <data name="Recurrence_Occurrence_Format" xml:space="preserve">
     <value>ddd, MMM d, yyyy</value>
@@ -1163,5 +1145,59 @@
   </data>
   <data name="ProOnlyFeature_Recurrence" xml:space="preserve">
     <value>Repeating events are part of Awaitick Pro. Set an event once and count down to it again every time it comes around.</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_One" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Few" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Many" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_One" xml:space="preserve">
+    <value>week</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Few" xml:space="preserve">
+    <value>weeks</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Many" xml:space="preserve">
+    <value>weeks</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_One" xml:space="preserve">
+    <value>month</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Few" xml:space="preserve">
+    <value>months</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Many" xml:space="preserve">
+    <value>months</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_One" xml:space="preserve">
+    <value>year</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Few" xml:space="preserve">
+    <value>years</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Many" xml:space="preserve">
+    <value>years</value>
+  </data>
+  <data name="Celebration_Unit_Hours_One" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Few" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Many" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Celebration_Unit_Days_One" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="Celebration_Unit_Days_Few" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="Celebration_Unit_Days_Many" xml:space="preserve">
+    <value>days</value>
   </data>
 </root>

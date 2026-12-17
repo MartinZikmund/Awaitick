@@ -799,7 +799,7 @@
     <value>{0} a {1}</value>
   </data>
   <data name="Recurrence_Monthly_Day" xml:space="preserve">
-    <value>{0}. den</value>
+    <value>{0}. dne</value>
   </data>
   <data name="Recurrence_Monthly_Nth" xml:space="preserve">
     <value>{0}</value>
@@ -1059,29 +1059,11 @@
   <data name="Celebration_Custom" xml:space="preserve">
     <value>Vlastní</value>
   </data>
-  <data name="Celebration_Unit_Hours" xml:space="preserve">
-    <value>hodin</value>
-  </data>
-  <data name="Celebration_Unit_Days" xml:space="preserve">
-    <value>dní</value>
-  </data>
   <data name="CustomRecurrence_OnDay" xml:space="preserve">
-    <value>{0}. den v měsíci</value>
+    <value>{0}. dne v měsíci</value>
   </data>
   <data name="CustomRecurrence_OnThe" xml:space="preserve">
     <value>Vždy {0}</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Daily" xml:space="preserve">
-    <value>dnech</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Weekly" xml:space="preserve">
-    <value>týdnech</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Monthly" xml:space="preserve">
-    <value>měsících</value>
-  </data>
-  <data name="CustomRecurrence_Unit_Yearly" xml:space="preserve">
-    <value>letech</value>
   </data>
   <data name="Recurrence_Occurrence_Format" xml:space="preserve">
     <value>ddd d. M. yyyy</value>
@@ -1144,13 +1126,13 @@
     <value>Nikdy</value>
   </data>
   <data name="CustomRecurrence_Ends_OnDate" xml:space="preserve">
-    <value>Dne</value>
+    <value>K datu</value>
   </data>
   <data name="CustomRecurrence_Ends_After" xml:space="preserve">
     <value>Po daném počtu opakování</value>
   </data>
   <data name="CustomRecurrence_Times" xml:space="preserve">
-    <value>opakováních</value>
+    <value>opakování</value>
   </data>
   <data name="CustomRecurrence_Count_Name" xml:space="preserve">
     <value>Počet opakování</value>
@@ -1163,5 +1145,59 @@
   </data>
   <data name="ProOnlyFeature_Recurrence" xml:space="preserve">
     <value>Opakované události jsou součástí Awaitick Pro. Nastavte událost jednou a odpočítávejte ji znovu pokaždé, když nastane.</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_One" xml:space="preserve">
+    <value>dni</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Few" xml:space="preserve">
+    <value>dnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Many" xml:space="preserve">
+    <value>dnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_One" xml:space="preserve">
+    <value>týdnu</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Few" xml:space="preserve">
+    <value>týdnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Many" xml:space="preserve">
+    <value>týdnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_One" xml:space="preserve">
+    <value>měsíci</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Few" xml:space="preserve">
+    <value>měsících</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Many" xml:space="preserve">
+    <value>měsících</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_One" xml:space="preserve">
+    <value>roce</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Few" xml:space="preserve">
+    <value>letech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Many" xml:space="preserve">
+    <value>letech</value>
+  </data>
+  <data name="Celebration_Unit_Hours_One" xml:space="preserve">
+    <value>hodinu</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Few" xml:space="preserve">
+    <value>hodiny</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Many" xml:space="preserve">
+    <value>hodin</value>
+  </data>
+  <data name="Celebration_Unit_Days_One" xml:space="preserve">
+    <value>den</value>
+  </data>
+  <data name="Celebration_Unit_Days_Few" xml:space="preserve">
+    <value>dny</value>
+  </data>
+  <data name="Celebration_Unit_Days_Many" xml:space="preserve">
+    <value>dní</value>
   </data>
 </root>

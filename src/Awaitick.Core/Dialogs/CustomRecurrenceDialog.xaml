@@ -43,7 +43,7 @@
                     SelectedItem="{x:Bind ViewModel.SelectedFrequency, Mode=TwoWay}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:FrequencyChoice">
-                            <TextBlock Text="{x:Bind Label}" />
+                            <TextBlock Text="{x:Bind Label, Mode=OneWay}" />
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>

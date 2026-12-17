@@ -117,18 +117,7 @@ public sealed class RecurrenceSummaryFormatter
 	private static bool IsWorkWeek(DayOfWeek[] days) =>
 		days.Length == 5 && !days.Contains(DayOfWeek.Saturday) && !days.Contains(DayOfWeek.Sunday);
 
-	// Three forms cover the languages we ship: 1, 2-4, and the rest (Czech needs all three).
-	private string Plural(string keyPrefix, int number)
-	{
-		var form = number switch
-		{
-			1 => "One",
-			>= 2 and <= 4 => "Few",
-			_ => "Many",
-		};
-
-		return Get($"{keyPrefix}_{form}", number);
-	}
+	private string Plural(string keyPrefix, int number) => Get($"{keyPrefix}_{PluralForm.Get(number)}", number);
 
 	private string Get(string key, params object[] arguments)
 	{

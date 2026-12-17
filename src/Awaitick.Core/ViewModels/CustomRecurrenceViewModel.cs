@@ -26,9 +26,10 @@ public partial class CustomRecurrenceViewModel : ObservableObject
 		_localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
 
 		Frequencies = Enum.GetValues<RecurrenceFrequency>()
-			.Select(frequency => new FrequencyChoice(frequency, _localizer[$"CustomRecurrence_Unit_{frequency}"].Value))
+			.Select(frequency => new FrequencyChoice(frequency))
 			.ToArray();
 		SelectedFrequency = Frequencies[1];
+		UpdateFrequencyLabels();
 	}
 
 	public IReadOnlyList<FrequencyChoice> Frequencies { get; }
@@ -173,6 +174,16 @@ public partial class CustomRecurrenceViewModel : ObservableObject
 		if (e.PropertyName is not (nameof(Summary) or nameof(IsValid) or nameof(IsWeekly) or nameof(IsMonthly) or nameof(IsUntil) or nameof(IsCount)))
 		{
 			NotifyDerived();
+		}
+	}
+
+	partial void OnIntervalChanged(double value) => UpdateFrequencyLabels();
+
+	private void UpdateFrequencyLabels()
+	{
+		foreach (var choice in Frequencies)
+		{
+			choice.Label = _localizer[$"CustomRecurrence_Unit_{choice.Frequency}_{PluralForm.Get(Interval)}"].Value;
 		}
 	}
 
