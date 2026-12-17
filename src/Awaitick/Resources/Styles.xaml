@@ -359,11 +359,15 @@
                     <VisualState x:Name="Pressed">
                         <VisualState.Setters>
                             <Setter Target="HoverRing.Visibility" Value="Visible" />
-                            <Setter Target="HoverRing.BorderThickness" Value="3" />
+                            <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource ButtonForegroundPressed}" />
+                            <Setter Target="ContentPresenter.Background" Value="{ThemeResource ButtonBackgroundPressed}" />
+                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundPressed}" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
+                            <Setter Target="ContentPresenter.Background" Value="{ThemeResource ButtonBackgroundDisabled}" />
+                            <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource ButtonBorderBrushDisabled}" />
                             <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundDisabled}" />
                         </VisualState.Setters>
                     </VisualState>
@@ -444,8 +448,42 @@
                             CornerRadius="{TemplateBinding CornerRadius}"
                             IsHitTestVisible="False"
                             Visibility="Collapsed" />
+                        <!-- The checked and disabled states belong to different groups and WinUI starts the checked one last,
+                             so a disabled chip gets its own layer (text only) instead of competing setters. The layer
+                             sits on an opaque base so the checked fill does not show through. -->
+                        <Border
+                            x:Name="DisabledLayer"
+                            Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Visibility="Collapsed">
+                            <Border
+                                Background="{ThemeResource ButtonBackgroundDisabled}"
+                                BorderBrush="{ThemeResource ButtonBorderBrushDisabled}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                                <ContentPresenter
+                                    Padding="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Foreground="{ThemeResource ButtonForegroundDisabled}" />
+                            </Border>
+                        </Border>
                         <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup x:Name="CommonStates">
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Unchecked" />
+                                <VisualState x:Name="Indeterminate" />
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                                                        <VisualStateGroup x:Name="CommonStates">
                                 <VisualState x:Name="Normal" />
                                 <VisualState x:Name="PointerOver">
                                     <VisualState.Setters>
@@ -455,23 +493,14 @@
                                 <VisualState x:Name="Pressed">
                                     <VisualState.Setters>
                                         <Setter Target="HoverRing.Visibility" Value="Visible" />
-                                        <Setter Target="HoverRing.BorderThickness" Value="3" />
+                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource ButtonForegroundPressed}" />
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource ButtonBackgroundPressed}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundPressed}" />
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="Disabled">
                                     <VisualState.Setters>
-                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RadioButtonForegroundDisabled}" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                            </VisualStateGroup>
-                            <VisualStateGroup x:Name="CheckStates">
-                                <VisualState x:Name="Unchecked" />
-                                <VisualState x:Name="Indeterminate" />
-                                <VisualState x:Name="Checked">
-                                    <VisualState.Setters>
-                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
-                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
-                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                        <Setter Target="DisabledLayer.Visibility" Value="Visible" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>

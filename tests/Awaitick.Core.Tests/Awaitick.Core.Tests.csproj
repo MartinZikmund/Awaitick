@@ -22,6 +22,7 @@
 		<!-- The app's own colour and font declarations, read as text. -->
 		<Content Include="..\..\src\Awaitick\Resources\Colors.xaml" LinkBase="Sources" CopyToOutputDirectory="PreserveNewest" />
 		<Content Include="..\..\src\Awaitick\Resources\CountdownFonts.cs" LinkBase="Sources" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="..\..\src\Awaitick\Resources\Styles.xaml" LinkBase="Sources" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 	<ItemGroup>
