@@ -8,13 +8,16 @@ namespace Awaitick.Core.Models.Presets;
 
 public abstract class EventPreset
 {
+	private readonly string _photo;
+
 	public EventPreset(
 		EventCategory category,
 		int groupNumber,
 		string eventPresetKey,
 		TextTheme textTheme,
 		double backgroundImageOpacity = 0.8,
-		Color? backgroundColor = null)
+		Color? backgroundColor = null,
+		string? photo = null)
 	{
 		Key = eventPresetKey;
 		Category = category;
@@ -22,6 +25,7 @@ public abstract class EventPreset
 		BackgroundImageOpacity = backgroundImageOpacity;
 		BackgroundColor = backgroundColor;
 		TextTheme = textTheme;
+		_photo = photo ?? eventPresetKey;
 	}
 
 	public string Key { get; }
@@ -30,7 +34,7 @@ public abstract class EventPreset
 
 	public string Name => Localizer.Instance.GetString($"EventPreset_{Key}_Name");
 
-	public Uri BackgroundImageUri => new Uri($"ms-appx:///Assets/EventBackgrounds/{Key}.jpg", UriKind.Absolute);
+	public Uri BackgroundImageUri => new Uri($"ms-appx:///Assets/EventBackgrounds/{_photo}.jpg", UriKind.Absolute);
 
 	public EventCategory Category { get; }
 
@@ -40,22 +44,22 @@ public abstract class EventPreset
 
 	public TextTheme TextTheme { get; }
 
-	protected abstract DateTimeOffset GetTargetDate();
+	protected abstract DateTimeOffset GetTargetDate(DateTimeOffset now);
+
+	/// <summary>
+	/// Whether the event can come back every year when asked to.
+	/// </summary>
+	protected virtual bool CanRepeat => true;
+
+	/// <summary>
+	/// The next time this day comes, counted from <paramref name="now"/>.
+	/// </summary>
+	internal DateTimeOffset NextDate(DateTimeOffset now) => GetTargetDate(now);
 
 	/// <summary>
 	/// How the event repeats when created as a repeating one. Same date every year unless overridden.
 	/// </summary>
 	protected virtual RecurrenceRule GetRecurrence() => new() { Frequency = RecurrenceFrequency.Yearly };
-
-	protected DateTimeOffset GetDateInFuture(DateTimeOffset date)
-	{
-		while (date < DateTimeOffset.Now)
-		{
-			date = date.AddYears(1);
-		}
-
-		return date;
-	}
 
 	/// <param name="repeating">True to make the event come back every year (a Pro feature).</param>
 	public EventCountdown Create(bool repeating = false) =>
@@ -64,7 +68,8 @@ public abstract class EventPreset
 	// Split from Create so it can run without the app's string resources.
 	internal EventCountdown CreateCore(string name, string celebrationMessage, bool repeating = false)
 	{
-		var targetDate = ToLocalWallClock(GetTargetDate());
+		var repeats = repeating && CanRepeat;
+		var targetDate = ToLocalWallClock(GetTargetDate(DateTimeOffset.Now));
 
 		EventCountdown countdown = new()
 		{
@@ -75,9 +80,9 @@ public abstract class EventPreset
 			BackgroundColor = BackgroundColor is not null ? ColorHelper.ToHex(BackgroundColor.Value) : ColorHelper.ToHex(Colors.Transparent),
 			TextTheme = TextTheme,
 			TargetDateTime = targetDate,
-			Recurrence = repeating ? GetRecurrence() : null,
-			SeriesStart = repeating ? targetDate : null,
-			CelebrationMinutes = repeating ? RecurrenceCalculator.DefaultCelebrationMinutes : null,
+			Recurrence = repeats ? GetRecurrence() : null,
+			SeriesStart = repeats ? targetDate : null,
+			CelebrationMinutes = repeats ? RecurrenceCalculator.DefaultCelebrationMinutes : null,
 		};
 		EventCountdown.ApplyNewEventLook(countdown);
 		return countdown;

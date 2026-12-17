@@ -17,8 +17,8 @@ public partial class CountdownEditorViewModel
 
 		public static NavigationModel CreateAdd() => new();
 
-		public static NavigationModel CreateAddFromPreset(string presetKey) =>
-			new() { Mode = EditorMode.Add, PresetKey = presetKey };
+		public static NavigationModel CreateAddFromPreset(string presetKey, EditorPanel? openPanel = null) =>
+			new() { Mode = EditorMode.Add, PresetKey = presetKey, OpenPanel = openPanel };
 
 		public static NavigationModel CreateEdit(string id) => new(id);
 
@@ -27,5 +27,10 @@ public partial class CountdownEditorViewModel
 		public EditorMode Mode { get; set; } = EditorMode.Add;
 
 		public string? PresetKey { get; set; }
+
+		/// <summary>
+		/// The panel the editor opens on; null leaves all closed.
+		/// </summary>
+		public EditorPanel? OpenPanel { get; set; }
 	}
 }

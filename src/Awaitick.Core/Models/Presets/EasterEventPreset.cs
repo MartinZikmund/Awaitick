@@ -10,11 +10,10 @@ public class EasterEventPreset : EventPreset
 	{
 	}
 
-	protected override DateTimeOffset GetTargetDate()
+	protected override DateTimeOffset GetTargetDate(DateTimeOffset now)
 	{
-		var now = DateTimeOffset.Now;
-		var easter = EasterSunday(now.Year);
-		return easter < now ? EasterSunday(now.Year + 1) : easter;
+		var easter = EasterSunday(now.Year, now.Offset);
+		return easter < now ? EasterSunday(now.Year + 1, now.Offset) : easter;
 	}
 
 	protected override RecurrenceRule GetRecurrence() => new()
@@ -23,6 +22,6 @@ public class EasterEventPreset : EventPreset
 		CalculatedDate = CalculatedDate.EasterSunday,
 	};
 
-	private static DateTimeOffset EasterSunday(int year) =>
-		new(CalculatedDates.Get(CalculatedDate.EasterSunday, year).ToDateTime(TimeOnly.MinValue), DateTimeOffset.Now.Offset);
+	private static DateTimeOffset EasterSunday(int year, TimeSpan offset) =>
+		new(CalculatedDates.Get(CalculatedDate.EasterSunday, year).ToDateTime(TimeOnly.MinValue), offset);
 }

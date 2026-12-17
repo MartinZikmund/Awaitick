@@ -1332,4 +1332,16 @@
   <data name="EventPreviews" xml:space="preserve">
     <value>Events</value>
   </data>
+  <data name="EventPreset_Birthday_Name" xml:space="preserve">
+    <value>Birthday</value>
+  </data>
+  <data name="EventPreset_Trip_Name" xml:space="preserve">
+    <value>A trip</value>
+  </data>
+  <data name="EventCountdown_Birthday_CelebrationMessage" xml:space="preserve">
+    <value>Happy birthday!</value>
+  </data>
+  <data name="EventCountdown_Trip_CelebrationMessage" xml:space="preserve">
+    <value>Have a great trip!</value>
+  </data>
 </root>

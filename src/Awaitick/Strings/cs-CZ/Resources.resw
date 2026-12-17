@@ -1332,4 +1332,16 @@
   <data name="EventPreviews" xml:space="preserve">
     <value>Události</value>
   </data>
+  <data name="EventPreset_Birthday_Name" xml:space="preserve">
+    <value>Narozeniny</value>
+  </data>
+  <data name="EventPreset_Trip_Name" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="EventCountdown_Birthday_CelebrationMessage" xml:space="preserve">
+    <value>Všechno nejlepší!</value>
+  </data>
+  <data name="EventCountdown_Trip_CelebrationMessage" xml:space="preserve">
+    <value>Šťastnou cestu!</value>
+  </data>
 </root>
