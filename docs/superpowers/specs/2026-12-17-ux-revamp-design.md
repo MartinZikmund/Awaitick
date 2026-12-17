@@ -58,9 +58,10 @@ One page with two modes. There is no separate page for an opened event.
 | :-- | :-- |
 | Tap the countdown in previews mode | Dots mode |
 | Tap the dots | Previews mode |
+| Rest the mouse or pen on the dots for half a second | Previews mode, same as a tap. Passing over them does nothing, and it takes a real movement: dots appearing under a still pointer do not count. Touch has no hover |
 | Nothing for 8 seconds in previews mode | Everything but the event fades out, and the page is in dots mode |
 | Nothing for 3 seconds in dots mode, or a tap on the countdown | Everything but the event fades out |
-| Any pointer move, tap, swipe or key while faded | Buttons and dots come back; that tap does nothing else |
+| Any pointer move (more than a pixel or two of jitter), tap, swipe or key while faded | Buttons and dots come back; that tap does nothing else |
 | Escape or system back | Leaves full screen, then goes to previews mode, then does what the platform does |
 
 ![On a phone](2026-12-17-ux-revamp/phone.jpg)
