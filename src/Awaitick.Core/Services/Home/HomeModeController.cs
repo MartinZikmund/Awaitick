@@ -41,6 +41,10 @@ public class HomeModeController
 			if (gotSecond)
 			{
 				_mode = HomeMode.Previews;
+			}
+
+			if (gotSecond || value <= 1)
+			{
 				_faded = false;
 			}
 
@@ -91,6 +95,10 @@ public class HomeModeController
 		if (Mode == HomeMode.Previews)
 		{
 			_mode = HomeMode.Dots;
+		}
+		else if (_isHeld)
+		{
+			return;
 		}
 		else
 		{
