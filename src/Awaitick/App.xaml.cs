@@ -182,11 +182,16 @@ public partial class CountdownsApp : Application, IApplication
 
 		// Reschedule all notifications on startup to ensure they persist after device restart or app updates
 		var appPreferencesStartup = Host.Services.GetRequiredService<IAppPreferences>();
+#if __ANDROID__
+		// Keeps the copy the boot receiver reads in step, also for users who set the switch before this version.
+		AndroidBootSettings.SetNotificationsEnabled(appPreferencesStartup.NotificationsEnabled);
+#endif
 		if (appPreferencesStartup.NotificationsEnabled)
 		{
 			var notificationService = Host.Services.GetRequiredService<IScheduledNotificationService>();
 			var countdowns = await dataService.GetCountdownsAsync();
-			await notificationService.RescheduleAllNotificationsAsync(countdowns);
+			// Past one-offs are left alone, so a notification the user has not read yet is not cleared.
+			await notificationService.RescheduleAllNotificationsAsync(countdowns.Where(NotificationOccurrencePlanner.HasUpcoming));
 		}
 
 #if WINDOWS

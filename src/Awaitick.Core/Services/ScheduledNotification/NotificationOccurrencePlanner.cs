@@ -8,6 +8,11 @@ namespace Awaitick.Core.Services.ScheduledNotification;
 /// </summary>
 public static class NotificationOccurrencePlanner
 {
+	/// <summary>
+	/// True when the event has anything left to notify about.
+	/// </summary>
+	public static bool HasUpcoming(EventCountdown countdown) => GetTimes(countdown).Count > 0;
+
 	public static IReadOnlyList<DateTimeOffset> GetTimes(EventCountdown countdown) =>
 		GetTimes(countdown, DateTimeOffset.Now, TimeZoneInfo.Local);
 

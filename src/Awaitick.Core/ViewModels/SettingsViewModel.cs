@@ -139,8 +139,7 @@ public partial class SettingsViewModel : PageViewModel
 			_appSettings.NotificationsEnabled = true;
 			OnPropertyChanged(nameof(NotificationsEnabled));
 			var countdowns = await _dataService.GetCountdownsAsync();
-			var futureCountdowns = countdowns.Where(c => c.TargetDateTime > DateTimeOffset.Now);
-			await _scheduledNotificationService.RescheduleAllNotificationsAsync(futureCountdowns);
+			await _scheduledNotificationService.RescheduleAllNotificationsAsync(countdowns.Where(NotificationOccurrencePlanner.HasUpcoming));
 		}
 		else
 		{
@@ -152,8 +151,8 @@ public partial class SettingsViewModel : PageViewModel
 	private async Task DisableNotificationsAsync()
 	{
 		var countdowns = await _dataService.GetCountdownsAsync();
-		var futureCountdowns = countdowns.Where(c => c.TargetDateTime > DateTimeOffset.Now);
-		foreach (var countdown in futureCountdowns)
+		// Every event, not just future ones: a repeating event that is celebrating still has later occurrences scheduled.
+		foreach (var countdown in countdowns)
 		{
 			_scheduledNotificationService.UnscheduleCountdownNotification(countdown);
 		}

@@ -65,8 +65,8 @@ public class ScheduledNotificationService : IScheduledNotificationService
 		var times = NotificationOccurrencePlanner.GetTimes(eventCountdown);
 		for (var slot = 0; slot < times.Count; slot++)
 		{
-			// Suppression is for the occurrence on screen, not the ones after it.
-			if (slot == 0 && _suppressedNotifications.Contains(eventCountdown.Id))
+			// Suppression is for the occurrence on screen; while that one is being celebrated, none of these is it.
+			if (times[slot] == eventCountdown.TargetDateTime && _suppressedNotifications.Contains(eventCountdown.Id))
 			{
 				continue;
 			}
@@ -129,11 +129,21 @@ public class ScheduledNotificationService : IScheduledNotificationService
 	{
 		_suppressedNotifications.Add(eventCountdown.Id);
 
-		// Remove both pending and delivered notifications so suppressed countdowns don't fire later
-		UNUserNotificationCenter.Current.RemovePendingNotificationRequests(
-			new[] { eventCountdown.Id });
+		// Only the occurrence on screen must not fire. Later occurrences of a repeating event stay scheduled.
+		var times = NotificationOccurrencePlanner.GetTimes(eventCountdown);
+		var pending = Enumerable.Range(0, times.Count)
+			.Where(slot => times[slot] == eventCountdown.TargetDateTime)
+			.Select(slot => NotificationConstants.GetSlotIdentifier(eventCountdown.Id, slot))
+			.ToArray();
+		if (pending.Length > 0)
+		{
+			UNUserNotificationCenter.Current.RemovePendingNotificationRequests(pending);
+		}
+
 		UNUserNotificationCenter.Current.RemoveDeliveredNotifications(
-			new[] { eventCountdown.Id });
+			Enumerable.Range(0, NotificationConstants.RecurringLookAheadCount)
+				.Select(slot => NotificationConstants.GetSlotIdentifier(eventCountdown.Id, slot))
+				.ToArray());
 	}
 
 	public void UnSuppressAllCountdownNotifications()

@@ -2,6 +2,7 @@
 using Android.App;
 using Android.Content;
 using Awaitick.Core.Services.Data;
+using Awaitick.Core.Services.Settings;
 
 namespace Awaitick.Droid;
 
@@ -33,6 +34,11 @@ public class BootReceiver : BroadcastReceiver
 	private static void RescheduleNotifications(Context context)
 	{
 		// The app is not running here, so read its database directly. Uno's LocalFolder on Android is FilesDir.
+		if (!AndroidBootSettings.GetNotificationsEnabled(context))
+		{
+			return;
+		}
+
 		var filesDir = context.FilesDir?.AbsolutePath;
 		if (filesDir is null || context.GetSystemService(Context.AlarmService) is not AlarmManager alarmManager)
 		{

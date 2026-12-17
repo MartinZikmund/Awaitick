@@ -48,8 +48,8 @@ public class ScheduledNotificationService : IScheduledNotificationService
 					Id = GenerateNotificationId(eventCountdown.Id, slot),
 					Tag = "Countdown",
 					Group = eventCountdown.Id,
-					// Suppression is for the occurrence on screen, not the ones after it.
-					SuppressPopup = isSuppressed && slot == 0
+					// Suppression is for the occurrence on screen; while that one is being celebrated, none of these is it.
+					SuppressPopup = isSuppressed && times[slot] == eventCountdown.TargetDateTime
 				};
 
 				notifier.AddToSchedule(notification);
@@ -207,8 +207,9 @@ public class ScheduledNotificationService : IScheduledNotificationService
 	{
 		var id = GenerateNotificationId(countdownId);
 
-		// Slot 0 keeps the id the app has always used; later occurrences swap the last character for their slot.
-		return slot == 0 ? id : id[..Math.Min(id.Length, NotificationConstants.MaxNotificationIdLength - 1)] + slot;
+		// Slot 0 keeps the id the app has always used. Later ones end in ".N": the dot never occurs in the
+		// base id, so two slots cannot end up with the same id.
+		return slot == 0 ? id : $"{id[..Math.Min(id.Length, NotificationConstants.MaxNotificationIdLength - 2)]}.{slot}";
 	}
 
 	private static string GenerateNotificationId(string countdownId)
