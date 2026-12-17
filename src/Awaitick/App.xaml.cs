@@ -32,6 +32,10 @@ using Windows.Devices.WiFiDirect.Services;
 using Awaitick.Core.Models;
 using System.Text.Json;
 using Awaitick.Core.Services.DeepLink;
+#if WINDOWS
+using AppActivationArguments = Microsoft.Windows.AppLifecycle.AppActivationArguments;
+using AppInstance = Microsoft.Windows.AppLifecycle.AppInstance;
+#endif
 
 namespace Awaitick;
 
@@ -85,37 +89,49 @@ public partial class CountdownsApp : Application, IApplication
 	internal string? LaunchArgs { get; private set; }
 
 #if WINDOWS
-	/// <summary>
-	/// Handles toast notification activation arguments.
-	/// </summary>
-	private void HandleToastActivation(string launchArgs)
+	private const string MainInstanceKey = "main";
+
+	// A click on a notification starts the app with the notification's launch text.
+	private static string? GetCountdownId(AppActivationArguments activation) => DeepLinkArguments.GetCountdownId(activation.Data switch
 	{
-		if (string.IsNullOrEmpty(launchArgs))
+		Windows.ApplicationModel.Activation.IToastNotificationActivatedEventArgs toast => toast.Argument,
+		Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs launch => launch.Arguments,
+		_ => null,
+	});
+
+	/// <returns>True when the app already runs and took over this notification, so this instance closes.</returns>
+	private static async Task<bool> RedirectToRunningAppAsync(AppActivationArguments activation)
+	{
+		var main = AppInstance.FindOrRegisterForKey(MainInstanceKey);
+		if (main.IsCurrent || GetCountdownId(activation) is null)
+		{
+			return false;
+		}
+
+		await main.RedirectActivationToAsync(activation);
+		return true;
+	}
+
+	// Raised off the UI thread when a later launch handed its notification to this instance.
+	private void OnRedirected(object? sender, AppActivationArguments activation) =>
+		MainWindow?.DispatcherQueue.TryEnqueue(() =>
+		{
+			ShowNotifiedEvent(GetCountdownId(activation));
+			MainWindow.Activate();
+		});
+#endif
+
+	// The home page opens the event when it loads, or right away when it is already open.
+	private void ShowNotifiedEvent(string? countdownId)
+	{
+		if (countdownId is null)
 		{
 			return;
 		}
 
-		// Parse the launch arguments (format: "action=viewCountdown&countdownId=guid")
-		var queryParams = launchArgs.Split('&')
-			.Select(p => p.Split('='))
-			.Where(p => p.Length == 2)
-			.ToDictionary(p => p[0], p => p[1]);
-
-		if (queryParams.TryGetValue(NotificationConstants.CountdownIdKey, out var countdownId))
-		{
-			var deepLinkService = Host?.Services.GetService<IDeepLinkService>();
-			deepLinkService?.SetPendingNavigation(countdownId);
-
-			// If app is already running, trigger navigation on UI thread
-			MainWindow?.DispatcherQueue.TryEnqueue(() =>
-			{
-				// Navigation will be handled by MainViewModel when it checks for pending navigation
-				var messenger = Host?.Services.GetService<IMessenger>();
-				messenger?.Send(new Core.Messages.DeepLinkReceivedMessage());
-			});
-		}
+		Host?.Services.GetService<IDeepLinkService>()?.SetPendingNavigation(countdownId);
+		Host?.Services.GetService<IMessenger>()?.Send(new Core.Messages.DeepLinkReceivedMessage());
 	}
-#endif
 
 	public Window? MainWindow { get; private set; }
 
@@ -123,6 +139,17 @@ public partial class CountdownsApp : Application, IApplication
 
 	protected override async void OnLaunched(LaunchActivatedEventArgs args)
 	{
+#if WINDOWS
+		var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
+		if (await RedirectToRunningAppAsync(activation))
+		{
+			Exit();
+			return;
+		}
+
+		AppInstance.GetCurrent().Activated += OnRedirected;
+#endif
+
 		var builder = this.CreateBuilder(args)
 			.Configure(host => host
 #if DEBUG
@@ -200,11 +227,8 @@ public partial class CountdownsApp : Application, IApplication
 		}
 
 #if WINDOWS
-		// Handle toast notification activation (launch arguments contain the toast launch string)
-		if (!string.IsNullOrEmpty(args.Arguments))
-		{
-			HandleToastActivation(args.Arguments);
-		}
+		// WinUI leaves args.Arguments empty in the packaged app; the activation itself carries the notification.
+		ShowNotifiedEvent(GetCountdownId(activation));
 #endif
 
 		var appPreferences = Host.Services.GetRequiredService<IAppPreferences>();
