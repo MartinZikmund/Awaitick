@@ -126,6 +126,10 @@ public class CountdownsManager : ICountdownsManager
 			SeriesStart = source.SeriesStart,
 			CelebrationMinutes = source.CelebrationMinutes,
 			CelebrationMessage = source.CelebrationMessage,
+			LayoutKey = source.LayoutKey,
+			FontKey = source.FontKey,
+			MovementKey = source.MovementKey,
+			EffectKey = source.EffectKey,
 			// Keep built-in (ms-appx) backgrounds, but drop custom/picked images.
 			BackgroundImageUri = source.BackgroundImageUri is { } uri && uri.Scheme == "ms-appx" ? uri : null,
 		};

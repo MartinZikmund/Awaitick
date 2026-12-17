@@ -70,6 +70,11 @@ public class FileDataService : IDataService
 			existingCountdown.Recurrence = eventCountdown.Recurrence;
 			existingCountdown.SeriesStart = eventCountdown.SeriesStart;
 			existingCountdown.CelebrationMinutes = eventCountdown.CelebrationMinutes;
+			existingCountdown.LayoutKey = eventCountdown.LayoutKey;
+			existingCountdown.FontKey = eventCountdown.FontKey;
+			existingCountdown.MovementKey = eventCountdown.MovementKey;
+			existingCountdown.EffectKey = eventCountdown.EffectKey;
+			existingCountdown.MyOrder = eventCountdown.MyOrder;
 			return true;
 		}
 		return false;

@@ -75,6 +75,11 @@ internal sealed class InMemoryDataService : IDataService
 		Recurrence = source.Recurrence,
 		SeriesStart = source.SeriesStart,
 		CelebrationMinutes = source.CelebrationMinutes,
+		LayoutKey = source.LayoutKey,
+		FontKey = source.FontKey,
+		MovementKey = source.MovementKey,
+		EffectKey = source.EffectKey,
+		MyOrder = source.MyOrder,
 	};
 }
 

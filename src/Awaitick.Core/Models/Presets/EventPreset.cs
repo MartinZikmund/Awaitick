@@ -66,7 +66,7 @@ public abstract class EventPreset
 	{
 		var targetDate = ToLocalWallClock(GetTargetDate());
 
-		return new EventCountdown
+		EventCountdown countdown = new()
 		{
 			Name = name,
 			CelebrationMessage = celebrationMessage,
@@ -79,6 +79,8 @@ public abstract class EventPreset
 			SeriesStart = repeating ? targetDate : null,
 			CelebrationMinutes = repeating ? RecurrenceCalculator.DefaultCelebrationMinutes : null,
 		};
+		EventCountdown.ApplyNewEventLook(countdown);
+		return countdown;
 	}
 
 	// Presets build their dates with today's UTC offset, which is an hour off for a date on the other side
