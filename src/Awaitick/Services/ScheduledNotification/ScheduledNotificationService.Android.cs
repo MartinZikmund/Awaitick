@@ -69,44 +69,12 @@ public class ScheduledNotificationService : IScheduledNotificationService
 
 	public void ScheduleCountdownNotification(EventCountdown eventCountdown)
 	{
-		var triggerTime = eventCountdown.TargetDateTime.ToUnixTimeMilliseconds();
-		var currentTime = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-
-		if (triggerTime <= currentTime + (NotificationConstants.MinimumFutureSecondsForScheduling * 1000))
-		{
-			return;
-		}
-
 		try
 		{
 			// Remove any existing notification first
 			UnscheduleCountdownNotification(eventCountdown);
 
-			var intent = new Intent(_context, typeof(NotificationAlarmReceiver));
-			intent.PutExtra(NotificationAlarmReceiver.ExtraCountdownId, eventCountdown.Id);
-			intent.PutExtra(NotificationAlarmReceiver.ExtraCountdownName, eventCountdown.Name);
-			intent.PutExtra(NotificationAlarmReceiver.ExtraCountdownMessage, eventCountdown.CelebrationMessage ?? string.Empty);
-
-			var pendingIntent = PendingIntent.GetBroadcast(
-				_context,
-				NotificationConstants.GetStableId(eventCountdown.Id),
-				intent,
-				PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
-
-			if (Build.VERSION.SdkInt >= BuildVersionCodes.S &&
-				!_alarmManager.CanScheduleExactAlarms())
-			{
-				// Exact alarms not permitted on Android 12+; fall back to inexact
-				_alarmManager.SetAndAllowWhileIdle(AlarmType.RtcWakeup, triggerTime, pendingIntent);
-			}
-			else if (Build.VERSION.SdkInt >= BuildVersionCodes.M)
-			{
-				_alarmManager.SetExactAndAllowWhileIdle(AlarmType.RtcWakeup, triggerTime, pendingIntent);
-			}
-			else
-			{
-				_alarmManager.SetExact(AlarmType.RtcWakeup, triggerTime, pendingIntent);
-			}
+			CountdownAlarmScheduler.Schedule(_context, _alarmManager, eventCountdown);
 		}
 		catch (Exception ex)
 		{
@@ -118,14 +86,7 @@ public class ScheduledNotificationService : IScheduledNotificationService
 	{
 		try
 		{
-			var intent = new Intent(_context, typeof(NotificationAlarmReceiver));
-			var pendingIntent = PendingIntent.GetBroadcast(
-				_context,
-				NotificationConstants.GetStableId(eventCountdown.Id),
-				intent,
-				PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
-
-			_alarmManager.Cancel(pendingIntent);
+			CountdownAlarmScheduler.Cancel(_context, _alarmManager, eventCountdown);
 
 			// Also cancel any showing notification
 			var notificationManager = NotificationManagerCompat.From(_context);
@@ -203,13 +164,9 @@ public class ScheduledNotificationService : IScheduledNotificationService
 		// Note: Android doesn't provide a way to enumerate scheduled alarms,
 		// so we just schedule new ones (they will replace existing ones with same request code)
 
-		var now = DateTimeOffset.Now;
 		foreach (var countdown in countdowns)
 		{
-			if (countdown.TargetDateTime > now)
-			{
-				ScheduleCountdownNotification(countdown);
-			}
+			ScheduleCountdownNotification(countdown);
 		}
 
 		return Task.CompletedTask;

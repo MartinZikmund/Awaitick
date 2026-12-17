@@ -1,0 +1,114 @@
+<ContentDialog
+    x:Class="Awaitick.Dialogs.CustomRecurrenceDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Awaitick.Extensions.Xaml"
+    xmlns:viewmodels="using:Awaitick.Core.ViewModels"
+    Title="{ui:Localize Key=CustomRecurrence_Title}"
+    CloseButtonText="{ui:Localize Key=Cancel}"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.IsValid, Mode=OneWay}"
+    PrimaryButtonText="{ui:Localize Key=CustomRecurrence_Done}"
+    Style="{ThemeResource DefaultContentDialogStyle}">
+    <ContentDialog.Resources>
+        <Style
+            x:Key="WeekdayToggleButtonStyle"
+            BasedOn="{StaticResource DefaultToggleButtonStyle}"
+            TargetType="ToggleButton">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="20" />
+        </Style>
+    </ContentDialog.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MinWidth="296" Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock VerticalAlignment="Center" Text="{ui:Localize Key=CustomRecurrence_RepeatEvery}" />
+                <NumberBox
+                    x:Name="IntervalBox"
+                    MinWidth="112"
+                    AutomationProperties.AutomationId="CustomRecurrenceInterval"
+                    AutomationProperties.Name="{ui:Localize Key=CustomRecurrence_Interval_Name}"
+                    Maximum="99"
+                    Minimum="1"
+                    SmallChange="1"
+                    SpinButtonPlacementMode="Inline"
+                    Value="{x:Bind ViewModel.Interval, Mode=TwoWay}" />
+                <ComboBox
+                    MinWidth="112"
+                    AutomationProperties.AutomationId="CustomRecurrenceUnit"
+                    AutomationProperties.Name="{ui:Localize Key=CustomRecurrence_Unit_Name}"
+                    ItemsSource="{x:Bind ViewModel.Frequencies}"
+                    SelectedItem="{x:Bind ViewModel.SelectedFrequency, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:FrequencyChoice">
+                            <TextBlock Text="{x:Bind Label, Mode=OneWay}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.IsWeekly, Mode=OneWay}">
+                <TextBlock Text="{ui:Localize Key=CustomRecurrence_OnDays}" />
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <ToggleButton x:Name="MondayToggle" IsChecked="{x:Bind ViewModel.Monday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                    <ToggleButton x:Name="TuesdayToggle" IsChecked="{x:Bind ViewModel.Tuesday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                    <ToggleButton x:Name="WednesdayToggle" IsChecked="{x:Bind ViewModel.Wednesday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                    <ToggleButton x:Name="ThursdayToggle" IsChecked="{x:Bind ViewModel.Thursday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                    <ToggleButton x:Name="FridayToggle" IsChecked="{x:Bind ViewModel.Friday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                    <ToggleButton x:Name="SaturdayToggle" IsChecked="{x:Bind ViewModel.Saturday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                    <ToggleButton x:Name="SundayToggle" IsChecked="{x:Bind ViewModel.Sunday, Mode=TwoWay}" Style="{StaticResource WeekdayToggleButtonStyle}" />
+                </StackPanel>
+            </StackPanel>
+
+            <RadioButtons
+                AutomationProperties.AutomationId="CustomRecurrenceMonthlyMode"
+                AutomationProperties.Name="{ui:Localize Key=CustomRecurrence_Monthly_Name}"
+                SelectedIndex="{x:Bind ViewModel.MonthlyModeIndex, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.IsMonthly, Mode=OneWay}">
+                <RadioButton Content="{x:Bind ViewModel.DayOfMonthLabel, Mode=OneWay}" />
+                <RadioButton Content="{x:Bind ViewModel.NthWeekdayLabel, Mode=OneWay}" />
+            </RadioButtons>
+
+            <StackPanel Spacing="8">
+                <RadioButtons
+                    AutomationProperties.AutomationId="CustomRecurrenceEnds"
+                    Header="{ui:Localize Key=CustomRecurrence_Ends}"
+                    SelectedIndex="{x:Bind ViewModel.EndKindIndex, Mode=TwoWay}">
+                    <RadioButton Content="{ui:Localize Key=CustomRecurrence_Ends_Never}" />
+                    <RadioButton Content="{ui:Localize Key=CustomRecurrence_Ends_OnDate}" />
+                    <RadioButton Content="{ui:Localize Key=CustomRecurrence_Ends_After}" />
+                </RadioButtons>
+                <CalendarDatePicker
+                    AutomationProperties.AutomationId="CustomRecurrenceUntil"
+                    AutomationProperties.Name="{ui:Localize Key=CustomRecurrence_Until_Name}"
+                    Date="{x:Bind ViewModel.UntilDate, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.IsUntil, Mode=OneWay}" />
+                <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Visibility="{x:Bind ViewModel.IsCount, Mode=OneWay}">
+                    <NumberBox
+                        MinWidth="112"
+                        AutomationProperties.AutomationId="CustomRecurrenceCount"
+                        AutomationProperties.Name="{ui:Localize Key=CustomRecurrence_Count_Name}"
+                        Maximum="999"
+                        Minimum="1"
+                        SmallChange="1"
+                        SpinButtonPlacementMode="Inline"
+                        Value="{x:Bind ViewModel.Count, Mode=TwoWay}" />
+                    <TextBlock VerticalAlignment="Center" Text="{ui:Localize Key=CustomRecurrence_Times}" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock
+                AutomationProperties.AutomationId="CustomRecurrenceSummary"
+                AutomationProperties.LiveSetting="Polite"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{x:Bind ViewModel.Summary, Mode=OneWay}"
+                TextWrapping="WrapWholeWords" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

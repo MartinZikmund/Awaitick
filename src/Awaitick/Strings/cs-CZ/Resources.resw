@@ -756,4 +756,448 @@
   <data name="NewCountdown_CreateMyOwn" xml:space="preserve">
     <value>Vytvořit vlastní událost</value>
   </data>
+  <data name="Recurrence_Every_Day_One" xml:space="preserve">
+    <value>Každý den</value>
+  </data>
+  <data name="Recurrence_Every_Day_Few" xml:space="preserve">
+    <value>Každé {0} dny</value>
+  </data>
+  <data name="Recurrence_Every_Day_Many" xml:space="preserve">
+    <value>Každých {0} dní</value>
+  </data>
+  <data name="Recurrence_Every_Week_One" xml:space="preserve">
+    <value>Každý týden</value>
+  </data>
+  <data name="Recurrence_Every_Week_Few" xml:space="preserve">
+    <value>Každé {0} týdny</value>
+  </data>
+  <data name="Recurrence_Every_Week_Many" xml:space="preserve">
+    <value>Každých {0} týdnů</value>
+  </data>
+  <data name="Recurrence_Every_Month_One" xml:space="preserve">
+    <value>Každý měsíc</value>
+  </data>
+  <data name="Recurrence_Every_Month_Few" xml:space="preserve">
+    <value>Každé {0} měsíce</value>
+  </data>
+  <data name="Recurrence_Every_Month_Many" xml:space="preserve">
+    <value>Každých {0} měsíců</value>
+  </data>
+  <data name="Recurrence_Every_Year_One" xml:space="preserve">
+    <value>Každý rok</value>
+  </data>
+  <data name="Recurrence_Every_Year_Few" xml:space="preserve">
+    <value>Každé {0} roky</value>
+  </data>
+  <data name="Recurrence_Every_Year_Many" xml:space="preserve">
+    <value>Každých {0} let</value>
+  </data>
+  <data name="Recurrence_Weekdays" xml:space="preserve">
+    <value>Každý pracovní den (Po-Pá)</value>
+  </data>
+  <data name="Recurrence_List_And" xml:space="preserve">
+    <value>{0} a {1}</value>
+  </data>
+  <data name="Recurrence_Monthly_Day" xml:space="preserve">
+    <value>{0}. dne</value>
+  </data>
+  <data name="Recurrence_Monthly_Nth" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Recurrence_Yearly_On" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Recurrence_With_End" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Recurrence_End_Count_One" xml:space="preserve">
+    <value>jednou</value>
+  </data>
+  <data name="Recurrence_End_Count_Few" xml:space="preserve">
+    <value>{0}krát</value>
+  </data>
+  <data name="Recurrence_End_Count_Many" xml:space="preserve">
+    <value>{0}krát</value>
+  </data>
+  <data name="Recurrence_End_Until" xml:space="preserve">
+    <value>do {0}</value>
+  </data>
+  <data name="Recurrence_Date_Format" xml:space="preserve">
+    <value>d. MMMM yyyy</value>
+  </data>
+  <data name="CalculatedDate_EasterSunday" xml:space="preserve">
+    <value>Velikonoční neděle</value>
+  </data>
+  <data name="CalculatedDate_On_EasterSunday" xml:space="preserve">
+    <value>na Velikonoční neděli</value>
+  </data>
+  <data name="CalculatedDate_GoodFriday" xml:space="preserve">
+    <value>Velký pátek</value>
+  </data>
+  <data name="CalculatedDate_On_GoodFriday" xml:space="preserve">
+    <value>na Velký pátek</value>
+  </data>
+  <data name="CalculatedDate_EasterMonday" xml:space="preserve">
+    <value>Velikonoční pondělí</value>
+  </data>
+  <data name="CalculatedDate_On_EasterMonday" xml:space="preserve">
+    <value>na Velikonoční pondělí</value>
+  </data>
+  <data name="CalculatedDate_Pentecost" xml:space="preserve">
+    <value>Letnice</value>
+  </data>
+  <data name="CalculatedDate_On_Pentecost" xml:space="preserve">
+    <value>na Letnice</value>
+  </data>
+  <data name="CalculatedDate_OrthodoxEaster" xml:space="preserve">
+    <value>Pravoslavné Velikonoce</value>
+  </data>
+  <data name="CalculatedDate_On_OrthodoxEaster" xml:space="preserve">
+    <value>na pravoslavné Velikonoce</value>
+  </data>
+  <data name="CalculatedDate_MothersDay" xml:space="preserve">
+    <value>Den matek (2. neděle v květnu)</value>
+  </data>
+  <data name="CalculatedDate_On_MothersDay" xml:space="preserve">
+    <value>na Den matek</value>
+  </data>
+  <data name="CalculatedDate_FathersDay" xml:space="preserve">
+    <value>Den otců (3. neděle v červnu)</value>
+  </data>
+  <data name="CalculatedDate_On_FathersDay" xml:space="preserve">
+    <value>na Den otců</value>
+  </data>
+  <data name="CalculatedDate_Thanksgiving" xml:space="preserve">
+    <value>Den díkůvzdání (USA)</value>
+  </data>
+  <data name="CalculatedDate_On_Thanksgiving" xml:space="preserve">
+    <value>na Den díkůvzdání</value>
+  </data>
+  <data name="CalculatedDate_BlackFriday" xml:space="preserve">
+    <value>Black Friday</value>
+  </data>
+  <data name="CalculatedDate_On_BlackFriday" xml:space="preserve">
+    <value>na Black Friday</value>
+  </data>
+  <data name="CalculatedDate_FirstAdventSunday" xml:space="preserve">
+    <value>První adventní neděle</value>
+  </data>
+  <data name="CalculatedDate_On_FirstAdventSunday" xml:space="preserve">
+    <value>na první adventní neděli</value>
+  </data>
+  <data name="Recurrence_Weekday_Monday" xml:space="preserve">
+    <value>pondělí</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Monday" xml:space="preserve">
+    <value>v pondělí</value>
+  </data>
+  <data name="Recurrence_Nth_1_Monday" xml:space="preserve">
+    <value>první pondělí</value>
+  </data>
+  <data name="Recurrence_Nth_2_Monday" xml:space="preserve">
+    <value>druhé pondělí</value>
+  </data>
+  <data name="Recurrence_Nth_3_Monday" xml:space="preserve">
+    <value>třetí pondělí</value>
+  </data>
+  <data name="Recurrence_Nth_4_Monday" xml:space="preserve">
+    <value>čtvrté pondělí</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Monday" xml:space="preserve">
+    <value>poslední pondělí</value>
+  </data>
+  <data name="Recurrence_Weekday_Tuesday" xml:space="preserve">
+    <value>úterý</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Tuesday" xml:space="preserve">
+    <value>v úterý</value>
+  </data>
+  <data name="Recurrence_Nth_1_Tuesday" xml:space="preserve">
+    <value>první úterý</value>
+  </data>
+  <data name="Recurrence_Nth_2_Tuesday" xml:space="preserve">
+    <value>druhé úterý</value>
+  </data>
+  <data name="Recurrence_Nth_3_Tuesday" xml:space="preserve">
+    <value>třetí úterý</value>
+  </data>
+  <data name="Recurrence_Nth_4_Tuesday" xml:space="preserve">
+    <value>čtvrté úterý</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Tuesday" xml:space="preserve">
+    <value>poslední úterý</value>
+  </data>
+  <data name="Recurrence_Weekday_Wednesday" xml:space="preserve">
+    <value>středu</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Wednesday" xml:space="preserve">
+    <value>ve středu</value>
+  </data>
+  <data name="Recurrence_Nth_1_Wednesday" xml:space="preserve">
+    <value>první středu</value>
+  </data>
+  <data name="Recurrence_Nth_2_Wednesday" xml:space="preserve">
+    <value>druhou středu</value>
+  </data>
+  <data name="Recurrence_Nth_3_Wednesday" xml:space="preserve">
+    <value>třetí středu</value>
+  </data>
+  <data name="Recurrence_Nth_4_Wednesday" xml:space="preserve">
+    <value>čtvrtou středu</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Wednesday" xml:space="preserve">
+    <value>poslední středu</value>
+  </data>
+  <data name="Recurrence_Weekday_Thursday" xml:space="preserve">
+    <value>čtvrtek</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Thursday" xml:space="preserve">
+    <value>ve čtvrtek</value>
+  </data>
+  <data name="Recurrence_Nth_1_Thursday" xml:space="preserve">
+    <value>první čtvrtek</value>
+  </data>
+  <data name="Recurrence_Nth_2_Thursday" xml:space="preserve">
+    <value>druhý čtvrtek</value>
+  </data>
+  <data name="Recurrence_Nth_3_Thursday" xml:space="preserve">
+    <value>třetí čtvrtek</value>
+  </data>
+  <data name="Recurrence_Nth_4_Thursday" xml:space="preserve">
+    <value>čtvrtý čtvrtek</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Thursday" xml:space="preserve">
+    <value>poslední čtvrtek</value>
+  </data>
+  <data name="Recurrence_Weekday_Friday" xml:space="preserve">
+    <value>pátek</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Friday" xml:space="preserve">
+    <value>v pátek</value>
+  </data>
+  <data name="Recurrence_Nth_1_Friday" xml:space="preserve">
+    <value>první pátek</value>
+  </data>
+  <data name="Recurrence_Nth_2_Friday" xml:space="preserve">
+    <value>druhý pátek</value>
+  </data>
+  <data name="Recurrence_Nth_3_Friday" xml:space="preserve">
+    <value>třetí pátek</value>
+  </data>
+  <data name="Recurrence_Nth_4_Friday" xml:space="preserve">
+    <value>čtvrtý pátek</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Friday" xml:space="preserve">
+    <value>poslední pátek</value>
+  </data>
+  <data name="Recurrence_Weekday_Saturday" xml:space="preserve">
+    <value>sobotu</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Saturday" xml:space="preserve">
+    <value>v sobotu</value>
+  </data>
+  <data name="Recurrence_Nth_1_Saturday" xml:space="preserve">
+    <value>první sobotu</value>
+  </data>
+  <data name="Recurrence_Nth_2_Saturday" xml:space="preserve">
+    <value>druhou sobotu</value>
+  </data>
+  <data name="Recurrence_Nth_3_Saturday" xml:space="preserve">
+    <value>třetí sobotu</value>
+  </data>
+  <data name="Recurrence_Nth_4_Saturday" xml:space="preserve">
+    <value>čtvrtou sobotu</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Saturday" xml:space="preserve">
+    <value>poslední sobotu</value>
+  </data>
+  <data name="Recurrence_Weekday_Sunday" xml:space="preserve">
+    <value>neděli</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Sunday" xml:space="preserve">
+    <value>v neděli</value>
+  </data>
+  <data name="Recurrence_Nth_1_Sunday" xml:space="preserve">
+    <value>první neděli</value>
+  </data>
+  <data name="Recurrence_Nth_2_Sunday" xml:space="preserve">
+    <value>druhou neděli</value>
+  </data>
+  <data name="Recurrence_Nth_3_Sunday" xml:space="preserve">
+    <value>třetí neděli</value>
+  </data>
+  <data name="Recurrence_Nth_4_Sunday" xml:space="preserve">
+    <value>čtvrtou neděli</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Sunday" xml:space="preserve">
+    <value>poslední neděli</value>
+  </data>
+  <data name="Repeat_None" xml:space="preserve">
+    <value>Neopakuje se</value>
+  </data>
+  <data name="Repeat_MovingDate" xml:space="preserve">
+    <value>Pohyblivý svátek (Velikonoce…)</value>
+  </data>
+  <data name="Repeat_Custom" xml:space="preserve">
+    <value>Vlastní…</value>
+  </data>
+  <data name="Celebration_OneHour" xml:space="preserve">
+    <value>1 hodinu</value>
+  </data>
+  <data name="Celebration_RestOfDay" xml:space="preserve">
+    <value>Do konce dne</value>
+  </data>
+  <data name="Celebration_OneDay" xml:space="preserve">
+    <value>1 den</value>
+  </data>
+  <data name="Celebration_ThreeDays" xml:space="preserve">
+    <value>3 dny</value>
+  </data>
+  <data name="Celebration_OneWeek" xml:space="preserve">
+    <value>1 týden</value>
+  </data>
+  <data name="Celebration_Custom" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="CustomRecurrence_OnDay" xml:space="preserve">
+    <value>{0}. dne v měsíci</value>
+  </data>
+  <data name="CustomRecurrence_OnThe" xml:space="preserve">
+    <value>Vždy {0}</value>
+  </data>
+  <data name="Recurrence_Occurrence_Format" xml:space="preserve">
+    <value>ddd d. M. yyyy</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Opakování</value>
+  </data>
+  <data name="RepeatDescription" xml:space="preserve">
+    <value>Odpočítávejte znovu pokaždé, když událost nastane.</value>
+  </data>
+  <data name="Repeat_Upcoming" xml:space="preserve">
+    <value>Nejbližší termíny</value>
+  </data>
+  <data name="Repeat_EditCustom" xml:space="preserve">
+    <value>Upravit opakování</value>
+  </data>
+  <data name="Repeat_ProFeature" xml:space="preserve">
+    <value>Funkce Pro</value>
+  </data>
+  <data name="Repeat_MovingDate_Name" xml:space="preserve">
+    <value>Pohyblivý svátek</value>
+  </data>
+  <data name="CelebrationDuration" xml:space="preserve">
+    <value>Jak dlouho slavit</value>
+  </data>
+  <data name="CelebrationDurationDescription" xml:space="preserve">
+    <value>Potom se odpočet spustí znovu k dalšímu termínu.</value>
+  </data>
+  <data name="Celebration_CustomValue_Name" xml:space="preserve">
+    <value>Délka oslavy</value>
+  </data>
+  <data name="Celebration_CustomUnit_Name" xml:space="preserve">
+    <value>Jednotka délky oslavy</value>
+  </data>
+  <data name="CustomRecurrence_Title" xml:space="preserve">
+    <value>Vlastní opakování</value>
+  </data>
+  <data name="CustomRecurrence_Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="CustomRecurrence_RepeatEvery" xml:space="preserve">
+    <value>Opakovat po</value>
+  </data>
+  <data name="CustomRecurrence_Interval_Name" xml:space="preserve">
+    <value>Interval opakování</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Name" xml:space="preserve">
+    <value>Jednotka opakování</value>
+  </data>
+  <data name="CustomRecurrence_OnDays" xml:space="preserve">
+    <value>Ve dnech</value>
+  </data>
+  <data name="CustomRecurrence_Monthly_Name" xml:space="preserve">
+    <value>Den v měsíci</value>
+  </data>
+  <data name="CustomRecurrence_Ends" xml:space="preserve">
+    <value>Končí</value>
+  </data>
+  <data name="CustomRecurrence_Ends_Never" xml:space="preserve">
+    <value>Nikdy</value>
+  </data>
+  <data name="CustomRecurrence_Ends_OnDate" xml:space="preserve">
+    <value>K datu</value>
+  </data>
+  <data name="CustomRecurrence_Ends_After" xml:space="preserve">
+    <value>Po daném počtu opakování</value>
+  </data>
+  <data name="CustomRecurrence_Times" xml:space="preserve">
+    <value>opakování</value>
+  </data>
+  <data name="CustomRecurrence_Count_Name" xml:space="preserve">
+    <value>Počet opakování</value>
+  </data>
+  <data name="CustomRecurrence_Until_Name" xml:space="preserve">
+    <value>Datum konce</value>
+  </data>
+  <data name="ProOnlyFeatureDescription" xml:space="preserve">
+    <value>Tato funkce je součástí Awaitick Pro.</value>
+  </data>
+  <data name="ProOnlyFeature_Recurrence" xml:space="preserve">
+    <value>Opakované události jsou součástí Awaitick Pro. Nastavte událost jednou a odpočítávejte ji znovu pokaždé, když nastane.</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_One" xml:space="preserve">
+    <value>dni</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Few" xml:space="preserve">
+    <value>dnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Many" xml:space="preserve">
+    <value>dnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_One" xml:space="preserve">
+    <value>týdnu</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Few" xml:space="preserve">
+    <value>týdnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Many" xml:space="preserve">
+    <value>týdnech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_One" xml:space="preserve">
+    <value>měsíci</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Few" xml:space="preserve">
+    <value>měsících</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Many" xml:space="preserve">
+    <value>měsících</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_One" xml:space="preserve">
+    <value>roce</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Few" xml:space="preserve">
+    <value>letech</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Many" xml:space="preserve">
+    <value>letech</value>
+  </data>
+  <data name="Celebration_Unit_Hours_One" xml:space="preserve">
+    <value>hodinu</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Few" xml:space="preserve">
+    <value>hodiny</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Many" xml:space="preserve">
+    <value>hodin</value>
+  </data>
+  <data name="Celebration_Unit_Days_One" xml:space="preserve">
+    <value>den</value>
+  </data>
+  <data name="Celebration_Unit_Days_Few" xml:space="preserve">
+    <value>dny</value>
+  </data>
+  <data name="Celebration_Unit_Days_Many" xml:space="preserve">
+    <value>dní</value>
+  </data>
 </root>

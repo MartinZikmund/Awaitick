@@ -6,6 +6,7 @@ using Awaitick.Core.Services.Countdowns;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.DeepLink;
 using Awaitick.Core.Services.Mail;
+using Awaitick.Core.Services.Recurrence;
 using Awaitick.Core.Services.ScheduledNotification;
 using Awaitick.Core.Services.Settings;
 using Awaitick.Core.Services.StoreLauncher;
@@ -30,6 +31,7 @@ public partial class MainViewModel : PageViewModel
 	private readonly IAppPreferences _appSettings;
 	private readonly INavigationService _navigationService;
 	private readonly IMessenger _messenger;
+	private readonly ICountdownRolloverService _rolloverService;
 
 	private bool _isFirstNavigation = true;
 
@@ -44,7 +46,8 @@ public partial class MainViewModel : PageViewModel
 		IDeepLinkService deepLinkService,
 		INavigationService navigationService,
 		IMessenger messenger,
-		IAppPreferences appSettings) :
+		IAppPreferences appSettings,
+		ICountdownRolloverService rolloverService) :
 		base(navigationService)
 	{
 		_dataService = dataService;
@@ -58,6 +61,7 @@ public partial class MainViewModel : PageViewModel
 		_navigationService = navigationService;
 		_messenger = messenger;
 		_appSettings = appSettings;
+		_rolloverService = rolloverService;
 		_messenger.Register<CountdownDeletedMessage>(this, CountdownDeletedHandler);
 		_messenger.Register<CountdownUpdatedMessage>(this, CountdownUpdatedHandler);
 		_messenger.Register<CountdownAddedMessage>(this, CountdownAddedHandler);
@@ -136,10 +140,27 @@ public partial class MainViewModel : PageViewModel
 			}
 
 			countdown.UpdateModel(freshModel);
+			KeepSortedByDate(countdown);
 		}
 		catch (Exception ex)
 		{
 			this.Log().LogError(ex, "Failed to refresh countdown {CountdownId} after an update.", id);
+		}
+	}
+
+	// An edit or a rollover can change the date; move just that tile so the others keep their containers and images.
+	private void KeepSortedByDate(CountdownViewModel countdown)
+	{
+		var currentIndex = Awaitick.IndexOf(countdown);
+		if (currentIndex < 0)
+		{
+			return;
+		}
+
+		var targetIndex = Awaitick.Count(c => c != countdown && c.TargetDateTime <= countdown.TargetDateTime);
+		if (targetIndex != currentIndex)
+		{
+			Awaitick.Move(currentIndex, targetIndex);
 		}
 	}
 
@@ -174,6 +195,15 @@ public partial class MainViewModel : PageViewModel
 	public override async void ViewNavigatedTo(object? parameter)
 	{
 		IsLoading = true;
+
+		try
+		{
+			await _rolloverService.RollOverAllAsync();
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to roll over repeating countdowns.");
+		}
 
 		//load countdowns
 		var countdowns = await _dataService.GetCountdownsAsync();

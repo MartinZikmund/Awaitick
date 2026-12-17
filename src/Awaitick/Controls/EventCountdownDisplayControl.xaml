@@ -104,6 +104,26 @@
                         FontSize="18"
                         Opacity="0.8"
                         Text="{x:Bind Countdown.TargetDateString, Mode=OneWay}" />
+                    <StackPanel
+                        x:Name="RecurrenceBadge"
+                        Opacity="0.8"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{x:Bind Countdown.IsRecurring, Mode=OneWay, FallbackValue=Collapsed}">
+                        <FontIcon
+                            x:Name="RecurrenceBadgeIcon"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{xaml:Localize Key=Repeat}"
+                            FontSize="14"
+                            Glyph="&#xE8EE;" />
+                        <TextBlock
+                            x:Name="RecurrenceBadgeTextBlock"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            MaxLines="1"
+                            Text="{x:Bind Countdown.RecurrenceSummary, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </Border>

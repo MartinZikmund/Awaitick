@@ -1,0 +1,21 @@
+<Project Sdk="MSTest.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The real strings, so tests check what users read. -->
+		<Content Include="..\..\src\Awaitick\Strings\**\*.resw" LinkBase="Strings" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Awaitick.Core\Awaitick.Core.csproj" />
+	</ItemGroup>
+</Project>

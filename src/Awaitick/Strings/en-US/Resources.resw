@@ -756,4 +756,448 @@
   <data name="NewCountdown_CreateMyOwn" xml:space="preserve">
     <value>Create my own event</value>
   </data>
+  <data name="Recurrence_Every_Day_One" xml:space="preserve">
+    <value>Every day</value>
+  </data>
+  <data name="Recurrence_Every_Day_Few" xml:space="preserve">
+    <value>Every {0} days</value>
+  </data>
+  <data name="Recurrence_Every_Day_Many" xml:space="preserve">
+    <value>Every {0} days</value>
+  </data>
+  <data name="Recurrence_Every_Week_One" xml:space="preserve">
+    <value>Every week</value>
+  </data>
+  <data name="Recurrence_Every_Week_Few" xml:space="preserve">
+    <value>Every {0} weeks</value>
+  </data>
+  <data name="Recurrence_Every_Week_Many" xml:space="preserve">
+    <value>Every {0} weeks</value>
+  </data>
+  <data name="Recurrence_Every_Month_One" xml:space="preserve">
+    <value>Every month</value>
+  </data>
+  <data name="Recurrence_Every_Month_Few" xml:space="preserve">
+    <value>Every {0} months</value>
+  </data>
+  <data name="Recurrence_Every_Month_Many" xml:space="preserve">
+    <value>Every {0} months</value>
+  </data>
+  <data name="Recurrence_Every_Year_One" xml:space="preserve">
+    <value>Every year</value>
+  </data>
+  <data name="Recurrence_Every_Year_Few" xml:space="preserve">
+    <value>Every {0} years</value>
+  </data>
+  <data name="Recurrence_Every_Year_Many" xml:space="preserve">
+    <value>Every {0} years</value>
+  </data>
+  <data name="Recurrence_Weekdays" xml:space="preserve">
+    <value>Every weekday (Mon-Fri)</value>
+  </data>
+  <data name="Recurrence_List_And" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="Recurrence_Monthly_Day" xml:space="preserve">
+    <value>on day {0}</value>
+  </data>
+  <data name="Recurrence_Monthly_Nth" xml:space="preserve">
+    <value>on the {0}</value>
+  </data>
+  <data name="Recurrence_Yearly_On" xml:space="preserve">
+    <value>on {0}</value>
+  </data>
+  <data name="Recurrence_With_End" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Recurrence_End_Count_One" xml:space="preserve">
+    <value>once</value>
+  </data>
+  <data name="Recurrence_End_Count_Few" xml:space="preserve">
+    <value>{0} times</value>
+  </data>
+  <data name="Recurrence_End_Count_Many" xml:space="preserve">
+    <value>{0} times</value>
+  </data>
+  <data name="Recurrence_End_Until" xml:space="preserve">
+    <value>until {0}</value>
+  </data>
+  <data name="Recurrence_Date_Format" xml:space="preserve">
+    <value>MMMM d, yyyy</value>
+  </data>
+  <data name="CalculatedDate_EasterSunday" xml:space="preserve">
+    <value>Easter Sunday</value>
+  </data>
+  <data name="CalculatedDate_On_EasterSunday" xml:space="preserve">
+    <value>on Easter Sunday</value>
+  </data>
+  <data name="CalculatedDate_GoodFriday" xml:space="preserve">
+    <value>Good Friday</value>
+  </data>
+  <data name="CalculatedDate_On_GoodFriday" xml:space="preserve">
+    <value>on Good Friday</value>
+  </data>
+  <data name="CalculatedDate_EasterMonday" xml:space="preserve">
+    <value>Easter Monday</value>
+  </data>
+  <data name="CalculatedDate_On_EasterMonday" xml:space="preserve">
+    <value>on Easter Monday</value>
+  </data>
+  <data name="CalculatedDate_Pentecost" xml:space="preserve">
+    <value>Pentecost</value>
+  </data>
+  <data name="CalculatedDate_On_Pentecost" xml:space="preserve">
+    <value>on Pentecost</value>
+  </data>
+  <data name="CalculatedDate_OrthodoxEaster" xml:space="preserve">
+    <value>Orthodox Easter</value>
+  </data>
+  <data name="CalculatedDate_On_OrthodoxEaster" xml:space="preserve">
+    <value>on Orthodox Easter</value>
+  </data>
+  <data name="CalculatedDate_MothersDay" xml:space="preserve">
+    <value>Mother's Day (2nd Sunday of May)</value>
+  </data>
+  <data name="CalculatedDate_On_MothersDay" xml:space="preserve">
+    <value>on Mother's Day</value>
+  </data>
+  <data name="CalculatedDate_FathersDay" xml:space="preserve">
+    <value>Father's Day (3rd Sunday of June)</value>
+  </data>
+  <data name="CalculatedDate_On_FathersDay" xml:space="preserve">
+    <value>on Father's Day</value>
+  </data>
+  <data name="CalculatedDate_Thanksgiving" xml:space="preserve">
+    <value>Thanksgiving (US)</value>
+  </data>
+  <data name="CalculatedDate_On_Thanksgiving" xml:space="preserve">
+    <value>on Thanksgiving</value>
+  </data>
+  <data name="CalculatedDate_BlackFriday" xml:space="preserve">
+    <value>Black Friday</value>
+  </data>
+  <data name="CalculatedDate_On_BlackFriday" xml:space="preserve">
+    <value>on Black Friday</value>
+  </data>
+  <data name="CalculatedDate_FirstAdventSunday" xml:space="preserve">
+    <value>First Advent Sunday</value>
+  </data>
+  <data name="CalculatedDate_On_FirstAdventSunday" xml:space="preserve">
+    <value>on the First Advent Sunday</value>
+  </data>
+  <data name="Recurrence_Weekday_Monday" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Monday" xml:space="preserve">
+    <value>on Monday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Monday" xml:space="preserve">
+    <value>first Monday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Monday" xml:space="preserve">
+    <value>second Monday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Monday" xml:space="preserve">
+    <value>third Monday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Monday" xml:space="preserve">
+    <value>fourth Monday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Monday" xml:space="preserve">
+    <value>last Monday</value>
+  </data>
+  <data name="Recurrence_Weekday_Tuesday" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Tuesday" xml:space="preserve">
+    <value>on Tuesday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Tuesday" xml:space="preserve">
+    <value>first Tuesday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Tuesday" xml:space="preserve">
+    <value>second Tuesday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Tuesday" xml:space="preserve">
+    <value>third Tuesday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Tuesday" xml:space="preserve">
+    <value>fourth Tuesday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Tuesday" xml:space="preserve">
+    <value>last Tuesday</value>
+  </data>
+  <data name="Recurrence_Weekday_Wednesday" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Wednesday" xml:space="preserve">
+    <value>on Wednesday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Wednesday" xml:space="preserve">
+    <value>first Wednesday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Wednesday" xml:space="preserve">
+    <value>second Wednesday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Wednesday" xml:space="preserve">
+    <value>third Wednesday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Wednesday" xml:space="preserve">
+    <value>fourth Wednesday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Wednesday" xml:space="preserve">
+    <value>last Wednesday</value>
+  </data>
+  <data name="Recurrence_Weekday_Thursday" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Thursday" xml:space="preserve">
+    <value>on Thursday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Thursday" xml:space="preserve">
+    <value>first Thursday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Thursday" xml:space="preserve">
+    <value>second Thursday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Thursday" xml:space="preserve">
+    <value>third Thursday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Thursday" xml:space="preserve">
+    <value>fourth Thursday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Thursday" xml:space="preserve">
+    <value>last Thursday</value>
+  </data>
+  <data name="Recurrence_Weekday_Friday" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Friday" xml:space="preserve">
+    <value>on Friday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Friday" xml:space="preserve">
+    <value>first Friday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Friday" xml:space="preserve">
+    <value>second Friday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Friday" xml:space="preserve">
+    <value>third Friday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Friday" xml:space="preserve">
+    <value>fourth Friday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Friday" xml:space="preserve">
+    <value>last Friday</value>
+  </data>
+  <data name="Recurrence_Weekday_Saturday" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Saturday" xml:space="preserve">
+    <value>on Saturday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Saturday" xml:space="preserve">
+    <value>first Saturday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Saturday" xml:space="preserve">
+    <value>second Saturday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Saturday" xml:space="preserve">
+    <value>third Saturday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Saturday" xml:space="preserve">
+    <value>fourth Saturday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Saturday" xml:space="preserve">
+    <value>last Saturday</value>
+  </data>
+  <data name="Recurrence_Weekday_Sunday" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="Recurrence_Weekday_On_Sunday" xml:space="preserve">
+    <value>on Sunday</value>
+  </data>
+  <data name="Recurrence_Nth_1_Sunday" xml:space="preserve">
+    <value>first Sunday</value>
+  </data>
+  <data name="Recurrence_Nth_2_Sunday" xml:space="preserve">
+    <value>second Sunday</value>
+  </data>
+  <data name="Recurrence_Nth_3_Sunday" xml:space="preserve">
+    <value>third Sunday</value>
+  </data>
+  <data name="Recurrence_Nth_4_Sunday" xml:space="preserve">
+    <value>fourth Sunday</value>
+  </data>
+  <data name="Recurrence_Nth_Last_Sunday" xml:space="preserve">
+    <value>last Sunday</value>
+  </data>
+  <data name="Repeat_None" xml:space="preserve">
+    <value>Doesn't repeat</value>
+  </data>
+  <data name="Repeat_MovingDate" xml:space="preserve">
+    <value>A moving date (Easter…)</value>
+  </data>
+  <data name="Repeat_Custom" xml:space="preserve">
+    <value>Custom…</value>
+  </data>
+  <data name="Celebration_OneHour" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="Celebration_RestOfDay" xml:space="preserve">
+    <value>The rest of the day</value>
+  </data>
+  <data name="Celebration_OneDay" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Celebration_ThreeDays" xml:space="preserve">
+    <value>3 days</value>
+  </data>
+  <data name="Celebration_OneWeek" xml:space="preserve">
+    <value>1 week</value>
+  </data>
+  <data name="Celebration_Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="CustomRecurrence_OnDay" xml:space="preserve">
+    <value>On day {0}</value>
+  </data>
+  <data name="CustomRecurrence_OnThe" xml:space="preserve">
+    <value>On the {0}</value>
+  </data>
+  <data name="Recurrence_Occurrence_Format" xml:space="preserve">
+    <value>ddd, MMM d, yyyy</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="RepeatDescription" xml:space="preserve">
+    <value>Count down to it again every time it comes around.</value>
+  </data>
+  <data name="Repeat_Upcoming" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="Repeat_EditCustom" xml:space="preserve">
+    <value>Edit repeat pattern</value>
+  </data>
+  <data name="Repeat_ProFeature" xml:space="preserve">
+    <value>Pro feature</value>
+  </data>
+  <data name="Repeat_MovingDate_Name" xml:space="preserve">
+    <value>Moving date</value>
+  </data>
+  <data name="CelebrationDuration" xml:space="preserve">
+    <value>Show celebration for</value>
+  </data>
+  <data name="CelebrationDurationDescription" xml:space="preserve">
+    <value>Then the countdown starts again for the next time.</value>
+  </data>
+  <data name="Celebration_CustomValue_Name" xml:space="preserve">
+    <value>Celebration length</value>
+  </data>
+  <data name="Celebration_CustomUnit_Name" xml:space="preserve">
+    <value>Unit of the celebration length</value>
+  </data>
+  <data name="CustomRecurrence_Title" xml:space="preserve">
+    <value>Custom repeat</value>
+  </data>
+  <data name="CustomRecurrence_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="CustomRecurrence_RepeatEvery" xml:space="preserve">
+    <value>Repeat every</value>
+  </data>
+  <data name="CustomRecurrence_Interval_Name" xml:space="preserve">
+    <value>Repeat interval</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Name" xml:space="preserve">
+    <value>Repeat unit</value>
+  </data>
+  <data name="CustomRecurrence_OnDays" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="CustomRecurrence_Monthly_Name" xml:space="preserve">
+    <value>Day in the month</value>
+  </data>
+  <data name="CustomRecurrence_Ends" xml:space="preserve">
+    <value>Ends</value>
+  </data>
+  <data name="CustomRecurrence_Ends_Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="CustomRecurrence_Ends_OnDate" xml:space="preserve">
+    <value>On a date</value>
+  </data>
+  <data name="CustomRecurrence_Ends_After" xml:space="preserve">
+    <value>After a number of times</value>
+  </data>
+  <data name="CustomRecurrence_Times" xml:space="preserve">
+    <value>times</value>
+  </data>
+  <data name="CustomRecurrence_Count_Name" xml:space="preserve">
+    <value>Number of times</value>
+  </data>
+  <data name="CustomRecurrence_Until_Name" xml:space="preserve">
+    <value>End date</value>
+  </data>
+  <data name="ProOnlyFeatureDescription" xml:space="preserve">
+    <value>This feature is part of Awaitick Pro.</value>
+  </data>
+  <data name="ProOnlyFeature_Recurrence" xml:space="preserve">
+    <value>Repeating events are part of Awaitick Pro. Set an event once and count down to it again every time it comes around.</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_One" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Few" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Daily_Many" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_One" xml:space="preserve">
+    <value>week</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Few" xml:space="preserve">
+    <value>weeks</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Weekly_Many" xml:space="preserve">
+    <value>weeks</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_One" xml:space="preserve">
+    <value>month</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Few" xml:space="preserve">
+    <value>months</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Monthly_Many" xml:space="preserve">
+    <value>months</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_One" xml:space="preserve">
+    <value>year</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Few" xml:space="preserve">
+    <value>years</value>
+  </data>
+  <data name="CustomRecurrence_Unit_Yearly_Many" xml:space="preserve">
+    <value>years</value>
+  </data>
+  <data name="Celebration_Unit_Hours_One" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Few" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Celebration_Unit_Hours_Many" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Celebration_Unit_Days_One" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="Celebration_Unit_Days_Few" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="Celebration_Unit_Days_Many" xml:space="preserve">
+    <value>days</value>
+  </data>
 </root>

@@ -64,6 +64,12 @@ public class AppPreferences : IAppPreferences
 	public bool NotificationsEnabled
 	{
 		get => _preferences.Get(NotificationsEnabledKey, true);
-		set => _preferences.Set(NotificationsEnabledKey, value);
+		set
+		{
+			_preferences.Set(NotificationsEnabledKey, value);
+#if __ANDROID__
+			AndroidBootSettings.SetNotificationsEnabled(value);
+#endif
+		}
 	}
 }

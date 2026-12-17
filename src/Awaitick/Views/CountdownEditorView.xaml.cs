@@ -48,6 +48,20 @@ public sealed partial class CountdownEditorView : CountdownEditorViewBase
 		DismissOpenPickerFlyouts();
 	}
 
+	// The view model may refuse a choice (repeating needs Pro) while the ComboBox is still committing it.
+	// The ComboBox then keeps showing the refused item although its SelectedItem was put back, so once
+	// the commit is over, compare what is shown with what is chosen and re-select if they differ.
+	private void RepeatComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
+		DispatcherQueue.TryEnqueue(() =>
+		{
+			if (ViewModel?.Recurrence.SelectedRepeatChoice is { } choice &&
+				(!ReferenceEquals(RepeatComboBox.SelectedItem, choice) || !ReferenceEquals(RepeatComboBox.SelectionBoxItem, choice)))
+			{
+				RepeatComboBox.SelectedIndex = -1;
+				RepeatComboBox.SelectedItem = choice;
+			}
+		});
+
 	private void DismissOpenPickerFlyouts()
 	{
 		if (XamlRoot is null)

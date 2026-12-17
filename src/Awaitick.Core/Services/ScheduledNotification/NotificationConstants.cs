@@ -67,6 +67,24 @@ public static class NotificationConstants
 	public const string CountdownMessageKey = "countdownMessage";
 
 	/// <summary>
+	/// How many upcoming occurrences of a repeating event get a notification scheduled ahead,
+	/// so the next ones still arrive if the app is not opened in between.
+	/// </summary>
+	public const int RecurringLookAheadCount = 3;
+
+	/// <summary>
+	/// Numeric id of one scheduled occurrence. Slot 0 is the id the app has always used for the event.
+	/// </summary>
+	public static int GetStableId(string countdownId, int slot) =>
+		unchecked(GetStableId(countdownId) + slot * (int)0x9E3779B1);
+
+	/// <summary>
+	/// Text id of one scheduled occurrence. Slot 0 is the countdown id itself.
+	/// </summary>
+	public static string GetSlotIdentifier(string countdownId, int slot) =>
+		slot == 0 ? countdownId : $"{countdownId}#{slot}";
+
+	/// <summary>
 	/// Gets a stable hash code for a countdown ID that is consistent across process restarts.
 	/// String.GetHashCode() is randomized per process in .NET, making it unsuitable for
 	/// PendingIntent request codes and notification IDs that must persist across restarts.

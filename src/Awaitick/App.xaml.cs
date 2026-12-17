@@ -7,6 +7,7 @@ using Awaitick.ViewModels;
 using MZikmund.Services.Loading;
 using MZikmund.Services.Dialogs;
 using Awaitick.Core.Services.Data;
+using Awaitick.Core.Services.Recurrence;
 using Awaitick.Core.Services.Tiles;
 using Awaitick.Core.Services;
 using Awaitick.Core.Services.InAppPurchases;
@@ -169,14 +170,28 @@ public partial class CountdownsApp : Application, IApplication
 		var dataService = Host.Services.GetRequiredService<IDataService>();
 		await dataService.InitializeAsync();
 
+		// Repeating events whose celebration ended while the app was closed move on to their next occurrence.
+		try
+		{
+			await Host.Services.GetRequiredService<ICountdownRolloverService>().RollOverAllAsync();
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to roll over repeating countdowns at start-up.");
+		}
+
 		// Reschedule all notifications on startup to ensure they persist after device restart or app updates
 		var appPreferencesStartup = Host.Services.GetRequiredService<IAppPreferences>();
+#if __ANDROID__
+		// Keeps the copy the boot receiver reads in step, also for users who set the switch before this version.
+		AndroidBootSettings.SetNotificationsEnabled(appPreferencesStartup.NotificationsEnabled);
+#endif
 		if (appPreferencesStartup.NotificationsEnabled)
 		{
 			var notificationService = Host.Services.GetRequiredService<IScheduledNotificationService>();
 			var countdowns = await dataService.GetCountdownsAsync();
-			var futureCountdowns = countdowns.Where(c => c.TargetDateTime > DateTimeOffset.Now);
-			await notificationService.RescheduleAllNotificationsAsync(futureCountdowns);
+			// Past one-offs are left alone, so a notification the user has not read yet is not cleared.
+			await notificationService.RescheduleAllNotificationsAsync(countdowns.Where(NotificationOccurrencePlanner.HasUpcoming));
 		}
 
 #if WINDOWS
@@ -213,6 +228,7 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddTransient<OnboardingViewModel>();
 		services.AddScoped<GetProViewModel>();
 		services.AddTransient<CountdownEditorViewModel>();
+		services.AddTransient<RecurrenceEditorViewModel>();
 		services.AddTransient<CountdownDetailViewModel>();
 		services.AddTransient<NewCountdownViewModel>();
 
@@ -231,6 +247,10 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddScoped<ISystemSharingService, SystemSharingService>();
 		services.AddScoped<ICountdownsManager, CountdownsManager>();
 		services.AddSingleton<ICountdownsDataService, CountdownsDataService>();
+		services.AddSingleton(TimeProvider.System);
+		services.AddSingleton(_ => new RecurrenceCalculator(TimeZoneInfo.Local));
+		services.AddSingleton(provider => new RecurrenceSummaryFormatter(provider.GetRequiredService<IStringLocalizer>()));
+		services.AddSingleton<ICountdownRolloverService, CountdownRolloverService>();
 		services.AddScoped<IImagePickerService, ImagePickerService>();
 		services.AddSingleton<IDefaultBackgrounds, DefaultBackgrounds>();
 		services.AddSingleton<IFileService, FileService>();

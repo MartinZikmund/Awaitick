@@ -11,6 +11,7 @@
     xmlns:toolkitcontrols="using:CommunityToolkit.WinUI.Controls"
     xmlns:ui="using:Awaitick.Extensions.Xaml"
     xmlns:usercontrols="using:Awaitick.Controls"
+    xmlns:viewmodels="using:Awaitick.Core.ViewModels"
     mc:Ignorable="d">
     <local:CountdownEditorViewBase.Transitions>
         <TransitionCollection>
@@ -51,10 +52,26 @@
                                 Description="{ui:Localize Key=DateDescription}"
                                 Header="{ui:Localize Key=Date}"
                                 HeaderIcon="{ui:FontIcon Glyph=&#xE787;}">
-                                <CalendarDatePicker
-                                    Grid.Row="1"
-                                    HorizontalAlignment="Center"
-                                    Date="{x:Bind ViewModel.Date, Mode=TwoWay}" />
+                                <Grid>
+                                    <CalendarDatePicker
+                                        HorizontalAlignment="Center"
+                                        Date="{x:Bind ViewModel.Date, Mode=TwoWay}"
+                                        Visibility="{x:Bind ViewModel.Recurrence.IsMovingDate, Mode=OneWay, Converter={StaticResource InvertedBoolToVisibilityConverter}}" />
+                                    <!--  A moving date is picked by name; the app works out the day.  -->
+                                    <ComboBox
+                                        MinWidth="{StaticResource SettingsControlMinWidth}"
+                                        AutomationProperties.AutomationId="MovingDateComboBox"
+                                        AutomationProperties.Name="{ui:Localize Key=Repeat_MovingDate_Name}"
+                                        ItemsSource="{x:Bind ViewModel.Recurrence.CalculatedDateChoices}"
+                                        SelectedItem="{x:Bind ViewModel.Recurrence.SelectedCalculatedDate, Mode=TwoWay}"
+                                        Visibility="{x:Bind ViewModel.Recurrence.IsMovingDate, Mode=OneWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="viewmodels:CalculatedDateChoice">
+                                                <TextBlock Text="{x:Bind Label}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </Grid>
                             </toolkit:SettingsCard>
                             <toolkit:SettingsCard
                                 Description="{ui:Localize Key=TimeDescription}"
@@ -66,6 +83,77 @@
                                     HorizontalAlignment="Center"
                                     Time="{x:Bind ViewModel.Time, Mode=TwoWay}" />
                             </toolkit:SettingsCard>
+                            <toolkit:SettingsCard
+                                Description="{x:Bind ViewModel.RepeatDescription, Mode=OneWay}"
+                                Header="{ui:Localize Key=Repeat}"
+                                HeaderIcon="{ui:FontIcon Glyph=&#xE8EE;}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon
+                                        AutomationProperties.Name="{ui:Localize Key=Repeat_ProFeature}"
+                                        Foreground="Gold"
+                                        Glyph="&#xF133;"
+                                        ToolTipService.ToolTip="{ui:Localize Key=Repeat_ProFeature}"
+                                        Visibility="{x:Bind ViewModel.HasProLicense, Mode=OneWay, Converter={StaticResource InvertedBoolToVisibilityConverter}}" />
+                                    <Button
+                                        VerticalAlignment="Stretch"
+                                        AutomationProperties.AutomationId="EditCustomRepeatButton"
+                                        AutomationProperties.Name="{ui:Localize Key=Repeat_EditCustom}"
+                                        Command="{x:Bind ViewModel.Recurrence.EditCustomCommand}"
+                                        ToolTipService.ToolTip="{ui:Localize Key=Repeat_EditCustom}"
+                                        Visibility="{x:Bind ViewModel.Recurrence.IsCustomRepeat, Mode=OneWay}">
+                                        <FontIcon FontSize="{ThemeResource InfoBarIconFontSize}" Glyph="&#xE70F;" />
+                                    </Button>
+                                    <ComboBox
+                                        x:Name="RepeatComboBox"
+                                        MinWidth="{StaticResource SettingsControlMinWidth}"
+                                        MaxWidth="280"
+                                        AutomationProperties.AutomationId="RepeatComboBox"
+                                        AutomationProperties.Name="{ui:Localize Key=Repeat}"
+                                        ItemsSource="{x:Bind ViewModel.Recurrence.RepeatChoices}"
+                                        SelectedItem="{x:Bind ViewModel.Recurrence.SelectedRepeatChoice, Mode=TwoWay}"
+                                        SelectionChanged="RepeatComboBox_SelectionChanged">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="viewmodels:RepeatChoice">
+                                                <TextBlock Text="{x:Bind Label, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                            </toolkit:SettingsCard>
+                            <!--  The next occurrences, so the pattern can be checked at a glance.  -->
+                            <StackPanel
+                                Margin="4,0,0,4"
+                                Spacing="4"
+                                Visibility="{x:Bind ViewModel.Recurrence.HasUpcomingOccurrences, Mode=OneWay}">
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{ui:Localize Key=Repeat_Upcoming}" />
+                                <ItemsRepeater AutomationProperties.AutomationId="UpcomingOccurrences" ItemsSource="{x:Bind ViewModel.Recurrence.UpcomingOccurrences, Mode=OneWay}">
+                                    <ItemsRepeater.Layout>
+                                        <UniformGridLayout
+                                            ItemsStretch="Fill"
+                                            MinColumnSpacing="8"
+                                            MinItemWidth="136"
+                                            MinRowSpacing="8" />
+                                    </ItemsRepeater.Layout>
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border
+                                                Padding="8,4"
+                                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="{ThemeResource ControlCornerRadius}">
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Text="{x:Bind}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </StackPanel>
 
                             <toolkit:SettingsCard
                                 Description="{ui:Localize Key=CelebrationDescription}"
@@ -76,6 +164,48 @@
                                     MinWidth="{StaticResource SettingsControlMinWidth}"
                                     PlaceholderText="{x:Bind ViewModel.DefaultCelebrationMessage, Mode=OneWay}"
                                     Text="{x:Bind ViewModel.CelebrationMessage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </toolkit:SettingsCard>
+                            <toolkit:SettingsCard
+                                Description="{ui:Localize Key=CelebrationDurationDescription}"
+                                Header="{ui:Localize Key=CelebrationDuration}"
+                                HeaderIcon="{ui:FontIcon Glyph=&#xE916;}"
+                                Visibility="{x:Bind ViewModel.Recurrence.IsRepeating, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <NumberBox
+                                        MinWidth="72"
+                                        AutomationProperties.AutomationId="CelebrationCustomValue"
+                                        AutomationProperties.Name="{ui:Localize Key=Celebration_CustomValue_Name}"
+                                        Maximum="999"
+                                        Minimum="1"
+                                        SmallChange="1"
+                                        SpinButtonPlacementMode="Compact"
+                                        Visibility="{x:Bind ViewModel.Recurrence.IsCustomCelebration, Mode=OneWay}"
+                                        Value="{x:Bind ViewModel.Recurrence.CustomCelebrationValue, Mode=TwoWay}" />
+                                    <ComboBox
+                                        AutomationProperties.AutomationId="CelebrationCustomUnit"
+                                        AutomationProperties.Name="{ui:Localize Key=Celebration_CustomUnit_Name}"
+                                        ItemsSource="{x:Bind ViewModel.Recurrence.CelebrationUnits}"
+                                        SelectedItem="{x:Bind ViewModel.Recurrence.SelectedCelebrationUnit, Mode=TwoWay}"
+                                        Visibility="{x:Bind ViewModel.Recurrence.IsCustomCelebration, Mode=OneWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="viewmodels:CelebrationUnit">
+                                                <TextBlock Text="{x:Bind Label, Mode=OneWay}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <ComboBox
+                                        MinWidth="{StaticResource SettingsControlMinWidth}"
+                                        AutomationProperties.AutomationId="CelebrationDurationComboBox"
+                                        AutomationProperties.Name="{ui:Localize Key=CelebrationDuration}"
+                                        ItemsSource="{x:Bind ViewModel.Recurrence.CelebrationChoices}"
+                                        SelectedItem="{x:Bind ViewModel.Recurrence.SelectedCelebration, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="viewmodels:CelebrationChoice">
+                                                <TextBlock Text="{x:Bind Label}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
                             </toolkit:SettingsCard>
 
                             <!--  General  -->
