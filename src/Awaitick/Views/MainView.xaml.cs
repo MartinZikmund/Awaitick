@@ -86,6 +86,16 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		_caption?.SetPassthrough(false);
 	}
 
+	// While the buttons are faded a key only brings them back, so it cannot press a button nobody sees.
+	protected override void OnPreviewKeyDown(KeyRoutedEventArgs e)
+	{
+		base.OnPreviewKeyDown(e);
+		if (ViewModel?.Home.WakeUp() == true)
+		{
+			e.Handled = true;
+		}
+	}
+
 	protected override void OnKeyDown(KeyRoutedEventArgs e)
 	{
 		base.OnKeyDown(e);
@@ -173,24 +183,11 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	// Arrows, Enter and Escape need the focus on the page; after loading or coming back to the window nothing may have it.
 	private void TakeFocus() => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
 	{
-		if (XamlRoot is { } root && !IsInside(FocusManager.GetFocusedElement(root) as DependencyObject))
+		if (XamlRoot is { } root && !IsWithin(FocusManager.GetFocusedElement(root) as DependencyObject, this))
 		{
 			Focus(FocusState.Programmatic);
 		}
 	});
-
-	private bool IsInside(DependencyObject? element)
-	{
-		for (var current = element; current is not null; current = VisualTreeHelper.GetParent(current))
-		{
-			if (current == this)
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
 
 	private void OnWindowActivated(object sender, WindowActivatedEventArgs args)
 	{
@@ -306,10 +303,47 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		_chrome.Apply(animate);
 		_caption.SetPassthrough(_isShown && home.IsChromeVisible);
 		ReserveTitleBar();
+		KeepFocusOnWhatShows();
 		if (_chrome.IsStripShown && !wasStripShown)
 		{
 			Strip.BringCurrentIntoView(animate: false);
 		}
+	}
+
+	// Focus never stays on a faded or hidden button: it goes to the shown event's preview, or to the page.
+	private void KeepFocusOnWhatShows()
+	{
+		if (XamlRoot is not { } root || FocusManager.GetFocusedElement(root) is not DependencyObject focused || !IsWithin(focused, Chrome))
+		{
+			return;
+		}
+
+		var isHidden = !Chrome.IsHitTestVisible
+			|| (IsWithin(focused, Strip) && !Strip.IsHitTestVisible)
+			|| (IsWithin(focused, Dots) && !Dots.IsHitTestVisible)
+			|| (IsWithin(focused, EventButtons) && !EventButtons.IsHitTestVisible);
+		if (!isHidden)
+		{
+			return;
+		}
+
+		if (!(Chrome.IsHitTestVisible && Strip.IsHitTestVisible && Strip.FocusCurrent()))
+		{
+			Focus(FocusState.Programmatic);
+		}
+	}
+
+	private static bool IsWithin(DependencyObject? element, DependencyObject container)
+	{
+		for (var current = element; current is not null; current = VisualTreeHelper.GetParent(current))
+		{
+			if (current == container)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private void ReserveTitleBar()

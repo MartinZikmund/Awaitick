@@ -107,6 +107,10 @@ public sealed partial class EventStrip : UserControl
 		Centre(container, animate);
 	}
 
+	/// <returns>False when the shown event's preview is not there to take the focus.</returns>
+	public bool FocusCurrent() =>
+		Current is { } current && List.ContainerFromItem(current) is ListViewItem container && container.Focus(FocusState.Programmatic);
+
 	private void Centre(ListViewItem container, bool animate)
 	{
 		_scroller ??= FindScroller(List);
