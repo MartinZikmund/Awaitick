@@ -31,7 +31,7 @@ public partial class CountdownDetailViewModel : PageViewModel
 	private readonly INavigationService _navigationService;
 	private readonly IDataService _dataService;
 	private readonly ITileService _tileService;
-	private readonly IScheduledNotificationService _scheduledNotificationService;
+	private readonly ShownEventNotifications _shownEventNotifications;
 	private readonly ICountdownsManager _countdownsManager;
 	private readonly IStringLocalizer _localizationService;
 
@@ -44,7 +44,7 @@ public partial class CountdownDetailViewModel : PageViewModel
 		INavigationService navigationService,
 		IDataService dataService,
 		ITileService tileService,
-		IScheduledNotificationService scheduledNotificationService,
+		ShownEventNotifications shownEventNotifications,
 		IStringLocalizer localizationService) :
 		base(navigationService)
 	{
@@ -52,7 +52,7 @@ public partial class CountdownDetailViewModel : PageViewModel
 		_navigationService = navigationService;
 		_dataService = dataService;
 		_tileService = tileService;
-		_scheduledNotificationService = scheduledNotificationService;
+		_shownEventNotifications = shownEventNotifications;
 		_countdownsManager = countdownsManager;
 		_localizationService = localizationService;
 	}
@@ -101,7 +101,7 @@ public partial class CountdownDetailViewModel : PageViewModel
 		EventCountdown = new CountdownViewModel(eventInfo, _countdownsManager);
 
 		IsTilePinned = _tileService.IsCountdownPinned(EventCountdown.Id);
-		_scheduledNotificationService.SuppressCountdownNotification(EventCountdown.Model);
+		_shownEventNotifications.Show(EventCountdown.Model);
 	}
 
 	[RelayCommand]

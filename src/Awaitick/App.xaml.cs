@@ -265,6 +265,7 @@ public partial class CountdownsApp : Application, IApplication
 #else
 		services.AddSingleton<IScheduledNotificationService, Awaitick.Core.Services.ScheduledNotification.ScheduledNotificationService>();
 #endif
+		services.AddSingleton<ShownEventNotifications>();
 		services.AddScoped<INotificationPermissionService, NotificationPermissionService>();
 		services.AddSingleton<IStoreLauncherService, StoreLauncherService>();
 		services.AddSingleton<IPreferences, Preferences>();

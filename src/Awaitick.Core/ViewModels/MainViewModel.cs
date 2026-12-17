@@ -25,7 +25,7 @@ public partial class MainViewModel : PageViewModel
 	private readonly IMailService _mailService;
 	private readonly IStoreService _storeService;
 	private readonly ICountdownsManager _countdownsManager;
-	private readonly IScheduledNotificationService _scheduledNotificationService;
+	private readonly ShownEventNotifications _shownEventNotifications;
 	private readonly IStoreLauncherService _storeLauncherService;
 	private readonly IDeepLinkService _deepLinkService;
 	private readonly IAppPreferences _appSettings;
@@ -41,7 +41,7 @@ public partial class MainViewModel : PageViewModel
 		IMailService mailService,
 		IStoreService storeService,
 		ICountdownsManager countdownsManager,
-		IScheduledNotificationService scheduledNotificationService,
+		ShownEventNotifications shownEventNotifications,
 		IStoreLauncherService storeLauncherService,
 		IDeepLinkService deepLinkService,
 		INavigationService navigationService,
@@ -55,7 +55,7 @@ public partial class MainViewModel : PageViewModel
 		_mailService = mailService;
 		_storeService = storeService;
 		_countdownsManager = countdownsManager;
-		_scheduledNotificationService = scheduledNotificationService;
+		_shownEventNotifications = shownEventNotifications;
 		_storeLauncherService = storeLauncherService;
 		_deepLinkService = deepLinkService;
 		_navigationService = navigationService;
@@ -235,7 +235,7 @@ public partial class MainViewModel : PageViewModel
 		HasProLicense = await _storeService.HasProAsync();
 
 		IsLoading = false;
-		_scheduledNotificationService.UnSuppressAllCountdownNotifications();
+		_shownEventNotifications.Show(null);
 
 		// Check for pending deep link navigation (e.g., from notification tap)
 		var pendingCountdownId = _deepLinkService.ConsumePendingNavigation();
