@@ -108,9 +108,6 @@ public partial class CountdownViewModel : ObservableObject
 	public string SpokenSummary => SpokenSummaryFormatter.Current.Format(Name, _cachedTimeLeft, TargetDateTime);
 
 	[RelayCommand]
-	public void GoToDetail() => _countdownsManager?.GoToDetail(this);
-
-	[RelayCommand]
 	public Task ShareAsync() => _countdownsManager is not null ? _countdownsManager.ShareAsync(this) : Task.CompletedTask;
 
 	[RelayCommand]

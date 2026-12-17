@@ -29,10 +29,6 @@ public class CountdownViewModelRolloverTests
 		public Task DuplicateAsync(CountdownViewModel countdown) => Task.CompletedTask;
 
 		public Task<bool> DeleteAsync(CountdownViewModel countdown) => Task.FromResult(false);
-
-		public void GoToDetail(CountdownViewModel countdown)
-		{
-		}
 	}
 
 	private static EventCountdown Passed() => new()

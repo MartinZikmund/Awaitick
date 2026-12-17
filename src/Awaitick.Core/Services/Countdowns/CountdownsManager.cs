@@ -58,7 +58,7 @@ public class CountdownsManager : ICountdownsManager
 	{
 		try
 		{
-			// The detail page listens to no update message, so refresh the caller's view model here.
+			// Refresh the caller's view model right away; lists catch up through the update message.
 			if (await _rolloverService.RollOverAsync(countdown.Id) &&
 				await _dataService.GetCountdownAsync(countdown.Id) is { } fresh)
 			{
@@ -95,8 +95,6 @@ public class CountdownsManager : ICountdownsManager
 	}
 
 	public void EditAsync(CountdownViewModel eventCountdown) => _navigationService.Navigate<CountdownEditorViewModel>(new CountdownEditorViewModel.NavigationModel() { Id = eventCountdown.Id, Mode = CountdownEditorViewModel.EditorMode.Edit });
-
-	public void GoToDetail(CountdownViewModel countdown) => _navigationService.Navigate<CountdownDetailViewModel>(new CountdownDetailViewModel.NavigationModel(countdown.Id));
 
 	public void GoToEdit(CountdownViewModel countdown) => _navigationService.Navigate<CountdownEditorViewModel>(new CountdownEditorViewModel.NavigationModel() { Id = countdown.Id, Mode = CountdownEditorViewModel.EditorMode.Edit });
 
