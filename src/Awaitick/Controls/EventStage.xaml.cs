@@ -389,7 +389,7 @@ public sealed partial class EventStage : UserControl
 		_state.TextColor = text;
 		_state.TextBrush = new SolidColorBrush(text);
 		_state.GlassColor = WithAlpha(glass, 0x88);
-		_state.GlassBlur = 16;
+		_state.IsGlassFrosted = true;
 		_state.GlassBorderBrush = new SolidColorBrush(WithAlpha(text, 0x2E));
 		_state.RingTrackColor = WithAlpha(text, 0x38);
 		_state.DiscBrush = new SolidColorBrush(WithAlpha(glass, 0x66));
@@ -414,7 +414,7 @@ public sealed partial class EventStage : UserControl
 		_state.TextColor = windowText;
 		_state.TextBrush = new SolidColorBrush(windowText);
 		_state.GlassColor = window;
-		_state.GlassBlur = 0;
+		_state.IsGlassFrosted = false;
 		_state.GlassBorderBrush = new SolidColorBrush(windowText);
 		_state.RingTrackColor = SystemColor("SystemColorGrayTextColor");
 		_state.DiscBrush = new SolidColorBrush(window);

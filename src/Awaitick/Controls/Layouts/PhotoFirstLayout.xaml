@@ -12,7 +12,7 @@
         <Border
             Padding="18,10"
             HorizontalAlignment="Left"
-            composition:BlurredBackdrop.Amount="{x:Bind State.GlassBlur, Mode=OneWay}"
+            composition:BlurredBackdrop.IsOn="{x:Bind State.IsGlassFrosted, Mode=OneWay}"
             composition:BlurredBackdrop.Tint="{x:Bind State.GlassColor, Mode=OneWay}"
             BorderBrush="{x:Bind State.GlassBorderBrush, Mode=OneWay}"
             BorderThickness="1"

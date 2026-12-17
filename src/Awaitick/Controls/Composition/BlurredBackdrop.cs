@@ -3,17 +3,17 @@ using Windows.UI;
 namespace Awaitick.Controls.Composition;
 
 /// <summary>
-/// Frosts whatever is behind a <see cref="Border"/>, <see cref="Panel"/> or <see cref="Control"/>, tinted with <c>Tint</c>.
-/// Amount 0 gives the plain tint. In-app acrylic has one fixed blur strength, so any other amount uses it.
+/// Frosts whatever is behind a <see cref="Border"/>, <see cref="Panel"/> or <see cref="Control"/>, tinted with <c>Tint</c>,
+/// using the built-in in-app acrylic. Off gives the plain tint.
 /// </summary>
 public static class BlurredBackdrop
 {
-	public static double GetAmount(DependencyObject element) => (double)element.GetValue(AmountProperty);
+	public static bool GetIsOn(DependencyObject element) => (bool)element.GetValue(IsOnProperty);
 
-	public static void SetAmount(DependencyObject element, double value) => element.SetValue(AmountProperty, value);
+	public static void SetIsOn(DependencyObject element, bool value) => element.SetValue(IsOnProperty, value);
 
-	public static DependencyProperty AmountProperty { get; } =
-		DependencyProperty.RegisterAttached("Amount", typeof(double), typeof(BlurredBackdrop), new PropertyMetadata(0.0, OnChanged));
+	public static DependencyProperty IsOnProperty { get; } =
+		DependencyProperty.RegisterAttached("IsOn", typeof(bool), typeof(BlurredBackdrop), new PropertyMetadata(false, OnChanged));
 
 	public static Color GetTint(DependencyObject element) => (Color)element.GetValue(TintProperty);
 
@@ -27,7 +27,7 @@ public static class BlurredBackdrop
 		var tint = GetTint(element);
 
 		// Uno: Skia desktop draws the acrylic as its tint, without blurring what is behind.
-		Brush brush = GetAmount(element) > 0
+		Brush brush = GetIsOn(element)
 			? new AcrylicBrush
 			{
 				TintColor = Color.FromArgb(0xFF, tint.R, tint.G, tint.B),

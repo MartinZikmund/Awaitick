@@ -42,7 +42,7 @@ public sealed partial class StageState : ObservableObject
 	public partial Color GlassColor { get; set; } = Color.FromArgb(0x88, 0, 0, 0);
 
 	[ObservableProperty]
-	public partial double GlassBlur { get; set; } = 16;
+	public partial bool IsGlassFrosted { get; set; } = true;
 
 	[ObservableProperty]
 	public partial Brush GlassBorderBrush { get; set; } = new SolidColorBrush(Color.FromArgb(0x2E, 0xFF, 0xFF, 0xFF));
