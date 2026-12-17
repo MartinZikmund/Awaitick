@@ -24,14 +24,32 @@
             x:Name="Texts"
             Margin="12,0,10,8"
             VerticalAlignment="Bottom">
-            <TextBlock
-                x:Name="DaysText"
+            <!--  The days left; a glyph while celebrating or for an idea; how long ago once it is over.  -->
+            <StackPanel
                 AutomationProperties.AccessibilityView="Raw"
-                FontFamily="{x:Bind local:EventTile.FontOf(Countdown.Font), Mode=OneWay}"
-                FontWeight="{x:Bind local:EventTile.WeightOf(Countdown.Font), Mode=OneWay}"
-                Foreground="{ThemeResource TileTextBrush}"
-                Text="{x:Bind Countdown.DaysLeft, Mode=OneWay}"
-                TextLineBounds="TrimToCapHeight" />
+                Orientation="Horizontal"
+                Spacing="6">
+                <TextBlock
+                    x:Name="DaysText"
+                    FontFamily="{x:Bind local:EventTile.FontOf(Countdown.Font), Mode=OneWay}"
+                    FontWeight="{x:Bind local:EventTile.WeightOf(Countdown.Font), Mode=OneWay}"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Text="{x:Bind Countdown.Tile.Number, Mode=OneWay}"
+                    TextLineBounds="TrimToCapHeight"
+                    Visibility="{x:Bind local:EventTile.HideWhen(Countdown.TileGlyph), Mode=OneWay}" />
+                <FontIcon
+                    x:Name="GlyphIcon"
+                    Glyph="{x:Bind local:EventTile.GlyphOf(Countdown.TileGlyph), Mode=OneWay}"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Visibility="{x:Bind local:EventTile.ShowWhen(Countdown.TileGlyph), Mode=OneWay}" />
+                <TextBlock
+                    x:Name="WordsText"
+                    VerticalAlignment="Bottom"
+                    FontSize="12"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Text="{x:Bind Countdown.Tile.Words, Mode=OneWay}"
+                    Visibility="{x:Bind local:EventTile.ShowWhen(Countdown.Tile.Words), Mode=OneWay}" />
+            </StackPanel>
             <TextBlock
                 x:Name="NameText"
                 Margin="0,4,0,0"
@@ -43,7 +61,7 @@
                 TextWrapping="Wrap" />
             <StackPanel
                 x:Name="TimeText"
-                x:Load="{x:Bind ShowsTime, Mode=OneWay}"
+                x:Load="{x:Bind local:EventTile.ShowsTimeFor(ShowsTime, Countdown.Tile.Kind), Mode=OneWay}"
                 AutomationProperties.AccessibilityView="Raw"
                 Orientation="Horizontal"
                 Spacing="4">

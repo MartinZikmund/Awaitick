@@ -12,7 +12,7 @@ namespace Awaitick.Controls;
 /// </summary>
 public sealed partial class EventStrip : UserControl
 {
-	private readonly Dictionary<CountdownViewModel, ListViewItem> _containers = new();
+	private readonly TileDescriber _describer = new();
 	private ScrollViewer? _scroller;
 	private double _tileWidth = 190;
 	private double _tileHeight = 150;
@@ -22,7 +22,7 @@ public sealed partial class EventStrip : UserControl
 	{
 		InitializeComponent();
 		Loaded += (_, _) => HookRealized();
-		Unloaded += (_, _) => ForgetAll();
+		Unloaded += (_, _) => _describer.DetachAll();
 	}
 
 	public event EventHandler<CountdownViewModel>? ItemInvoked;
@@ -38,6 +38,24 @@ public sealed partial class EventStrip : UserControl
 	{
 		get => List.ItemsSource;
 		set => List.ItemsSource = value;
+	}
+
+	/// <summary>
+	/// What a screen reader calls the list.
+	/// </summary>
+	public string ListName
+	{
+		get => AutomationProperties.GetName(List);
+		set => AutomationProperties.SetName(List, value);
+	}
+
+	/// <summary>
+	/// Off where the tiles are ideas that have no order to change.
+	/// </summary>
+	public bool CanReorder
+	{
+		get => List.CanReorderItems;
+		set => List.CanReorderItems = List.CanDragItems = List.AllowDrop = value;
 	}
 
 	/// <summary>
@@ -165,11 +183,9 @@ public sealed partial class EventStrip : UserControl
 	{
 		foreach (var container in Realized())
 		{
-			if (List.ItemFromContainer(container) is CountdownViewModel countdown && !_containers.ContainsKey(countdown))
+			if (List.ItemFromContainer(container) is CountdownViewModel countdown && !_describer.IsTracking(countdown))
 			{
-				_containers[countdown] = container;
-				countdown.PropertyChanged += OnCountdownPropertyChanged;
-				Describe(container, countdown);
+				_describer.Attach(container, countdown);
 				SizeTile(container);
 				MarkCurrent(container, countdown);
 			}
@@ -181,49 +197,13 @@ public sealed partial class EventStrip : UserControl
 		var container = (ListViewItem)args.ItemContainer;
 		if (args.InRecycleQueue || args.Item is not CountdownViewModel countdown)
 		{
-			Forget(container);
+			_describer.Detach(container);
 			return;
 		}
 
-		Forget(container);
-		_containers[countdown] = container;
-		countdown.PropertyChanged += OnCountdownPropertyChanged;
-		Describe(container, countdown);
+		_describer.Attach(container, countdown);
 		SizeTile(container);
 		MarkCurrent(container, countdown);
-	}
-
-	private void Forget(ListViewItem container)
-	{
-		foreach (var (countdown, _) in _containers.Where(pair => pair.Value == container).ToList())
-		{
-			countdown.PropertyChanged -= OnCountdownPropertyChanged;
-			_containers.Remove(countdown);
-		}
-	}
-
-	private void ForgetAll()
-	{
-		foreach (var countdown in _containers.Keys)
-		{
-			countdown.PropertyChanged -= OnCountdownPropertyChanged;
-		}
-
-		_containers.Clear();
-	}
-
-	private void OnCountdownPropertyChanged(object? sender, PropertyChangedEventArgs e)
-	{
-		if (e.PropertyName == nameof(CountdownViewModel.SpokenSummary) && sender is CountdownViewModel countdown && _containers.TryGetValue(countdown, out var container))
-		{
-			Describe(container, countdown);
-		}
-	}
-
-	private static void Describe(ListViewItem container, CountdownViewModel countdown)
-	{
-		AutomationProperties.SetName(container, countdown.SpokenSummary);
-		AutomationProperties.SetAutomationId(container, $"EventPreview_{countdown.Id}");
 	}
 
 	private void SizeTile(ListViewItem container)

@@ -78,6 +78,28 @@ public sealed partial class EventStage : UserControl
 		DependencyProperty.Register(nameof(Countdown), typeof(CountdownViewModel), typeof(EventStage), new PropertyMetadata(null, (d, _) => ((EventStage)d).OnCountdownChanged()));
 
 	/// <summary>
+	/// Shown instead of the countdown while <see cref="UsesCustomContent"/> is on; the welcome page. It sits where the countdown sits,
+	/// on the photo of <see cref="Countdown"/>, with the same shade and text colour.
+	/// </summary>
+	public UIElement? CustomContent
+	{
+		get => (UIElement?)GetValue(CustomContentProperty);
+		set => SetValue(CustomContentProperty, value);
+	}
+
+	public static DependencyProperty CustomContentProperty { get; } =
+		DependencyProperty.Register(nameof(CustomContent), typeof(UIElement), typeof(EventStage), new PropertyMetadata(null, (d, _) => ((EventStage)d).OnCustomContentChanged()));
+
+	public bool UsesCustomContent
+	{
+		get => (bool)GetValue(UsesCustomContentProperty);
+		set => SetValue(UsesCustomContentProperty, value);
+	}
+
+	public static DependencyProperty UsesCustomContentProperty { get; } =
+		DependencyProperty.Register(nameof(UsesCustomContent), typeof(bool), typeof(EventStage), new PropertyMetadata(false, (d, _) => ((EventStage)d).OnCustomContentChanged()));
+
+	/// <summary>
 	/// Space taken by the strip, the dots or a panel. The text moves out of it; the photo stays.
 	/// </summary>
 	public Thickness ContentInset
@@ -140,7 +162,7 @@ public sealed partial class EventStage : UserControl
 
 	private static bool AnimationsEnabled => new UISettings().AnimationsEnabled;
 
-	private bool IsCentred => _shownLayout is CountdownLayout.Classic or CountdownLayout.Cards or CountdownLayout.Rings || Countdown?.HasFinished == true;
+	private bool IsCentred => _shownLayout is CountdownLayout.Classic or CountdownLayout.Cards or CountdownLayout.Rings || (!UsesCustomContent && Countdown?.HasFinished == true);
 
 	private void OnLoaded(object sender, RoutedEventArgs e)
 	{
@@ -179,6 +201,15 @@ public sealed partial class EventStage : UserControl
 		if (e.PropertyName == nameof(StageState.EditableName) && EditableName != _state.EditableName)
 		{
 			EditableName = _state.EditableName;
+		}
+	}
+
+	private void OnCustomContentChanged()
+	{
+		if (IsLoaded)
+		{
+			ShowLayout();
+			UpdateSpokenSummary();
 		}
 	}
 
@@ -271,12 +302,25 @@ public sealed partial class EventStage : UserControl
 	private void ShowLayout()
 	{
 		var countdown = Countdown;
-		var hasFinished = countdown?.HasFinished == true;
+		var custom = UsesCustomContent ? CustomContent : null;
+		var hasFinished = custom is null && countdown?.HasFinished == true;
 		CelebrationPanel.Visibility = hasFinished ? Visibility.Visible : Visibility.Collapsed;
 		LayoutBox.Visibility = hasFinished || countdown is null ? Visibility.Collapsed : Visibility.Visible;
 		CelebrationText.Text = countdown?.CelebrationMessage ?? "";
 		CelebrationCaptionText.Text = countdown?.CelebrationCaption ?? "";
 		CelebrationCaptionText.Visibility = string.IsNullOrEmpty(CelebrationCaptionText.Text) ? Visibility.Collapsed : Visibility.Visible;
+
+		if (custom is not null)
+		{
+			_shownLayout = null;
+			if (LayoutBox.Child != custom)
+			{
+				LayoutBox.Child = custom;
+			}
+
+			Place();
+			return;
+		}
 
 		var layout = countdown?.Layout ?? CountdownLayout.BigNumber;
 		if (layout != _shownLayout)
@@ -538,7 +582,7 @@ public sealed partial class EventStage : UserControl
 	}
 
 	private void UpdateSpokenSummary() =>
-		AutomationProperties.SetName(this, Countdown?.SpokenSummary ?? "");
+		AutomationProperties.SetName(this, UsesCustomContent ? "" : Countdown?.SpokenSummary ?? "");
 
 	private static Color WithAlpha(Color color, byte alpha) => Color.FromArgb(alpha, color.R, color.G, color.B);
 

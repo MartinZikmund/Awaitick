@@ -1353,4 +1353,19 @@
   <data name="TileAgo_Many" xml:space="preserve">
     <value>days ago</value>
   </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>What are you looking forward to?</value>
+  </data>
+  <data name="Welcome_Subtitle" xml:space="preserve">
+    <value>Add it and watch the days go by.</value>
+  </data>
+  <data name="Welcome_PickIdea" xml:space="preserve">
+    <value>or pick an idea</value>
+  </data>
+  <data name="Welcome_Ideas" xml:space="preserve">
+    <value>Ideas</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>All events</value>
+  </data>
 </root>

@@ -1353,4 +1353,19 @@
   <data name="TileAgo_Many" xml:space="preserve">
     <value>dnů zpět</value>
   </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Na co se těšíte?</value>
+  </data>
+  <data name="Welcome_Subtitle" xml:space="preserve">
+    <value>Přidejte to a sledujte, jak dny ubíhají.</value>
+  </data>
+  <data name="Welcome_PickIdea" xml:space="preserve">
+    <value>nebo si vyberte nápad</value>
+  </data>
+  <data name="Welcome_Ideas" xml:space="preserve">
+    <value>Nápady</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>Všechny události</value>
+  </data>
 </root>

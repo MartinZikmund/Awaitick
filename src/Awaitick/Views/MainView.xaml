@@ -12,6 +12,13 @@
     UseSystemFocusVisuals="False"
     mc:Ignorable="d">
 
+    <local:MainViewBase.KeyboardAccelerators>
+        <KeyboardAccelerator
+            Key="N"
+            Invoked="OnNewEventAccelerator"
+            Modifiers="Control" />
+    </local:MainViewBase.KeyboardAccelerators>
+
     <!--  The home page has its own high contrast colours; automatic backplates would box the text of the pills.  -->
     <Grid x:Name="Root" HighContrastAdjustment="None">
         <!--  The event fills the page; taps and swipes land here, behind the buttons.  -->
@@ -20,33 +27,12 @@
             Background="Transparent"
             ContextRequested="OnStageContextRequested"
             Tapped="OnStageTapped">
-            <controls:EventStage
-                x:Name="Stage"
-                Countdown="{x:Bind ViewModel.Current, Mode=OneWay}"
-                IsPhotoMoving="True" />
+            <controls:EventStage x:Name="Stage" IsPhotoMoving="True">
+                <controls:EventStage.CustomContent>
+                    <controls:WelcomePanel x:Name="Welcome" AddCommand="{x:Bind ViewModel.AddCommand}" />
+                </controls:EventStage.CustomContent>
+            </controls:EventStage>
         </Grid>
-
-        <!--  No events yet; Task 9 brings the welcome page.  -->
-        <Button
-            x:Name="AddFirstEventButton"
-            AutomationProperties.AutomationId="AddFirstEvent"
-            AutomationProperties.Name="{xaml:Localize Key=AddYourFirstEvent}"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Background="Transparent"
-            BorderThickness="0"
-            Command="{x:Bind ViewModel.AddCommand}"
-            Visibility="{x:Bind local:MainView.Show(ViewModel.IsEmpty), Mode=OneWay}">
-            <StackPanel Spacing="12">
-                <Image Width="120" Source="ms-appx:///Assets/create.png" />
-                <TextBlock
-                    FontSize="30"
-                    Style="{ThemeResource TitleTextBlockStyle}"
-                    Text="{xaml:Localize Key=AddYourFirstEvent}"
-                    TextAlignment="Center"
-                    TextWrapping="Wrap" />
-            </StackPanel>
-        </Button>
 
         <!--  Everything that fades. No background, so taps between the buttons reach the event.  -->
         <Grid x:Name="Chrome">
@@ -57,6 +43,13 @@
                 ItemInvoked="OnStripItemInvoked"
                 ItemMoved="OnStripItemMoved" />
 
+            <!--  The ideas of the welcome page, in the strip's place.  -->
+            <controls:EventStrip
+                x:Name="IdeasStrip"
+                CanReorder="False"
+                ItemInvoked="OnIdeaInvoked"
+                Visibility="Collapsed" />
+
             <controls:PageDots
                 x:Name="Dots"
                 Click="OnDotsClick" />
@@ -64,7 +57,8 @@
             <StackPanel
                 x:Name="EventButtons"
                 Orientation="Horizontal"
-                Spacing="6">
+                Spacing="6"
+                Visibility="Collapsed">
                 <Button
                     x:Name="EditButton"
                     AutomationProperties.AutomationId="EditEvent"
@@ -125,14 +119,22 @@
                     AutomationProperties.AutomationId="NewEvent"
                     AutomationProperties.Name="{xaml:Localize Key=NewEvent}"
                     Command="{x:Bind ViewModel.AddCommand}"
-                    Style="{StaticResource PrimaryPillButtonStyle}">
-                    <Button.KeyboardAccelerators>
-                        <KeyboardAccelerator Key="N" Modifiers="Control" />
-                    </Button.KeyboardAccelerators>
+                    Style="{StaticResource PrimaryPillButtonStyle}"
+                    Visibility="{x:Bind local:MainView.Show(ViewModel.HasEvents), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon FontSize="16" Glyph="&#xE710;" />
                         <TextBlock x:Name="NewEventLabel" Text="{xaml:Localize Key=NewEvent}" />
                     </StackPanel>
+                </Button>
+                <Button
+                    x:Name="AllEventsButton"
+                    AutomationProperties.AutomationId="AllEvents"
+                    AutomationProperties.Name="{xaml:Localize Key=AllEvents}"
+                    Command="{x:Bind ViewModel.GoToAllEventsCommand}"
+                    Style="{StaticResource IconPillButtonStyle}"
+                    ToolTipService.ToolTip="{xaml:Localize Key=AllEvents}"
+                    Visibility="{x:Bind local:MainView.Show(ViewModel.HasSeveralEvents), Mode=OneWay}">
+                    <FontIcon FontSize="16" Glyph="&#xE8A9;" />
                 </Button>
                 <Button
                     x:Name="SortButton"
@@ -158,7 +160,7 @@
                     Command="{x:Bind ViewModel.GoToGetProCommand}"
                     Style="{StaticResource IconPillButtonStyle}"
                     ToolTipService.ToolTip="{xaml:Localize Key=GetPro}"
-                    Visibility="{x:Bind local:MainView.Hide(ViewModel.HasProLicense), Mode=OneWay}">
+                    Visibility="{x:Bind local:MainView.ShowGetPro(ViewModel.HasEvents, ViewModel.HasProLicense), Mode=OneWay}">
                     <FontIcon FontSize="16" Glyph="&#xF133;" />
                 </Button>
                 <Button

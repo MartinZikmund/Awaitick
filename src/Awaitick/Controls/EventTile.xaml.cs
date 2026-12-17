@@ -53,9 +53,19 @@ public sealed partial class EventTile : UserControl
 
 	public static Brush Fill(Color color) => new SolidColorBrush(color);
 
+	public static string GlyphOf(string? glyph) => glyph ?? "";
+
+	// Hours and minutes only count down to something still to come.
+	public static bool ShowsTimeFor(bool showsTime, TileCountKind kind) => showsTime && kind == TileCountKind.DaysLeft;
+
+	public static Visibility ShowWhen(string? text) => string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
+
+	public static Visibility HideWhen(string? text) => string.IsNullOrEmpty(text) ? Visibility.Visible : Visibility.Collapsed;
+
 	private void ApplySize()
 	{
 		DaysText.FontSize = StageMetrics.TileDaysSize(ActualWidth, ActualHeight);
+		GlyphIcon.FontSize = Math.Round(0.8 * DaysText.FontSize);
 		NameText.FontSize = StageMetrics.TileNameSize(ActualWidth);
 		NameText.MaxLines = ActualHeight < 100 ? 1 : 2;
 		Texts.Margin = ActualWidth < 160 ? new Thickness(9, 0, 8, 7) : new Thickness(12, 0, 10, 8);

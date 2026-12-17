@@ -32,6 +32,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	private HomeIdle? _idle;
 	private HomeChrome? _chrome;
 	private CaptionButtonsArea? _caption;
+	private WelcomeIdeaTiles? _ideas;
 	private MainViewModel? _listeningTo;
 	private Window? _window;
 	private bool _isShown;
@@ -42,13 +43,18 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		NavigationCacheMode = NavigationCacheMode.Required;
 		_clock = DispatcherQueue.GetForCurrentThread().CreateTimer();
 		_clock.Interval = TimeSpan.FromSeconds(1);
-		_clock.Tick += (_, _) => ViewModel?.Tick(_chrome?.IsStripShown == true && ViewModel.Home.IsChromeVisible);
+		_clock.Tick += (_, _) =>
+		{
+			ViewModel?.Tick(_chrome?.IsStripShown == true && ViewModel.Home.IsChromeVisible);
+			_ideas?.Tick();
+		};
 		_swiper = new StageSwiper(StageHost, Stage.PhotoLayer, Stage.TextLayer);
 		_swiper.Swiped += OnSwiped;
 		Stage.RegisterPropertyChangedCallback(EventStage.TextElementThemeProperty, (_, _) => OnTextThemeChanged());
 #if HAS_UNO
 		FullScreenButton.Visibility = Visibility.Collapsed;
 #endif
+		IdeasStrip.ListName = Localizer.Instance.GetString("Welcome_Ideas");
 		Loaded += OnLoaded;
 		Unloaded += OnUnloaded;
 		SizeChanged += (_, _) => ApplyLayout(animate: false);
@@ -62,6 +68,9 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	public static Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
 	public static Visibility Hide(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
+
+	// Get Pro waits for the events: the welcome page has only Settings.
+	public static Visibility ShowGetPro(bool hasEvents, bool hasProLicense) => Show(hasEvents && !hasProLicense);
 
 	public static string FullScreenText(bool isFullScreen) => Localizer.Instance.GetString(isFullScreen ? "ExitFullScreen" : "FullScreen");
 
@@ -151,7 +160,9 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		_caption.Changed += OnCaptionChanged;
 		_caption.Start();
 		UpdateEvents();
+		UpdateStage();
 		ApplyLayout(animate: false);
+		Strip.BringCurrentIntoView(animate: false);
 		OnTextThemeChanged();
 
 		_window = (Application.Current as CountdownsApp)?.MainWindow;
@@ -186,7 +197,10 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	{
 		if (XamlRoot is { } root && !IsWithin(FocusManager.GetFocusedElement(root) as DependencyObject, this))
 		{
-			Focus(FocusState.Programmatic);
+			if (ViewModel?.IsEmpty != true || !Welcome.FocusAddButton())
+			{
+				Focus(FocusState.Programmatic);
+			}
 		}
 	});
 
@@ -222,7 +236,14 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		{
 			case nameof(MainViewModel.Current):
 				UpdateEvents();
+				UpdateStage();
 				Strip.BringCurrentIntoView(animate: true);
+				break;
+			case nameof(MainViewModel.IsEmpty):
+				UpdateStage();
+				ApplyLayout(animate: false);
+				OnTextThemeChanged();
+				TakeFocus();
 				break;
 			case nameof(MainViewModel.HasSeveralEvents):
 				ApplyLayout(animate: true);
@@ -246,6 +267,31 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		Dots.Count = viewModel.Events.Count;
 		Dots.CurrentIndex = viewModel.Current is { } current ? viewModel.Events.IndexOf(current) : 0;
 		_swiper.IsEnabled = viewModel.HasSeveralEvents;
+	}
+
+	// With no events the stage shows the welcome page on the photo of the soonest holiday.
+	private void UpdateStage()
+	{
+		if (ViewModel is not { } viewModel)
+		{
+			return;
+		}
+
+		var isWelcome = viewModel.IsEmpty;
+		if (isWelcome && _ideas is null)
+		{
+			_ideas = new WelcomeIdeaTiles(DateTimeOffset.Now);
+			IdeasStrip.ItemsSource = _ideas.Tiles;
+		}
+		else if (!isWelcome)
+		{
+			_ideas = null;
+			IdeasStrip.ItemsSource = null;
+		}
+
+		IdeasStrip.Visibility = Show(isWelcome);
+		Stage.UsesCustomContent = isWelcome;
+		Stage.Countdown = viewModel.Current ?? _ideas?.Backdrop;
 	}
 
 	private void ApplyLayout(bool animate)
@@ -275,11 +321,9 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		TopBar.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
 		NewEventLabel.Visibility = Show(TopBar.DesiredSize.Width <= ActualWidth - right - 12);
 
-		Strip.SetLayout(onSide ? Orientation.Vertical : Orientation.Horizontal, metrics.TileWidth, metrics.TileHeight, metrics.TileGap, metrics.StripPadding);
-		Strip.HorizontalAlignment = onSide ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
-		Strip.VerticalAlignment = onSide ? VerticalAlignment.Stretch : VerticalAlignment.Bottom;
-		Strip.Width = onSide ? metrics.StripExtent : double.NaN;
-		Strip.Height = onSide ? double.NaN : metrics.StripExtent;
+		PlaceStrip(Strip, metrics);
+		PlaceStrip(IdeasStrip, metrics);
+		Welcome.Apply(ActualWidth, ActualHeight);
 
 		Dots.Orientation = onSide ? Orientation.Vertical : Orientation.Horizontal;
 		Dots.HorizontalAlignment = onSide ? HorizontalAlignment.Right : HorizontalAlignment.Center;
@@ -293,7 +337,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 
 		Stage.ContentInset = home.EventCount switch
 		{
-			0 => new Thickness(0, topBarBottom, 0, 0),
+			0 => viewModel.IsEmpty ? metrics.PreviewsInset : new Thickness(0, topBarBottom, 0, 0),
 			1 => metrics.SoloInset,
 			_ => home.Mode == HomeMode.Previews ? metrics.PreviewsInset : metrics.DotsInset,
 		};
@@ -309,6 +353,16 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		{
 			Strip.BringCurrentIntoView(animate: false);
 		}
+	}
+
+	private static void PlaceStrip(EventStrip strip, HomeMetrics metrics)
+	{
+		var onSide = metrics.HasSideStrip;
+		strip.SetLayout(onSide ? Orientation.Vertical : Orientation.Horizontal, metrics.TileWidth, metrics.TileHeight, metrics.TileGap, metrics.StripPadding);
+		strip.HorizontalAlignment = onSide ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
+		strip.VerticalAlignment = onSide ? VerticalAlignment.Stretch : VerticalAlignment.Bottom;
+		strip.Width = onSide ? metrics.StripExtent : double.NaN;
+		strip.Height = onSide ? double.NaN : metrics.StripExtent;
 	}
 
 	// Focus never stays on a faded or hidden button: it goes to the shown event's preview, or to the page.
@@ -358,7 +412,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	// Title bar buttons, the dots and the app name are on the photo, so they follow the event's text.
 	private void OnTextThemeChanged()
 	{
-		var theme = ViewModel?.Current is null ? ElementTheme.Default : Stage.TextElementTheme;
+		var theme = ViewModel?.Current is null && ViewModel?.IsEmpty != true ? ElementTheme.Default : Stage.TextElementTheme;
 		Dots.RequestedTheme = theme;
 		AppNameText.RequestedTheme = theme;
 		if (_isShown)
@@ -429,6 +483,20 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	private void OnMenuOpened(object? sender, object e) => _chrome?.SetHeld("menu", true);
 
 	private void OnMenuClosed(object? sender, object e) => _chrome?.SetHeld("menu", false);
+
+	private void OnNewEventAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+	{
+		args.Handled = true;
+		ViewModel?.AddCommand.Execute(null);
+	}
+
+	private void OnIdeaInvoked(object? sender, CountdownViewModel tile)
+	{
+		if (_ideas?.IdeaOf(tile) is { } idea)
+		{
+			ViewModel?.PickIdeaCommand.Execute(idea);
+		}
+	}
 
 	private void OnDotsClick(object sender, RoutedEventArgs e) => ViewModel?.Home.TapDots();
 
