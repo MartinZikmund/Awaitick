@@ -51,14 +51,19 @@ public class CountdownViewModelDisplayTests
 	}
 
 	[TestMethod]
-	public void RefreshAnnouncesTheLookAndTheTexts()
+	public void UpdatingAnnouncesTheLookAndTheTextsThatChange()
 	{
 		CountdownViewModel viewModel = new(Event(TimeSpan.FromDays(3)), null);
 		var changed = Watch(viewModel);
+		var edited = Event(-TimeSpan.FromHours(1));
+		edited.Layout = CountdownLayout.Rings;
+		edited.Font = CountdownFont.Elegant;
+		edited.Movement = PhotoMovement.SlowZoom;
+		edited.Effect = CelebrationEffect.Snow;
 
-		viewModel.RefreshFromModel();
+		viewModel.UpdateModel(edited);
 
-		foreach (var name in new[] { "Layout", "Font", "Movement", "Effect", "SleepsText", "CelebrationCaption", "IsCelebrating", "SpokenSummary" })
+		foreach (var name in new[] { "Layout", "Font", "Movement", "Effect", "SleepsText", "IsCelebrating", "SpokenSummary" })
 		{
 			CollectionAssert.Contains(changed, name);
 		}
@@ -114,7 +119,7 @@ public class CountdownViewModelDisplayTests
 
 		viewModel.UpdateModel(edited);
 
-		CollectionAssert.AreEquivalent(new[] { "Name", "Font", "SpokenSummary" }, changed.Intersect(LookProperties).ToArray());
+		CollectionAssert.AreEquivalent(new[] { "Name", "Font", "SleepsText", "SpokenSummary" }, changed.Intersect(LookProperties).ToArray());
 	}
 
 	[TestMethod]
@@ -163,7 +168,7 @@ public class CountdownViewModelDisplayTests
 		viewModel.UpdateBindings();
 		Assert.IsTrue(viewModel.IsCelebrating);
 
-		viewModel.RefreshFromModel();
+		viewModel.UpdateModel(model);
 		Assert.IsFalse(viewModel.IsCelebrating);
 	}
 }

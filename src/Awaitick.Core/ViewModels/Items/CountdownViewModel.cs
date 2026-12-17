@@ -119,39 +119,104 @@ public partial class CountdownViewModel : ObservableObject
 	[RelayCommand]
 	public Task<bool> DeleteAsync() => _countdownsManager is not null ? _countdownsManager.DeleteAsync(this) : Task.FromResult(false);
 
+	/// <summary>
+	/// Takes a fresh copy of the event. Only what differs is announced, so a preview with the same photo does not reload.
+	/// </summary>
 	public void UpdateModel(EventCountdown model)
 	{
+		var before = ReadLook();
 		_eventCountdown = model ?? throw new ArgumentNullException(nameof(model));
 		_rolloverAt = _countdownsManager?.GetRolloverTime(_eventCountdown);
-		RefreshFromModel();
-	}
-
-	public void RefreshFromModel()
-	{
 		_celebrationEnd = CelebrationClock.GetEnd(_eventCountdown);
-		OnPropertyChanged(nameof(Name));
-		OnPropertyChanged(nameof(BackgroundImageUri));
-		OnPropertyChanged(nameof(BackgroundImageOpacity));
-		OnPropertyChanged(nameof(BackgroundImageVerticalPosition));
-		OnPropertyChanged(nameof(BackgroundImageVerticalAlignment));
-		OnPropertyChanged(nameof(Theme));
-		OnPropertyChanged(nameof(BackgroundColor));
-		OnPropertyChanged(nameof(TargetDateTime));
-		OnPropertyChanged(nameof(TargetDateString));
-		OnPropertyChanged(nameof(DateText));
-		OnPropertyChanged(nameof(CelebrationMessage));
-		OnPropertyChanged(nameof(IsRecurring));
-		OnPropertyChanged(nameof(RecurrenceSummary));
-		OnPropertyChanged(nameof(Layout));
-		OnPropertyChanged(nameof(Font));
-		OnPropertyChanged(nameof(Movement));
-		OnPropertyChanged(nameof(Effect));
-		OnPropertyChanged(nameof(SleepsText));
-		OnPropertyChanged(nameof(CelebrationCaption));
-		OnPropertyChanged(nameof(IsCelebrating));
-		OnPropertyChanged(nameof(SpokenSummary));
+		ReadClock(DateTimeOffset.Now);
+		AnnounceChanges(before, ReadLook());
 		UpdateBindings();
 	}
+
+	private Look ReadLook() => new(
+		_eventCountdown.Name,
+		_eventCountdown.BackgroundImageUri,
+		_eventCountdown.BackgroundImageOpacity,
+		_eventCountdown.BackgroundImageVerticalPosition,
+		_eventCountdown.TextTheme,
+		_eventCountdown.BackgroundColor,
+		_eventCountdown.TargetDateTime,
+		_eventCountdown.CelebrationMessage,
+		_eventCountdown.IsRecurring,
+		_eventCountdown.RecurrenceRuleText,
+		_eventCountdown.SeriesStart,
+		_eventCountdown.Layout,
+		_eventCountdown.Font,
+		_eventCountdown.Movement,
+		_eventCountdown.Effect,
+		_cachedSleeps,
+		_cachedDaysAgo,
+		_celebration.HasArrived,
+		_celebration.IsCelebrating,
+		_celebration.Until);
+
+	private void AnnounceChanges(Look before, Look after)
+	{
+		var targetChanged = before.Target != after.Target;
+		var nameChanged = before.Name != after.Name;
+		var recurrenceChanged = before.IsRecurring != after.IsRecurring || before.Rule != after.Rule || before.SeriesStart != after.SeriesStart;
+		var captionChanged = before.HasArrived != after.HasArrived || before.IsCelebrating != after.IsCelebrating
+			|| before.Until != after.Until || before.DaysAgo != after.DaysAgo || before.IsRecurring != after.IsRecurring;
+
+		Announce(nameChanged, nameof(Name));
+		Announce(before.Photo != after.Photo, nameof(BackgroundImageUri));
+		Announce(before.Opacity != after.Opacity, nameof(BackgroundImageOpacity));
+		Announce(before.Position != after.Position, nameof(BackgroundImageVerticalPosition), nameof(BackgroundImageVerticalAlignment));
+		Announce(before.TextTheme != after.TextTheme, nameof(Theme));
+		Announce(before.Color != after.Color, nameof(BackgroundColor));
+		Announce(targetChanged, nameof(TargetDateTime), nameof(TargetDateString), nameof(DateText));
+		Announce(before.Message != after.Message, nameof(CelebrationMessage));
+		Announce(before.IsRecurring != after.IsRecurring, nameof(IsRecurring));
+		Announce(recurrenceChanged, nameof(RecurrenceSummary));
+		Announce(before.Layout != after.Layout, nameof(Layout));
+		Announce(before.Font != after.Font, nameof(Font));
+		Announce(before.Movement != after.Movement, nameof(Movement));
+		Announce(before.Effect != after.Effect, nameof(Effect));
+		Announce(nameChanged || before.Sleeps != after.Sleeps, nameof(SleepsText));
+		Announce(captionChanged, nameof(CelebrationCaption));
+		Announce(before.IsCelebrating != after.IsCelebrating, nameof(IsCelebrating));
+		Announce(nameChanged || targetChanged, nameof(SpokenSummary));
+	}
+
+	private void Announce(bool changed, params string[] properties)
+	{
+		if (!changed)
+		{
+			return;
+		}
+
+		foreach (var property in properties)
+		{
+			OnPropertyChanged(property);
+		}
+	}
+
+	private sealed record Look(
+		string Name,
+		Uri? Photo,
+		double Opacity,
+		double Position,
+		TextTheme TextTheme,
+		string Color,
+		DateTimeOffset Target,
+		string Message,
+		bool IsRecurring,
+		string? Rule,
+		DateTimeOffset? SeriesStart,
+		CountdownLayout Layout,
+		CountdownFont Font,
+		PhotoMovement Movement,
+		CelebrationEffect Effect,
+		int Sleeps,
+		int DaysAgo,
+		bool HasArrived,
+		bool IsCelebrating,
+		DateTimeOffset? Until);
 
 	public void UpdateBindings()
 	{
