@@ -23,4 +23,6 @@ public interface IAppPreferences
 	bool SortDescending { get; set; }
 
 	bool MovingBackgrounds { get; set; }
+
+	event EventHandler? MovingBackgroundsChanged;
 }

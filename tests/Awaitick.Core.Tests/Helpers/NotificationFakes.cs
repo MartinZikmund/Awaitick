@@ -48,6 +48,8 @@ internal sealed class FakeAppPreferences : IAppPreferences
 	public bool SortDescending { get; set; }
 
 	public bool MovingBackgrounds { get; set; }
+
+	public event EventHandler? MovingBackgroundsChanged { add { } remove { } }
 }
 
 /// <summary>

@@ -95,6 +95,17 @@ public class AppPreferences : IAppPreferences
 	public bool MovingBackgrounds
 	{
 		get => _preferences.Get(MovingBackgroundsKey, true);
-		set => _preferences.Set(MovingBackgroundsKey, value);
+		set
+		{
+			if (value == MovingBackgrounds)
+			{
+				return;
+			}
+
+			_preferences.Set(MovingBackgroundsKey, value);
+			MovingBackgroundsChanged?.Invoke(this, EventArgs.Empty);
+		}
 	}
+
+	public event EventHandler? MovingBackgroundsChanged;
 }
