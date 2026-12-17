@@ -9,7 +9,7 @@
         <Setter Property="FontWeight" Value="Light" />
         <Setter Property="FontSize" Value="55" />
         <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="ms-appx:///Awaitick/Assets/Fonts/Inter-Light.ttf#Inter" />
+        <Setter Property="FontFamily" Value="ms-appx:///Assets/Fonts/Inter-Light.ttf#Inter" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
     <Style
@@ -22,7 +22,7 @@
         <Setter Property="FontWeight" Value="Light" />
         <Setter Property="FontSize" Value="20" />
         <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="ms-appx:///Awaitick/Assets/Fonts/Inter-Light.ttf#Inter" />
+        <Setter Property="FontFamily" Value="ms-appx:///Assets/Fonts/Inter-Light.ttf#Inter" />
     </Style>
     <Style
         x:Key="SecondaryTimeComponentDescriptionStyle"
@@ -322,5 +322,163 @@
         <Setter Property="CornerRadius" Value="22" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- Pill buttons and chips: round, themed by the Pill* and Panel* brushes, 40 high at the least. -->
+    <ControlTemplate x:Key="PillButtonTemplate" TargetType="Button">
+        <Grid x:Name="RootGrid">
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                AutomationProperties.AccessibilityView="Raw"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Foreground="{TemplateBinding Foreground}" />
+            <Border
+                x:Name="HoverRing"
+                BorderBrush="{TemplateBinding Foreground}"
+                BorderThickness="2"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                IsHitTestVisible="False"
+                Visibility="Collapsed" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Target="HoverRing.Visibility" Value="Visible" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="HoverRing.Visibility" Value="Visible" />
+                            <Setter Target="HoverRing.BorderThickness" Value="3" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundDisabled}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <Style
+        x:Key="PillButtonStyle"
+        BasedOn="{StaticResource DefaultButtonStyle}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource PillBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PillForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource PillBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="14,9" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template" Value="{StaticResource PillButtonTemplate}" />
+    </Style>
+
+    <Style
+        x:Key="PrimaryPillButtonStyle"
+        BasedOn="{StaticResource PillButtonStyle}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style
+        x:Key="IconPillButtonStyle"
+        BasedOn="{StaticResource PillButtonStyle}"
+        TargetType="Button">
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style
+        x:Key="ChipRadioButtonStyle"
+        BasedOn="{StaticResource DefaultRadioButtonStyle}"
+        TargetType="RadioButton">
+        <Setter Property="Background" Value="{ThemeResource ChipBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PillForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource PillBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="14,7" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid x:Name="RootGrid">
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <Border
+                            x:Name="HoverRing"
+                            BorderBrush="{TemplateBinding Foreground}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                        <Setter Target="HoverRing.BorderThickness" Value="3" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RadioButtonForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Unchecked" />
+                                <VisualState x:Name="Indeterminate" />
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>

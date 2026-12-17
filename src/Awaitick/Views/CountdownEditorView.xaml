@@ -90,7 +90,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon
                                         AutomationProperties.Name="{ui:Localize Key=Repeat_ProFeature}"
-                                        Foreground="Gold"
+                                        Foreground="{ThemeResource ProBrush}"
                                         Glyph="&#xF133;"
                                         ToolTipService.ToolTip="{ui:Localize Key=Repeat_ProFeature}"
                                         Visibility="{x:Bind ViewModel.HasProLicense, Mode=OneWay, Converter={StaticResource InvertedBoolToVisibilityConverter}}" />
@@ -262,7 +262,7 @@
                             <toolkit:SettingsExpander IsExpanded="True" Header="{ui:Localize Key=BackgroundImage}" HeaderIcon="{ui:FontIcon Glyph=&#xE91B;}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon
-                                        Foreground="Gold"
+                                        Foreground="{ThemeResource ProBrush}"
                                         Glyph="&#xF133;"
                                         Visibility="{x:Bind ViewModel.HasProLicense, Mode=OneWay, Converter={StaticResource InvertedBoolToVisibilityConverter}}" />
 

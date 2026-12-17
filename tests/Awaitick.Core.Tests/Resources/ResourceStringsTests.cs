@@ -10,4 +10,14 @@ public class ResourceStringsTests
 	[DataRow("cs-CZ")]
 	public void ProDialogHasItsDefaultDescription(string culture) =>
 		Assert.IsFalse(new ReswStringLocalizer(culture)["ProOnlyFeatureDescription"].ResourceNotFound);
+
+	[TestMethod]
+	public void EnglishAndCzechHaveTheSameKeys()
+	{
+		var english = new ReswStringLocalizer("en-US").Keys.ToHashSet();
+		var czech = new ReswStringLocalizer("cs-CZ").Keys.ToHashSet();
+
+		Assert.IsEmpty(english.Except(czech), "only in English");
+		Assert.IsEmpty(czech.Except(english), "only in Czech");
+	}
 }

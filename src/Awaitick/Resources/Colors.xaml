@@ -3,7 +3,7 @@
     <SolidColorBrush x:Key="BrandBrush" Color="{StaticResource BrandColor}" />
 
     <ResourceDictionary.ThemeDictionaries>
-        <ResourceDictionary x:Key="Default">
+        <ResourceDictionary x:Key="Dark">
             <Color x:Key="PageBackgroundSolidColor">#202020</Color>
             <Color x:Key="PageHeaderBackgroundSolidColor">#101010</Color>
             <SolidColorBrush x:Key="AppOverlayBackgroundBrush" Color="#44000000" />
@@ -17,6 +17,20 @@
                 FallbackColor="#CC000000"
                 TintColor="#000000"
                 TintOpacity="0.6" />
+            <SolidColorBrush x:Key="PillBackgroundBrush" Color="#AA000000" />
+            <StaticResource x:Key="PillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <SolidColorBrush x:Key="PillBorderBrush" Color="#2EFFFFFF" />
+            <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#1CFFFFFF" />
+            <SolidColorBrush x:Key="PillPrimaryBackgroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="PillPrimaryForegroundBrush" Color="#111111" />
+            <AcrylicBrush
+                x:Key="PanelBackgroundBrush"
+                FallbackColor="#F0202329"
+                TintColor="#202329"
+                TintOpacity="0.94" />
+            <StaticResource x:Key="PanelBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <SolidColorBrush x:Key="ProBrush" Color="#F8D605" />
+            <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <Color x:Key="PageBackgroundSolidColor">#F3F3F3</Color>
@@ -35,6 +49,38 @@
                 FallbackColor="#CCFFFFFF"
                 TintColor="#FFFFFF"
                 TintOpacity="0.6" />
+            <SolidColorBrush x:Key="PillBackgroundBrush" Color="#D9FFFFFF" />
+            <StaticResource x:Key="PillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <SolidColorBrush x:Key="PillBorderBrush" Color="#22000000" />
+            <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#12000000" />
+            <StaticResource x:Key="PillPrimaryBackgroundBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="PillPrimaryForegroundBrush" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <AcrylicBrush
+                x:Key="PanelBackgroundBrush"
+                FallbackColor="#F2F9F9FB"
+                TintColor="#F9F9FB"
+                TintOpacity="0.95" />
+            <StaticResource x:Key="PanelBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <SolidColorBrush x:Key="ProBrush" Color="#F8D605" />
+            <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="PageBackgroundSolidColor" ResourceKey="SystemColorWindowColor" />
+            <StaticResource x:Key="PageHeaderBackgroundSolidColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="AppOverlayBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PageHeaderBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PageBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="FloatingToolbarBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PillBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="PillForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="PillBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ChipBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="PillPrimaryBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="PillPrimaryForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PanelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ProBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ProForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
