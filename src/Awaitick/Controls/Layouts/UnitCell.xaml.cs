@@ -37,7 +37,7 @@ public sealed partial class UnitCell : UserControl
 	}
 
 	public static DependencyProperty MetricsProperty { get; } =
-		DependencyProperty.Register(nameof(Metrics), typeof(StageMetrics), typeof(UnitCell), new PropertyMetadata(null, OnChanged));
+		DependencyProperty.Register(nameof(Metrics), typeof(StageMetrics), typeof(UnitCell), new PropertyMetadata(null, OnLookChanged));
 
 	public CountdownUnit Unit
 	{
@@ -46,7 +46,7 @@ public sealed partial class UnitCell : UserControl
 	}
 
 	public static DependencyProperty UnitProperty { get; } =
-		DependencyProperty.Register(nameof(Unit), typeof(CountdownUnit), typeof(UnitCell), new PropertyMetadata(CountdownUnit.Days, OnChanged));
+		DependencyProperty.Register(nameof(Unit), typeof(CountdownUnit), typeof(UnitCell), new PropertyMetadata(CountdownUnit.Days, OnLookChanged));
 
 	public int Value
 	{
@@ -55,7 +55,7 @@ public sealed partial class UnitCell : UserControl
 	}
 
 	public static DependencyProperty ValueProperty { get; } =
-		DependencyProperty.Register(nameof(Value), typeof(int), typeof(UnitCell), new PropertyMetadata(0, OnChanged));
+		DependencyProperty.Register(nameof(Value), typeof(int), typeof(UnitCell), new PropertyMetadata(0, (d, _) => ((UnitCell)d).UpdateValue()));
 
 	public UnitCellKind Kind
 	{
@@ -64,11 +64,11 @@ public sealed partial class UnitCell : UserControl
 	}
 
 	public static DependencyProperty KindProperty { get; } =
-		DependencyProperty.Register(nameof(Kind), typeof(UnitCellKind), typeof(UnitCell), new PropertyMetadata(UnitCellKind.Plain, OnChanged));
+		DependencyProperty.Register(nameof(Kind), typeof(UnitCellKind), typeof(UnitCell), new PropertyMetadata(UnitCellKind.Plain, OnLookChanged));
 
-	private static void OnChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args) => ((UnitCell)sender).Update();
+	private static void OnLookChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args) => ((UnitCell)sender).UpdateLook();
 
-	private void Update()
+	private void UpdateLook()
 	{
 		if (Metrics is not { } metrics)
 		{
@@ -85,10 +85,8 @@ public sealed partial class UnitCell : UserControl
 		Disc.Visibility = Ring.Visibility = isRing ? Visibility.Visible : Visibility.Collapsed;
 		Disc.Margin = new Thickness(width * 0.06);
 		Ring.Thickness = width * 0.055;
-		Ring.Progress = CountdownUnits.Progress(Unit, Value);
 		Texts.Padding = Kind == UnitCellKind.Card ? new Thickness(0, unit * 1.2, 0, unit * 1.2) : new Thickness(0);
 
-		Number.Value = Value;
 		Number.MinDigits = Unit == CountdownUnit.Days ? 1 : 2;
 		Number.FontSize = isRing ? metrics.RingNumberSize(unit) : metrics.UnitNumberSize(unit);
 
@@ -97,6 +95,17 @@ public sealed partial class UnitCell : UserControl
 		Number.MaxTextWidth = width * (isRing ? 0.7 : 0.88);
 		Label.FontSize = metrics.UnitLabelSize(unit);
 		Label.MaxWidth = width * (isRing ? 0.75 : 0.95);
-		Label.Text = StageText.Label(Unit, Value);
+		UpdateValue();
+	}
+
+	private void UpdateValue()
+	{
+		Number.Value = Value;
+		Ring.Progress = CountdownUnits.Progress(Unit, Value);
+		var label = StageText.Label(Unit, Value);
+		if (Label.Text != label)
+		{
+			Label.Text = label;
+		}
 	}
 }
