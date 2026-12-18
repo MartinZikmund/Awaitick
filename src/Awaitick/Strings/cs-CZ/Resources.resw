@@ -502,52 +502,25 @@
     <value>Tmavý</value>
   </data>
   <data name="Onboarding_WelcomeTitle" xml:space="preserve">
-    <value>Vítejte v Awaitick!</value>
+    <value>Dobré věci se blíží.</value>
   </data>
   <data name="Onboarding_WelcomeSubtitle" xml:space="preserve">
-    <value>Váš odpočet ke všemu důležitému.</value>
-  </data>
-  <data name="Onboarding_WelcomeDescription" xml:space="preserve">
-    <value>Mějte přehled o svých událostech a na nic nezapomeňte!</value>
+    <value>Awaitick odpočítává všechno, na co se těšíte.</value>
   </data>
   <data name="Onboarding_GetStarted" xml:space="preserve">
     <value>Začít</value>
   </data>
   <data name="Onboarding_PresetsTitle" xml:space="preserve">
-    <value>Začněte s předvolbami</value>
+    <value>Co vás čeká?</value>
   </data>
   <data name="Onboarding_PresetsSubtitle" xml:space="preserve">
-    <value>Zde jsou některé z našich oblíbených!</value>
-  </data>
-  <data name="Onboarding_Save" xml:space="preserve">
-    <value>Uložit</value>
+    <value>Vyberte až tři, kterými začnete. Všechno můžete později změnit.</value>
   </data>
   <data name="Onboarding_Skip" xml:space="preserve">
     <value>Přeskočit</value>
   </data>
-  <data name="Onboarding_FinalTitle" xml:space="preserve">
-    <value>Začínáme!</value>
-  </data>
-  <data name="Onboarding_FinalSubtitle" xml:space="preserve">
-    <value>Pojďme vás nastavit.</value>
-  </data>
-  <data name="Onboarding_FinalDescription" xml:space="preserve">
-    <value>Klikněte níže pro spuštění Awaitick.</value>
-  </data>
   <data name="Onboarding_Continue" xml:space="preserve">
     <value>Pokračovat</value>
-  </data>
-  <data name="Onboarding_CustomEventTitle" xml:space="preserve">
-    <value>Přidejte vlastní událost</value>
-  </data>
-  <data name="Onboarding_CustomEventSubtitle" xml:space="preserve">
-    <value>Nyní můžete přidat vlastní odpočet nebo to přeskočit a vytvořit jej později.</value>
-  </data>
-  <data name="Onboarding_CreateCustomEvent" xml:space="preserve">
-    <value>Vytvořit</value>
-  </data>
-  <data name="Onboarding_StartApp" xml:space="preserve">
-    <value>Přeskočit</value>
   </data>
   <data name="Debugging" xml:space="preserve">
     <value>Ladění</value>
@@ -1589,5 +1562,32 @@
   </data>
   <data name="Credits_LicenceUnavailable" xml:space="preserve">
     <value>Text licence se nepodařilo načíst.</value>
+  </data>
+  <data name="Onboarding_ContinueWith" xml:space="preserve">
+    <value>Pokračovat ({0})</value>
+  </data>
+  <data name="Onboarding_PickHint" xml:space="preserve">
+    <value>Vlastní události přijdou hned potom</value>
+  </data>
+  <data name="Onboarding_PickLimit" xml:space="preserve">
+    <value>To jsou tři, limit zdarma</value>
+  </data>
+  <data name="Onboarding_NotifyTitle" xml:space="preserve">
+    <value>Máme vám dát vědět, až nastane čas?</value>
+  </data>
+  <data name="Onboarding_NotifySubtitle" xml:space="preserve">
+    <value>Jedno upozornění, když událost nastane. Nic jiného, slibujeme.</value>
+  </data>
+  <data name="Onboarding_Allow" xml:space="preserve">
+    <value>Ano, dejte mi vědět</value>
+  </data>
+  <data name="Onboarding_NotNow" xml:space="preserve">
+    <value>Teď ne</value>
+  </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>Krok {0} z {1}</value>
+  </data>
+  <data name="Onboarding_Picked" xml:space="preserve">
+    <value>vybráno</value>
   </data>
 </root>

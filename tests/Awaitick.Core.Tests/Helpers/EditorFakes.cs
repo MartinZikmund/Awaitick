@@ -161,6 +161,8 @@ internal sealed class NoXamlRoot : IXamlRootProvider
 internal sealed class GrantingPermissionService : INotificationPermissionService
 {
 	public Task<bool> RequestPermissionWithDialogsAsync() => Task.FromResult(true);
+
+	public Task<bool> RequestPermissionAsync() => Task.FromResult(true);
 }
 
 internal sealed class UnusedDialogService : IDialogService

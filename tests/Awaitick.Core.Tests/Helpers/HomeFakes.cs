@@ -18,9 +18,9 @@ internal sealed class RecordingNavigationService : INavigationService
 
 	public bool CanGoBack => false;
 
-	public void ClearBackStack()
-	{
-	}
+	public int BackStackClears { get; private set; }
+
+	public void ClearBackStack() => BackStackClears++;
 
 	public void RemoveLastFromBackStack()
 	{

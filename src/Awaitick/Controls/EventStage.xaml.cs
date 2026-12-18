@@ -746,10 +746,13 @@ public sealed partial class EventStage : UserControl
 		}
 
 		var area = TextArea();
-		if (!area.IsEmpty)
+		if (area.IsEmpty)
 		{
-			Shade.Show(area, _shadeColor, _shadeStrength, IsCentred);
+			Shade.Hide();
+			return;
 		}
+
+		Shade.Show(area, _shadeColor, _shadeStrength, IsCentred);
 	}
 
 	private Color BackdropColor(CountdownViewModel? countdown)

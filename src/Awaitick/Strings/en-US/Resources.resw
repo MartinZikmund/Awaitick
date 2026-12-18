@@ -502,52 +502,25 @@
     <value>Dark</value>
   </data>
   <data name="Onboarding_WelcomeTitle" xml:space="preserve">
-    <value>Welcome to Awaitick!</value>
+    <value>Good things are coming.</value>
   </data>
   <data name="Onboarding_WelcomeSubtitle" xml:space="preserve">
-    <value>Your countdown to everything important.</value>
-  </data>
-  <data name="Onboarding_WelcomeDescription" xml:space="preserve">
-    <value>Keep track of your events and never miss a beat!</value>
+    <value>Awaitick counts down to everything you're looking forward to.</value>
   </data>
   <data name="Onboarding_GetStarted" xml:space="preserve">
     <value>Get started</value>
   </data>
   <data name="Onboarding_PresetsTitle" xml:space="preserve">
-    <value>Start with presets</value>
+    <value>What's coming up for you?</value>
   </data>
   <data name="Onboarding_PresetsSubtitle" xml:space="preserve">
-    <value>Here are some of our favorites!</value>
-  </data>
-  <data name="Onboarding_Save" xml:space="preserve">
-    <value>Save</value>
+    <value>Pick up to three to start with. You can change everything later.</value>
   </data>
   <data name="Onboarding_Skip" xml:space="preserve">
     <value>Skip</value>
   </data>
-  <data name="Onboarding_FinalTitle" xml:space="preserve">
-    <value>Get Started!</value>
-  </data>
-  <data name="Onboarding_FinalSubtitle" xml:space="preserve">
-    <value>Let's get you set up.</value>
-  </data>
-  <data name="Onboarding_FinalDescription" xml:space="preserve">
-    <value>Click below to begin using Awaitick.</value>
-  </data>
   <data name="Onboarding_Continue" xml:space="preserve">
     <value>Continue</value>
-  </data>
-  <data name="Onboarding_CustomEventTitle" xml:space="preserve">
-    <value>Add your own event</value>
-  </data>
-  <data name="Onboarding_CustomEventSubtitle" xml:space="preserve">
-    <value>You can now add your own countdown or skip for now and create it later.</value>
-  </data>
-  <data name="Onboarding_CreateCustomEvent" xml:space="preserve">
-    <value>Create</value>
-  </data>
-  <data name="Onboarding_StartApp" xml:space="preserve">
-    <value>Skip</value>
   </data>
   <data name="Debugging" xml:space="preserve">
     <value>Debugging</value>
@@ -1589,5 +1562,32 @@
   </data>
   <data name="Credits_LicenceUnavailable" xml:space="preserve">
     <value>The licence text could not be loaded.</value>
+  </data>
+  <data name="Onboarding_ContinueWith" xml:space="preserve">
+    <value>Continue with {0}</value>
+  </data>
+  <data name="Onboarding_PickHint" xml:space="preserve">
+    <value>Your own events come right after</value>
+  </data>
+  <data name="Onboarding_PickLimit" xml:space="preserve">
+    <value>That's three, the free limit</value>
+  </data>
+  <data name="Onboarding_NotifyTitle" xml:space="preserve">
+    <value>Shall we tell you when it's time?</value>
+  </data>
+  <data name="Onboarding_NotifySubtitle" xml:space="preserve">
+    <value>One notification when an event arrives. Nothing else, promise.</value>
+  </data>
+  <data name="Onboarding_Allow" xml:space="preserve">
+    <value>Yes, tell me</value>
+  </data>
+  <data name="Onboarding_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="Onboarding_Picked" xml:space="preserve">
+    <value>picked</value>
   </data>
 </root>

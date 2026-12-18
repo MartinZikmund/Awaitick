@@ -20,7 +20,7 @@ public sealed partial class NewCountdownView : NewCountdownViewBase
 	private const double MaxContentWidth = 1200;
 	private const double StartersMinWidth = 560;
 
-	private readonly Dictionary<string, CountdownViewModel> _tiles = new();
+	private readonly PresetTiles _tiles = new();
 	private readonly TileDescriber _describer = new();
 	private ChipGroup<PresetFilter>? _filter;
 
@@ -65,22 +65,8 @@ public sealed partial class NewCountdownView : NewCountdownViewBase
 	private void Describe(Button button, EventTile tile, NewEventChoice choice)
 	{
 		button.Tag = choice;
-		tile.Countdown = TileOf(choice);
+		tile.Countdown = _tiles.Of(choice);
 		AutomationProperties.SetName(button, choice.Preset.Name);
-	}
-
-	// The tiles are the same look as the home page's, made from the presets.
-	private CountdownViewModel TileOf(NewEventChoice choice)
-	{
-		if (!_tiles.TryGetValue(choice.Preset.Key, out var tile))
-		{
-			var model = choice.Preset.Create();
-			model.Id = $"new-{choice.Preset.Key}";
-			tile = new CountdownViewModel(model, null) { IdeaGlyph = (choice.Preset as PersonalEventPreset)?.Glyph, CountsCalendarDays = true };
-			_tiles[choice.Preset.Key] = tile;
-		}
-
-		return tile;
 	}
 
 	private void ApplyMetrics()
@@ -156,7 +142,7 @@ public sealed partial class NewCountdownView : NewCountdownViewBase
 			return;
 		}
 
-		var tile = TileOf(choice);
+		var tile = _tiles.Of(choice);
 		if (container.ContentTemplateRoot is EventTile eventTile)
 		{
 			eventTile.Countdown = tile;

@@ -1,6 +1,5 @@
 ﻿using System.Collections.ObjectModel;
 using Awaitick.Core.Models.Presets;
-using Awaitick.Core.Services.Display;
 using Awaitick.Services.Localization;
 using Awaitick.Services.Navigation;
 
@@ -44,15 +43,8 @@ public partial class NewCountdownViewModel : PageViewModel
 
 	private void Refresh()
 	{
-		var now = _timeProvider.GetLocalNow();
-		var choices = EventPresets.Presets
-			.Where(Matches)
-			.Select(p => new NewEventChoice(p, SleepCounter.Count(now, p.NextDate(now), _timeProvider.LocalTimeZone)))
-			.OrderBy(c => c.DaysLeft)
-			.ToList();
-
 		ComingUp.Clear();
-		foreach (var choice in choices)
+		foreach (var choice in NewEventChoice.SoonestFirst(EventPresets.Presets.Where(Matches), _timeProvider))
 		{
 			ComingUp.Add(choice);
 		}
