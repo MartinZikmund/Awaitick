@@ -424,6 +424,21 @@ public class EditorSnapshotTests
 	}
 
 	[TestMethod]
+	public async Task TryingTheCelebrationShowsItWithItsEffectAsOftenAsAsked()
+	{
+		var harness = await EditingAsync(Trip());
+		var played = 0;
+		harness.ViewModel.CelebrationTried += (_, _) => played++;
+
+		harness.ViewModel.TryCelebrationCommand.Execute(null);
+		harness.ViewModel.TryCelebrationCommand.Execute(null);
+
+		Assert.AreEqual(2, played);
+		Assert.IsTrue(harness.ViewModel.Preview!.HasFinished);
+		Assert.IsFalse(harness.ViewModel.HasChanges);
+	}
+
+	[TestMethod]
 	public void SnapshotsOfTheSameEventAreEqual() =>
 		Assert.AreEqual(EditorSnapshot.Of(Trip()), EditorSnapshot.Of(Trip()));
 }

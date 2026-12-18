@@ -34,8 +34,6 @@ namespace Awaitick.Core.ViewModels;
 /// </summary>
 public partial class CountdownEditorViewModel : PageViewModel
 {
-	private static readonly TimeSpan TryDuration = TimeSpan.FromSeconds(6);
-
 	// Changing any of these redraws the preview.
 	private static readonly HashSet<string> EditableProperties =
 	[
@@ -63,7 +61,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 	private NavigationModel? _loadedFrom;
 	private EditorSnapshot? _original;
 	private bool _isLoading;
-	private bool _isTryingCelebration;
+	private CancellationTokenSource? _tryingCelebration;
 
 	public CountdownEditorViewModel(
 		ICountdownsDataService eventCountdownManager,
@@ -106,6 +104,11 @@ public partial class CountdownEditorViewModel : PageViewModel
 	}
 
 	public ICountdownEditorViewService? View { get; set; }
+
+	/// <summary>
+	/// Try it was pressed: the preview shows the celebration, and its effect should play.
+	/// </summary>
+	public event EventHandler? CelebrationTried;
 
 	/// <summary>
 	/// The Repeat and "Show celebration for" settings.
@@ -439,20 +442,33 @@ public partial class CountdownEditorViewModel : PageViewModel
 	private void GetPro() => _navigationService.Navigate<GetProViewModel>();
 
 	/// <summary>
-	/// Shows the celebration on the photo for a few seconds.
+	/// Shows the celebration on the photo for as long as its effect plays; trying again starts over.
 	/// </summary>
 	[RelayCommand]
-	private async Task TryCelebrationAsync()
+	private void TryCelebration()
 	{
-		_isTryingCelebration = true;
+		_tryingCelebration?.Cancel();
+		CancellationTokenSource trying = new();
+		_tryingCelebration = trying;
 		UpdatePreview();
+		CelebrationTried?.Invoke(this, EventArgs.Empty);
+		_ = EndTryAsync(trying);
+	}
+
+	private async Task EndTryAsync(CancellationTokenSource trying)
+	{
 		try
 		{
-			await Task.Delay(TryDuration, _timeProvider);
+			await Task.Delay(CelebrationPlanner.Length, _timeProvider, trying.Token);
 		}
-		finally
+		catch (OperationCanceledException)
 		{
-			_isTryingCelebration = false;
+			return;
+		}
+
+		if (_tryingCelebration == trying)
+		{
+			_tryingCelebration = null;
 			UpdatePreview();
 		}
 	}
@@ -548,7 +564,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 
 		EventCountdown preview = new() { Id = _editedEventCountdown.Id };
 		SetCountdownProperties(preview, isSaving: false);
-		if (_isTryingCelebration)
+		if (_tryingCelebration is not null)
 		{
 			preview.TargetDateTime = _timeProvider.GetLocalNow().AddSeconds(-1);
 		}
