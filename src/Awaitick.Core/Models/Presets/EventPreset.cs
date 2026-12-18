@@ -66,10 +66,10 @@ public abstract class EventPreset
 		CreateCore(Name, Localizer.Instance.GetString($"EventCountdown_{Key}_CelebrationMessage"), repeating);
 
 	// Split from Create so it can run without the app's string resources.
-	internal EventCountdown CreateCore(string name, string celebrationMessage, bool repeating = false)
+	internal EventCountdown CreateCore(string name, string celebrationMessage, bool repeating = false, DateTimeOffset? now = null)
 	{
 		var repeats = repeating && CanRepeat;
-		var targetDate = ToLocalWallClock(GetTargetDate(DateTimeOffset.Now));
+		var targetDate = ToLocalWallClock(GetTargetDate(now ?? DateTimeOffset.Now));
 
 		EventCountdown countdown = new()
 		{
