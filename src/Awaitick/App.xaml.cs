@@ -139,9 +139,10 @@ public partial class CountdownsApp : Application, IApplication
 	protected override async void OnLaunched(LaunchActivatedEventArgs args)
 	{
 #if WINDOWS
+		AppActivationArguments? activation = null;
 		try
 		{
-			var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
+			activation = AppInstance.GetCurrent().GetActivatedEventArgs();
 			if (await RedirectToRunningAppAsync(activation))
 			{
 				Exit();
@@ -235,7 +236,7 @@ public partial class CountdownsApp : Application, IApplication
 
 #if WINDOWS
 		// WinUI leaves args.Arguments empty in the packaged app; the activation itself carries the notification.
-		ShowNotifiedEvent(GetCountdownId(activation));
+		ShowNotifiedEvent(activation is null ? null : GetCountdownId(activation));
 #endif
 
 		var appPreferences = Host.Services.GetRequiredService<IAppPreferences>();
