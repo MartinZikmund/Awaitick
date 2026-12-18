@@ -60,8 +60,8 @@ public static class CelebrationPlanner
 	private static readonly FallRecipe Confetti = new(
 		Palette,
 		CelebrationShape.Strip,
-		Size: new(7, 10),
-		Aspect: 1.6,
+		Size: new(8, 12),
+		Aspect: 1.5,
 		Duration: new(3.6, 4.8),
 		LastStart: 5,
 		Sway: new(8, 26),
@@ -69,12 +69,12 @@ public static class CelebrationPlanner
 		Spin: new(240, 720),
 		Flips: new(1.5, 4),
 		Opacity: new(1, 1),
-		ShareStartingInside: 0.25);
+		ShareStartingInside: 0.35);
 
 	private static readonly FallRecipe Snow = new(
 		[Colors.White],
 		CelebrationShape.Dot,
-		Size: new(4, 9),
+		Size: new(5, 10),
 		Aspect: 1,
 		Duration: new(6, 7.4),
 		LastStart: 2.4,
@@ -126,7 +126,7 @@ public static class CelebrationPlanner
 			var duration = fullDuration * (bottom - startY) / (bottom - top);
 			var delay = startsInside
 				? random.NextDouble() * 0.6
-				: recipe.LastStart * Math.Pow((starts[i - inside] + random.NextDouble()) / (PoolSize - inside), 1.3);
+				: recipe.LastStart * Math.Pow((starts[i - inside] + random.NextDouble()) / (PoolSize - inside), 1.6);
 
 			var sway = recipe.Sway.Pick(random);
 			var cycles = recipe.SwayCycles.Pick(random) * duration / fullDuration;
@@ -163,19 +163,19 @@ public static class CelebrationPlanner
 	}
 
 	// Bursts one after another, each in one colour, spread across the window and away from its edges.
+	// Sparks are streaks pointing the way they fly.
 	private static List<CelebrationPiece> Fireworks(double width, double height, double scale, Random random)
 	{
 		const int sparks = PoolSize / Bursts;
 		var slots = Shuffled(Bursts, random);
 		var firstColour = random.Next(Palette.Length);
 		var radius = Math.Clamp(0.2 * Math.Min(width, height), 70, 240);
-		var size = 6 * scale;
 		List<CelebrationPiece> pieces = new(PoolSize);
 		for (var burst = 0; burst < Bursts; burst++)
 		{
 			var centreX = width * (0.12 + 0.76 * (slots[burst] + 0.2 + 0.6 * random.NextDouble()) / Bursts);
 			var centreY = height * (0.15 + 0.35 * random.NextDouble());
-			var at = burst * 1.3 + random.NextDouble() * 0.4;
+			var at = burst * 1.2 + random.NextDouble() * 0.4;
 			var colour = Palette[(firstColour + burst) % Palette.Length];
 			var turn = random.NextDouble() * 2 * Math.PI;
 			for (var spark = 0; spark < sparks; spark++)
@@ -195,15 +195,15 @@ public static class CelebrationPlanner
 				}
 
 				pieces.Add(new(
-					CelebrationShape.Dot,
-					size,
-					size,
+					CelebrationShape.Strip,
+					4 * scale,
+					16 * scale,
 					colour,
 					TimeSpan.FromSeconds(at),
-					TimeSpan.FromSeconds(1.9 + 0.5 * random.NextDouble()),
+					TimeSpan.FromSeconds(2.2 + 0.5 * random.NextDouble()),
 					path,
 					SparkFade,
-					0,
+					angle * 180 / Math.PI - 90,
 					0,
 					0));
 			}

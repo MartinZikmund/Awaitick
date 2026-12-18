@@ -1497,4 +1497,7 @@
   <data name="ProOnlyFeature_Layout" xml:space="preserve">
     <value>Kartičky, Kroužky a Spaní jsou součástí Awaitick Pro. Ponechte si rozložení, které právě zkoušíte.</value>
   </data>
+  <data name="CelebrateAgain" xml:space="preserve">
+    <value>Oslavit znovu</value>
+  </data>
 </root>

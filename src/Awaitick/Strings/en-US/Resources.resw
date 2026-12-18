@@ -1497,4 +1497,7 @@
   <data name="ProOnlyFeature_Layout" xml:space="preserve">
     <value>Cards, Rings and Sleeps are part of Awaitick Pro. Keep the layout you are trying.</value>
   </data>
+  <data name="CelebrateAgain" xml:space="preserve">
+    <value>Celebrate again</value>
+  </data>
 </root>

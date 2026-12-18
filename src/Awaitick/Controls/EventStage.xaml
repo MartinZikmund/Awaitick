@@ -22,6 +22,9 @@
                 Visibility="Collapsed" />
         </Grid>
 
+        <!--  Under the text, so the message stays readable; the shade dims what passes behind it.  -->
+        <local:CelebrationOverlay x:Name="Effects" />
+
         <Grid x:Name="TextLayerRoot">
             <local:StageShade x:Name="Shade">
                 <local:StageShade.RenderTransform>
@@ -43,29 +46,27 @@
                     VerticalAlignment="Center"
                     Spacing="12"
                     Visibility="Collapsed">
+                    <!--  The stage's name says these.  -->
                     <TextBlock
                         x:Name="CelebrationText"
+                        AutomationProperties.AccessibilityView="Raw"
                         MaxLines="3"
+                        RenderTransformOrigin="0.5,0.5"
                         TextAlignment="Center"
                         TextTrimming="CharacterEllipsis"
-                        TextWrapping="WrapWholeWords" />
+                        TextWrapping="WrapWholeWords">
+                        <TextBlock.RenderTransform>
+                            <ScaleTransform x:Name="CelebrationScale" />
+                        </TextBlock.RenderTransform>
+                    </TextBlock>
                     <TextBlock
                         x:Name="CelebrationCaptionText"
+                        AutomationProperties.AccessibilityView="Raw"
                         FontSize="18"
                         TextAlignment="Center"
                         TextWrapping="WrapWholeWords" />
-                    <!--  Task 11 puts Celebrate again here.  -->
-                    <StackPanel
-                        x:Name="CelebrationActions"
-                        Margin="0,12,0,0"
-                        HorizontalAlignment="Center"
-                        Orientation="Horizontal"
-                        Spacing="8" />
                 </StackPanel>
             </Grid>
         </Grid>
-
-        <!--  Task 11 plays the celebration effects here.  -->
-        <Grid x:Name="CelebrationEffects" IsHitTestVisible="False" />
     </Grid>
 </UserControl>

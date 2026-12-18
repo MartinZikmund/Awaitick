@@ -223,14 +223,18 @@ public sealed partial class CountdownEditorView : CountdownEditorViewBase, IHand
 		if (_listeningTo is not null)
 		{
 			_listeningTo.PropertyChanged -= OnViewModelPropertyChanged;
+			_listeningTo.CelebrationTried -= OnCelebrationTried;
 		}
 
 		_listeningTo = viewModel;
 		if (viewModel is not null)
 		{
 			viewModel.PropertyChanged += OnViewModelPropertyChanged;
+			viewModel.CelebrationTried += OnCelebrationTried;
 		}
 	}
+
+	private void OnCelebrationTried(object? sender, EventArgs e) => Stage.Celebrate();
 
 	private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{

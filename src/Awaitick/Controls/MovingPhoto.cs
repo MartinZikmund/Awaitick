@@ -42,6 +42,7 @@ public sealed partial class MovingPhoto : UserControl
 	private bool _isFading;
 	private PhotoMovement? _runningMovement;
 	private bool _isPaused;
+	private bool _watchesAnimations;
 	private XamlRoot? _xamlRoot;
 	private IAppPreferences? _preferences;
 
@@ -58,7 +59,7 @@ public sealed partial class MovingPhoto : UserControl
 
 		_motionCheck = DispatcherQueue.GetForCurrentThread().CreateTimer();
 		_motionCheck.Interval = TimeSpan.FromSeconds(2);
-		_motionCheck.Tick += (_, _) => UpdateMotion();
+		_motionCheck.Tick += (_, _) => OnMotionCheck();
 		SizeChanged += OnSizeChanged;
 		Loaded += OnLoaded;
 		Unloaded += OnUnloaded;
@@ -108,6 +109,24 @@ public sealed partial class MovingPhoto : UserControl
 	/// </summary>
 	public bool IsPreview { get; set; }
 
+	/// <summary>
+	/// Keeps checking the system animation setting while something else on the stage moves, such as a celebration.
+	/// </summary>
+	public bool WatchesAnimations
+	{
+		get => _watchesAnimations;
+		set
+		{
+			_watchesAnimations = value;
+			UpdateMotion();
+		}
+	}
+
+	/// <summary>
+	/// Raised by each check that finds the system asking for no animations.
+	/// </summary>
+	public event EventHandler? AnimationsTurnedOff;
+
 	private bool AnimationsEnabled => _uiSettings.AnimationsEnabled;
 
 	private void OnLoaded(object sender, RoutedEventArgs e)
@@ -155,6 +174,16 @@ public sealed partial class MovingPhoto : UserControl
 			_preferences.MovingBackgroundsChanged -= OnMovingBackgroundsChanged;
 			_preferences = null;
 		}
+	}
+
+	private void OnMotionCheck()
+	{
+		if (!AnimationsEnabled)
+		{
+			AnimationsTurnedOff?.Invoke(this, EventArgs.Empty);
+		}
+
+		UpdateMotion();
 	}
 
 	private void OnMovingBackgroundsChanged(object? sender, EventArgs e) => DispatcherQueue.TryEnqueue(UpdateMotion);
@@ -348,8 +377,9 @@ public sealed partial class MovingPhoto : UserControl
 		var mayMove = MayMove();
 		var isHidden = XamlRoot?.IsHostVisible == false;
 
-		// The system animation setting raises no event in a desktop app: it is checked now and then, only while a shown photo may move.
-		if (mayMove && !isHidden)
+		// The system animation setting raises no event in a desktop app: it is checked now and then,
+		// only while a shown photo may move or something else is watching.
+		if ((mayMove || (WatchesAnimations && IsLoaded)) && !isHidden)
 		{
 			if (!_motionCheck.IsRunning)
 			{

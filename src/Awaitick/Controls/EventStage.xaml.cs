@@ -22,10 +22,12 @@ public sealed partial class EventStage : UserControl
 	private static readonly TimeSpan SlideDuration = TimeSpan.FromMilliseconds(320);
 	private static readonly TimeSpan RevealDuration = TimeSpan.FromMilliseconds(200);
 	private static readonly TimeSpan ToneWait = TimeSpan.FromMilliseconds(300);
+	private static readonly TimeSpan PopDuration = TimeSpan.FromMilliseconds(700);
 	private static readonly Color LightText = Microsoft.UI.Colors.White;
 	private static readonly Color DarkText = Microsoft.UI.Colors.Black;
 
 	private readonly StageState _state = new();
+	private readonly CelebrationCue _cue = new();
 	private readonly AccessibilitySettings _accessibility = new();
 	private readonly UISettings _uiSettings = new();
 	private readonly DispatcherQueueTimer _speechTimer;
@@ -64,6 +66,8 @@ public sealed partial class EventStage : UserControl
 		ActualThemeChanged += (_, _) => UpdateLook();
 		LayoutBox.SizeChanged += (_, _) => _isShadeOutdated = true;
 		CelebrationPanel.SizeChanged += (_, _) => _isShadeOutdated = true;
+		Effects.IsPlayingChanged += (_, _) => Photo.WatchesAnimations = Effects.IsPlaying;
+		Photo.AnimationsTurnedOff += (_, _) => Effects.Stop();
 	}
 
 	public event EventHandler? DateRequested;
@@ -133,6 +137,18 @@ public sealed partial class EventStage : UserControl
 	public static DependencyProperty IsPhotoMovingProperty { get; } =
 		DependencyProperty.Register(nameof(IsPhotoMoving), typeof(bool), typeof(EventStage), new PropertyMetadata(false, (d, e) => ((EventStage)d).Photo.IsMoving = (bool)e.NewValue));
 
+	/// <summary>
+	/// Plays the effect by itself when a celebrating event is shown and when the shown event starts celebrating.
+	/// </summary>
+	public bool PlaysCelebrations
+	{
+		get => (bool)GetValue(PlaysCelebrationsProperty);
+		set => SetValue(PlaysCelebrationsProperty, value);
+	}
+
+	public static DependencyProperty PlaysCelebrationsProperty { get; } =
+		DependencyProperty.Register(nameof(PlaysCelebrations), typeof(bool), typeof(EventStage), new PropertyMetadata(false));
+
 	public bool IsNameEditable
 	{
 		get => (bool)GetValue(IsNameEditableProperty);
@@ -177,6 +193,23 @@ public sealed partial class EventStage : UserControl
 
 	private bool IsCentred => _shownLayout is CountdownLayout.Classic or CountdownLayout.Cards or CountdownLayout.Rings || (!UsesCustomContent && Countdown?.HasFinished == true);
 
+	/// <summary>
+	/// Plays the shown event's effect from the start, with its message popping up.
+	/// </summary>
+	public void Celebrate()
+	{
+		if (UsesCustomContent || Countdown is not { } countdown)
+		{
+			return;
+		}
+
+		Effects.Play(countdown.Effect);
+		if (AnimationsEnabled && CelebrationPanel.Visibility == Visibility.Visible)
+		{
+			PopMessage();
+		}
+	}
+
 	private void OnLoaded(object sender, RoutedEventArgs e)
 	{
 		_uiSettings.ColorValuesChanged += OnColorValuesChanged;
@@ -184,6 +217,7 @@ public sealed partial class EventStage : UserControl
 		_speechTimer.Start();
 		Listen(Countdown);
 		Refresh();
+		CueCelebration();
 	}
 
 	private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -194,6 +228,7 @@ public sealed partial class EventStage : UserControl
 		_toneTimeout.Stop();
 		_slide?.Stop();
 		Listen(null);
+		_cue.Forget();
 	}
 
 	// The shade follows the text once layout has placed it.
@@ -228,11 +263,46 @@ public sealed partial class EventStage : UserControl
 
 	private void OnCountdownChanged()
 	{
+		Effects.Stop();
 		if (IsLoaded)
 		{
 			Listen(Countdown);
 			Refresh();
+			CueCelebration();
 		}
+	}
+
+	private void CueCelebration()
+	{
+		var countdown = UsesCustomContent ? null : Countdown;
+		if (_cue.Show(countdown?.Id, countdown?.IsCelebrating == true) && PlaysCelebrations)
+		{
+			Celebrate();
+		}
+	}
+
+	private void PopMessage()
+	{
+		Storyboard pop = new();
+		foreach (var property in new[] { nameof(ScaleTransform.ScaleX), nameof(ScaleTransform.ScaleY) })
+		{
+			DoubleAnimation grow = new()
+			{
+				From = 0.3,
+				To = 1,
+				Duration = PopDuration,
+				EasingFunction = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.6 },
+			};
+			Storyboard.SetTarget(grow, CelebrationScale);
+			Storyboard.SetTargetProperty(grow, property);
+			pop.Children.Add(grow);
+		}
+
+		DoubleAnimation fade = new() { From = 0, To = 1, Duration = RevealDuration };
+		Storyboard.SetTarget(fade, CelebrationText);
+		Storyboard.SetTargetProperty(fade, nameof(Opacity));
+		pop.Children.Add(fade);
+		pop.Begin();
 	}
 
 	private void Listen(CountdownViewModel? countdown)
@@ -254,10 +324,20 @@ public sealed partial class EventStage : UserControl
 		switch (e.PropertyName)
 		{
 			case nameof(CountdownViewModel.Layout):
+				ShowLayout();
+				break;
 			case nameof(CountdownViewModel.HasFinished):
 			case nameof(CountdownViewModel.CelebrationMessage):
 			case nameof(CountdownViewModel.CelebrationCaption):
 				ShowLayout();
+				UpdateSpokenSummary();
+				break;
+			case nameof(CountdownViewModel.IsCelebrating):
+				if (_cue.Update(Countdown?.IsCelebrating == true) && PlaysCelebrations && !UsesCustomContent)
+				{
+					Celebrate();
+				}
+
 				break;
 			case nameof(CountdownViewModel.Font):
 				ApplyFont();
@@ -531,6 +611,7 @@ public sealed partial class EventStage : UserControl
 		HighContrastVeil.Fill = new SolidColorBrush(window);
 		HighContrastVeil.Visibility = Visibility.Visible;
 		Shade.Hide();
+		Effects.Stop();
 		_shadeStrength = 0;
 
 		_state.TextColor = windowText;
@@ -596,8 +677,23 @@ public sealed partial class EventStage : UserControl
 		return Color.FromArgb(0xFF, Mix(color.R, page.R), Mix(color.G, page.G), Mix(color.B, page.B));
 	}
 
-	private void UpdateSpokenSummary() =>
-		AutomationProperties.SetName(this, UsesCustomContent ? "" : Countdown?.SpokenSummary ?? "");
+	// A finished event's message and caption are said here once; their text blocks are hidden from screen readers.
+	private void UpdateSpokenSummary()
+	{
+		var countdown = UsesCustomContent ? null : Countdown;
+		var name = countdown?.SpokenSummary ?? "";
+		if (countdown?.HasFinished == true)
+		{
+			name = string.Join(" ", new[] { name, countdown.CelebrationMessage, countdown.CelebrationCaption }
+				.OfType<string>()
+				.Where(text => text.Trim().Length > 0)
+				.Select(EndSentence));
+		}
+
+		AutomationProperties.SetName(this, name);
+	}
+
+	private static string EndSentence(string text) => text.TrimEnd() is var trimmed && ".!?".Contains(trimmed[^1]) ? trimmed : trimmed + ".";
 
 	private static Color WithAlpha(Color color, byte alpha) => Color.FromArgb(alpha, color.R, color.G, color.B);
 

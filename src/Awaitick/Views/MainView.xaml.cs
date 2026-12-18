@@ -5,6 +5,7 @@ using Awaitick.Controls.Composition;
 using Awaitick.Core.Infrastructure;
 using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
+using Awaitick.Core.Models.Display;
 using Awaitick.Core.Services.Home;
 using Awaitick.Core.ViewModels;
 using Awaitick.Services.Localization;
@@ -76,6 +77,9 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 
 	// Get Pro waits for the events: the welcome page has only Settings.
 	public static Visibility ShowGetPro(bool hasEvents, bool hasProLicense) => Show(hasEvents && !hasProLicense);
+
+	// While the event celebrates, if it has an effect to play.
+	public static Visibility ShowCelebrateAgain(bool isCelebrating, CelebrationEffect effect) => Show(isCelebrating && effect != CelebrationEffect.None);
 
 	public static string FullScreenText(bool isFullScreen) => Localizer.Instance.GetString(isFullScreen ? "ExitFullScreen" : "FullScreen");
 
@@ -324,6 +328,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		var onSide = metrics.HasSideStrip;
 		SortButton.Visibility = Show(metrics.ShowsSort && viewModel.HasSeveralEvents);
 		EditLabel.Visibility = Show(metrics.ShowsButtonLabels);
+		CelebrateAgainLabel.Visibility = Show(metrics.ShowsButtonLabels);
 
 		// New event keeps its label unless the buttons would reach the left edge.
 		NewEventLabel.Visibility = Visibility.Visible;
@@ -500,6 +505,8 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	}
 
 	private void OnDotsClick(object sender, RoutedEventArgs e) => ViewModel?.Home.TapDots();
+
+	private void OnCelebrateAgainClick(object sender, RoutedEventArgs e) => Stage.Celebrate();
 
 	private void OnStripItemInvoked(object? sender, CountdownViewModel countdown) => ViewModel?.SelectCommand.Execute(countdown);
 

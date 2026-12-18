@@ -167,10 +167,11 @@ public class CelebrationPlannerTests
 	}
 
 	[TestMethod]
-	public void FireworkSparksFlyOutAndFade()
+	public void FireworkSparksAreStreaksThatFlyOutAndFade()
 	{
 		foreach (var spark in Plan(CelebrationEffect.Fireworks))
 		{
+			Assert.AreEqual(CelebrationShape.Strip, spark.Shape);
 			var centre = spark.Path[0];
 			var end = spark.Path[^1];
 			Assert.IsTrue(Math.Sqrt(Math.Pow(end.X - centre.X, 2) + Math.Pow(end.Y - centre.Y, 2)) > 40, Describe(spark));
