@@ -29,7 +29,8 @@ internal sealed class EditorHarness
 		Saving = new SavingCountdownsDataService(Data);
 		ReswStringLocalizer localizer = new("en-US");
 		RecurrenceSummaryFormatter formatter = new(localizer, CultureInfo.GetCultureInfo("en-US"));
-		FixedTimeProvider time = new(Now, TestTime.Prague);
+		ManualTimeProvider time = new(Now, TestTime.Prague);
+		Time = time;
 		ViewModel = new CountdownEditorViewModel(
 			Saving,
 			new NoImagePicker(),
@@ -53,6 +54,11 @@ internal sealed class EditorHarness
 	}
 
 	public CountdownEditorViewModel ViewModel { get; }
+
+	/// <summary>
+	/// Stands still until a test moves it on.
+	/// </summary>
+	public ManualTimeProvider Time { get; }
 
 	public InMemoryDataService Data { get; }
 

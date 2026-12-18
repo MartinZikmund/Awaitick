@@ -1,6 +1,7 @@
 using Awaitick.Core.Models;
 using Awaitick.Core.Models.Display;
 using Awaitick.Core.Models.Recurrence;
+using Awaitick.Core.Services.Display;
 using Awaitick.Core.Tests.Helpers;
 using Awaitick.Core.ViewModels;
 using Microsoft.UI;
@@ -436,6 +437,25 @@ public class EditorSnapshotTests
 		Assert.AreEqual(2, played);
 		Assert.IsTrue(harness.ViewModel.Preview!.HasFinished);
 		Assert.IsFalse(harness.ViewModel.HasChanges);
+	}
+
+	[TestMethod]
+	public async Task TheCountdownComesBackWhenTheEffectIsOver()
+	{
+		var harness = await EditingAsync(Trip());
+		harness.ViewModel.TryCelebrationCommand.Execute(null);
+		harness.ViewModel.TryCelebrationCommand.Execute(null);
+
+		harness.Time.Advance(CelebrationPlanner.Length - TimeSpan.FromSeconds(1));
+		Assert.IsTrue(harness.ViewModel.Preview!.HasFinished);
+
+		harness.Time.Advance(TimeSpan.FromSeconds(1));
+		for (var wait = 0; wait < 50 && harness.ViewModel.Preview!.HasFinished; wait++)
+		{
+			await Task.Delay(10);
+		}
+
+		Assert.IsFalse(harness.ViewModel.Preview!.HasFinished);
 	}
 
 	[TestMethod]

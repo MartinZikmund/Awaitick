@@ -26,6 +26,12 @@ public sealed class CelebrationCue
 		return plays;
 	}
 
+	public bool IsDue(string? id, DateTimeOffset occurrence, bool isCelebrating) => isCelebrating && id is not null;
+
+	public void Played(string id, DateTimeOffset occurrence)
+	{
+	}
+
 	/// <summary>
 	/// Nothing is shown any more, e.g. the page was left; showing the event again plays again.
 	/// </summary>

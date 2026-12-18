@@ -5,74 +5,70 @@ namespace Awaitick.Core.Tests.Display;
 [TestClass]
 public class CelebrationCueTests
 {
+	private static readonly DateTimeOffset Today = new(2026, 12, 18, 12, 0, 0, TimeSpan.FromHours(1));
+
 	[TestMethod]
-	public void ShowingACelebratingEventPlays()
+	public void ACelebratingEventIsDue()
 	{
 		CelebrationCue cue = new();
 
-		Assert.IsTrue(cue.Show("party", isCelebrating: true));
+		Assert.IsTrue(cue.IsDue("party", Today, isCelebrating: true));
 	}
 
 	[TestMethod]
-	public void ShowingAnEventThatDoesNotCelebratePlaysNothing()
+	public void AnEventThatDoesNotCelebrateIsNeverDue()
 	{
 		CelebrationCue cue = new();
 
-		Assert.IsFalse(cue.Show("coming", isCelebrating: false));
-		Assert.IsFalse(cue.Show("three days ago", isCelebrating: false));
-		Assert.IsFalse(cue.Show(null, isCelebrating: false));
+		Assert.IsFalse(cue.IsDue("coming", Today.AddDays(3), isCelebrating: false));
+		Assert.IsFalse(cue.IsDue("three days ago", Today.AddDays(-3), isCelebrating: false));
+		Assert.IsFalse(cue.IsDue(null, Today, isCelebrating: true));
 	}
 
 	[TestMethod]
-	public void ItPlaysOncePerShowing()
+	public void ItPlaysByItselfOncePerCelebration()
 	{
 		CelebrationCue cue = new();
-		cue.Show("party", isCelebrating: true);
+		cue.Played("party", Today);
 
-		Assert.IsFalse(cue.Show("party", isCelebrating: true));
-		Assert.IsFalse(cue.Update(isCelebrating: true));
-		Assert.IsFalse(cue.Update(isCelebrating: true));
+		// Swiping away and back, another page, a refreshed view model: all ask again.
+		Assert.IsFalse(cue.IsDue("party", Today, isCelebrating: true));
+		Assert.IsFalse(cue.IsDue("party", Today, isCelebrating: true));
 	}
 
 	[TestMethod]
-	public void ReachingZeroWhileShownPlays()
+	public void ReachingZeroWhileShownIsDue()
 	{
 		CelebrationCue cue = new();
-		cue.Show("soon", isCelebrating: false);
 
-		Assert.IsFalse(cue.Update(isCelebrating: false));
-		Assert.IsTrue(cue.Update(isCelebrating: true));
-		Assert.IsFalse(cue.Update(isCelebrating: true));
+		Assert.IsFalse(cue.IsDue("soon", Today, isCelebrating: false));
+		Assert.IsTrue(cue.IsDue("soon", Today, isCelebrating: true));
 	}
 
 	[TestMethod]
-	public void ARepeatingEventThatCelebratesAgainPlaysAgain()
+	public void TheNextCelebrationOfARepeatingEventIsDueAgain()
 	{
 		CelebrationCue cue = new();
-		cue.Show("weekly", isCelebrating: true);
-		cue.Update(isCelebrating: false);
+		cue.Played("weekly", Today);
 
-		Assert.IsTrue(cue.Update(isCelebrating: true));
+		Assert.IsTrue(cue.IsDue("weekly", Today.AddDays(7), isCelebrating: true));
 	}
 
 	[TestMethod]
-	public void AnotherEventAndBackPlaysAgain()
+	public void UntilItHasPlayedItStaysDue()
 	{
 		CelebrationCue cue = new();
-		cue.Show("party", isCelebrating: true);
-		cue.Show("coming", isCelebrating: false);
 
-		Assert.IsTrue(cue.Show("party", isCelebrating: true));
+		Assert.IsTrue(cue.IsDue("party", Today, isCelebrating: true));
+		Assert.IsTrue(cue.IsDue("party", Today, isCelebrating: true));
 	}
 
 	[TestMethod]
-	public void ComingBackToThePagePlaysAgain()
+	public void OtherEventsAreNotAffected()
 	{
 		CelebrationCue cue = new();
-		cue.Show("party", isCelebrating: true);
-		cue.Forget();
+		cue.Played("party", Today);
 
-		Assert.IsFalse(cue.Update(isCelebrating: true));
-		Assert.IsTrue(cue.Show("party", isCelebrating: true));
+		Assert.IsTrue(cue.IsDue("other", Today, isCelebrating: true));
 	}
 }

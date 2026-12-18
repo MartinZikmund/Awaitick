@@ -61,12 +61,14 @@ internal sealed class FakeAppPreferences : IAppPreferences
 /// <summary>
 /// Time only moves when a test says so; timers fire during <see cref="Advance"/>.
 /// </summary>
-internal sealed class ManualTimeProvider : TimeProvider
+internal sealed class ManualTimeProvider(DateTimeOffset? now = null, TimeZoneInfo? timeZone = null) : TimeProvider
 {
 	private readonly List<ManualTimer> _timers = [];
-	private DateTimeOffset _now = new(2026, 12, 17, 12, 0, 0, TimeSpan.Zero);
+	private DateTimeOffset _now = (now ?? new(2026, 12, 17, 12, 0, 0, TimeSpan.Zero)).ToUniversalTime();
 
 	public override DateTimeOffset GetUtcNow() => _now;
+
+	public override TimeZoneInfo LocalTimeZone => timeZone ?? base.LocalTimeZone;
 
 	public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
 	{
