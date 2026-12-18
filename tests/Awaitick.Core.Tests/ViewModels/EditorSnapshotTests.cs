@@ -489,4 +489,29 @@ public class EditorSnapshotTests
 		Assert.IsFalse(harness.ViewModel.HasProLicense);
 		Assert.IsNotNull(harness.ViewModel.Preview);
 	}
+
+	[TestMethod]
+	public async Task GetProShowsTheEditInProgress()
+	{
+		var harness = await EditingAsync(Trip());
+		harness.ViewModel.Name = "Trip, renamed";
+
+		harness.ViewModel.GetProCommand.Execute(null);
+
+		var model = (Awaitick.ViewModels.GetProViewModel.NavigationModel)harness.Navigation.Parameters.Single()!;
+		Assert.AreEqual("Trip, renamed", model.Draft?.Name);
+	}
+
+	[TestMethod]
+	public async Task GetProFromANewEventShowsThatEventNotChristmas()
+	{
+		EditorHarness harness = new(false);
+		await harness.AddAsync();
+		harness.ViewModel.Name = "Fresh";
+
+		harness.ViewModel.GetProCommand.Execute(null);
+
+		var model = (Awaitick.ViewModels.GetProViewModel.NavigationModel)harness.Navigation.Parameters.Single()!;
+		Assert.AreEqual("Fresh", model.Draft?.Name);
+	}
 }

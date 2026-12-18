@@ -39,7 +39,8 @@ public partial class GetProViewModel : PageViewModel, ICanLeave
 	}
 
 	/// <param name="EventId">The event that was showing; null (or one that is gone) means Christmas.</param>
-	public sealed record NavigationModel(string? EventId);
+	/// <param name="Draft">A copy of the event as it is being edited, shown instead of the saved one.</param>
+	public sealed record NavigationModel(string? EventId, EventCountdown? Draft = null);
 
 	/// <summary>
 	/// How long the thank-you stays before going back.

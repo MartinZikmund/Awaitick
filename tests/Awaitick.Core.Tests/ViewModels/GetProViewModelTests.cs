@@ -25,9 +25,9 @@ public class GetProViewModelTests
 
 	public GetProViewModelTests() => _data = new(_birthday);
 
-	private GetProViewModel Create(IDataService? data = null)
+	private GetProViewModel Create(IDataService? data = null, int day = 17)
 	{
-		var time = new DateTime(2026, 12, 17, 12, 0, 0);
+		var time = new DateTime(2026, 12, day, 12, 0, 0);
 		return new(
 			_navigation,
 			_store,
@@ -62,6 +62,42 @@ public class GetProViewModelTests
 
 		Assert.AreEqual("Christmas", viewModel.Preview!.Name);
 		Assert.AreEqual(CountdownLayout.Cards, viewModel.Preview.Layout);
+	}
+
+	[TestMethod]
+	public async Task TheEditInProgressIsThePreviewNotTheSavedEvent()
+	{
+		var viewModel = Create();
+		var draft = _birthday.Copy();
+		draft.Name = "Birthday, edited";
+
+		await viewModel.LoadAsync(new GetProViewModel.NavigationModel("b1", draft));
+
+		Assert.AreEqual("Birthday, edited", viewModel.Preview!.Name);
+	}
+
+	[TestMethod]
+	public async Task AnEditOfANewEventIsThePreviewToo()
+	{
+		var viewModel = Create();
+		var draft = _birthday.Copy();
+		draft.Id = "new";
+		draft.Name = "Not saved yet";
+
+		await viewModel.LoadAsync(new GetProViewModel.NavigationModel("new", draft));
+
+		Assert.AreEqual("Not saved yet", viewModel.Preview!.Name);
+	}
+
+	[TestMethod]
+	public async Task OnChristmasDayThePreviewCountsToNextChristmas()
+	{
+		var viewModel = Create(new InMemoryDataService(), day: 25);
+
+		await viewModel.LoadAsync(Showing(null));
+
+		Assert.AreEqual("Christmas", viewModel.Preview!.Name);
+		Assert.AreEqual(2027, viewModel.Preview.Model.TargetDateTime.Year);
 	}
 
 	[TestMethod]
