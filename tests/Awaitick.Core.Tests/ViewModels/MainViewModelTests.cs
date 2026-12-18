@@ -368,7 +368,7 @@ public class MainViewModelTests
 		_notificationTime.Advance(TimeSpan.FromSeconds(1));
 		viewModel.ViewNavigatedFrom();
 
-		CollectionAssert.AreEqual(new[] { "suppress a", "unsuppress", "suppress b", "unsuppress" }, _notifications.Calls);
+		CollectionAssert.AreEqual(new[] { "unsuppress", "suppress a", "unsuppress", "suppress b", "unsuppress" }, _notifications.Calls);
 	}
 
 	[TestMethod]

@@ -14,7 +14,14 @@ public class ShownEventNotificationsTests
 	private readonly ManualTimeProvider _time = new();
 	private readonly ShownEventNotifications _shown;
 
-	public ShownEventNotificationsTests() => _shown = new(_service, _preferences, _time);
+	public ShownEventNotificationsTests()
+	{
+		_shown = new(_service, _preferences, _time);
+
+		// The first Show clears what an earlier run left silenced; the tests below start after that.
+		_shown.Show(null);
+		_service.Calls.Clear();
+	}
 
 	private static EventCountdown Event(string id) => new() { Id = id, TargetDateTime = new DateTimeOffset(2026, 12, 25, 0, 0, 0, TimeSpan.Zero) };
 
@@ -275,5 +282,30 @@ public class ShownEventNotificationsTests
 		public Task RescheduleAllNotificationsAsync(IEnumerable<EventCountdown> countdowns) => Task.CompletedTask;
 
 		public Task OpenNotificationSettingsAsync() => Task.CompletedTask;
+	}
+
+	[TestMethod]
+	public void TheFirstShowClearsToastsAnEarlierRunLeftSilenced()
+	{
+		RecordingNotificationService service = new();
+		ShownEventNotifications fresh = new(service, _preferences, _time);
+
+		fresh.Show(Event("a"));
+		_time.Advance(_wait);
+
+		CollectionAssert.AreEqual(new[] { "unsuppress", "suppress a" }, service.Calls);
+	}
+
+	[TestMethod]
+	public void LeftoverToastsAreClearedOnlyOnce()
+	{
+		RecordingNotificationService service = new();
+		ShownEventNotifications fresh = new(service, _preferences, _time);
+
+		fresh.Show(Event("a"));
+		fresh.Show(Event("b"));
+		_time.Advance(_wait);
+
+		CollectionAssert.AreEqual(new[] { "unsuppress", "suppress b" }, service.Calls);
 	}
 }
