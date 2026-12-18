@@ -139,11 +139,19 @@ public partial class CountdownsApp : Application, IApplication
 	protected override async void OnLaunched(LaunchActivatedEventArgs args)
 	{
 #if WINDOWS
-		var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
-		if (await RedirectToRunningAppAsync(activation))
+		try
 		{
-			Exit();
-			return;
+			var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
+			if (await RedirectToRunningAppAsync(activation))
+			{
+				Exit();
+				return;
+			}
+		}
+		catch (Exception ex)
+		{
+			// A broken hand-over must not stop a normal start.
+			this.Log().LogError(ex, "Failed to hand the activation to the running app.");
 		}
 
 		AppInstance.GetCurrent().Activated += OnRedirected;

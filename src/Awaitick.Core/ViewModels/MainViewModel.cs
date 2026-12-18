@@ -333,14 +333,26 @@ public partial class MainViewModel : PageViewModel
 	{
 		if (!_isShown)
 		{
-			// Back on the home page, loading picks the event up.
-			_navigationService.Navigate<MainViewModel>();
+			_ = ReturnHomeAsync();
 			return;
 		}
 
 		if (IsLoaded && _deepLinkService.ConsumePendingNavigation() is { } id && Show(id))
 		{
 			Home.ShowEventOnly();
+		}
+	}
+
+	// Back on the home page, loading picks the event up. If the page being left stays, the id stays pending.
+	private async Task ReturnHomeAsync()
+	{
+		try
+		{
+			await _navigationService.ReturnToAsync<MainViewModel>();
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to go back to the home page for a notification.");
 		}
 	}
 

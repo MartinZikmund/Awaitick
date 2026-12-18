@@ -1,4 +1,4 @@
-﻿using Awaitick.Core.Models;
+using Awaitick.Core.Models;
 using Awaitick.Core.Models.Display;
 using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services.Data;
@@ -95,8 +95,8 @@ public partial class GetProViewModel : PageViewModel, ICanLeave
 		}
 	}
 
-	// Temporary stand-in; the test comes first.
-	public Task<bool> CanLeaveAsync() => Task.FromResult(true);
+	// A purchase in progress keeps the page.
+	public Task<bool> CanLeaveAsync() => Task.FromResult(!_isBuying);
 
 	/// <summary>
 	/// The next Pro layout, until one has been chosen by hand.
