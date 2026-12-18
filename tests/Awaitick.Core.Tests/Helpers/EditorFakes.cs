@@ -130,6 +130,8 @@ internal sealed class SavingCountdownsDataService(InMemoryDataService data) : IC
 
 	public async Task AddCountdownAsync(EventCountdown eventCountdown)
 	{
+		// The real one hands out the id of a new event.
+		eventCountdown.Id ??= Guid.NewGuid().ToString();
 		Saved.Add(eventCountdown);
 		await data.AddCountdownAsync(eventCountdown);
 	}
