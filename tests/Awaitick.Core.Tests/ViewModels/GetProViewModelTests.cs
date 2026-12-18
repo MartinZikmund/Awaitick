@@ -13,7 +13,7 @@ public class GetProViewModelTests
 {
 	private readonly RecordingNavigationService _navigation = new();
 	private readonly FakeStore _store = new();
-	private readonly InMemoryDataService _data;
+	private InMemoryDataService _data;
 	private readonly EventCountdown _birthday = new()
 	{
 		Id = "b1",
@@ -220,6 +220,91 @@ public class GetProViewModelTests
 		Assert.AreEqual(CountdownLayout.Sleeps, viewModel.Preview!.Layout);
 	}
 
+	[TestMethod]
+	public async Task GoingBackWhileThePurchaseRunsDoesNothing()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		TaskCompletionSource<bool> purchase = new();
+		_store.Purchase = purchase.Task;
+
+		var buying = viewModel.GetProCommand.ExecuteAsync(null);
+		viewModel.GoBackCommand.Execute(null);
+
+		Assert.AreEqual(0, _navigation.GoBacks);
+
+		purchase.SetResult(false);
+		await buying;
+		viewModel.GoBackCommand.Execute(null);
+
+		Assert.AreEqual(1, _navigation.GoBacks);
+	}
+
+	[TestMethod]
+	public async Task GoingBackDuringTheThankYouGoesBackOnlyOnce()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		_store.Buys = true;
+		TaskCompletionSource thankYou = new();
+		TaskCompletionSource waiting = new();
+		viewModel.Wait = _ =>
+		{
+			waiting.SetResult();
+			return thankYou.Task;
+		};
+
+		var buying = viewModel.GetProCommand.ExecuteAsync(null);
+		await waiting.Task;
+		viewModel.GoBackCommand.Execute(null);
+		thankYou.SetResult();
+		await buying;
+
+		Assert.AreEqual(1, _navigation.GoBacks);
+	}
+
+	[TestMethod]
+	public async Task AFinishedEventIsNotThePreview()
+	{
+		_data = new(new EventCountdown { Id = "old", Name = "Old", CelebrationMessage = "Yay", TargetDateTime = DateTimeOffset.Now.AddDays(-3) });
+		var viewModel = Create();
+
+		await viewModel.LoadAsync(Showing("old"));
+
+		Assert.AreEqual("Christmas", viewModel.Preview!.Name);
+	}
+
+	[TestMethod]
+	public async Task ARepeatingEventIsNeverFinished()
+	{
+		var start = DateTimeOffset.Now.AddDays(-3);
+		_data = new(new EventCountdown
+		{
+			Id = "weekly",
+			Name = "Game night",
+			CelebrationMessage = "Yay",
+			TargetDateTime = start,
+			SeriesStart = start,
+			Recurrence = new() { Frequency = Awaitick.Core.Models.Recurrence.RecurrenceFrequency.Weekly },
+		});
+		var viewModel = Create();
+
+		await viewModel.LoadAsync(Showing("weekly"));
+
+		Assert.AreEqual("Game night", viewModel.Preview!.Name);
+	}
+
+	[TestMethod]
+	public async Task AStoreErrorStillLeavesThePreview()
+	{
+		var viewModel = Create();
+		_store.ProCheck = Task.FromException<bool>(new InvalidOperationException("Store on fire."));
+
+		await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => viewModel.LoadAsync(Showing("b1")));
+
+		Assert.AreEqual("Birthday", viewModel.Preview!.Name);
+	}
+
 	private sealed class FakeStore : IStoreService
 	{
 		public Task<string?> Price { get; set; } = Task.FromResult<string?>(null);
@@ -230,9 +315,11 @@ public class GetProViewModelTests
 
 		public Task<bool>? Purchase { get; set; }
 
+		public Task<bool>? ProCheck { get; set; }
+
 		public Task<string?> GetPriceAsync() => Price;
 
-		public Task<bool> HasProAsync() => Task.FromResult(HasProNow);
+		public Task<bool> HasProAsync() => ProCheck ?? Task.FromResult(HasProNow);
 
 		public Task<bool> TryPurchaseProAsync() => Purchase ?? Task.FromResult(Buys);
 	}
