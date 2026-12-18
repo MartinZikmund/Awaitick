@@ -538,4 +538,16 @@ public class EditorSnapshotTests
 		Assert.IsNull(harness.ViewModel.OpenPanel);
 		Assert.IsFalse(harness.ViewModel.TryHandleBack());
 	}
+
+	[TestMethod]
+	public async Task BuiltInPhotosAreNamedByTheirPlaceForScreenReaders()
+	{
+		EditorHarness harness = new(new ThreeDefaultBackgrounds());
+
+		await harness.AddAsync();
+
+		CollectionAssert.AreEqual(
+			new[] { "Photo 1 of 3", "Photo 2 of 3", "Photo 3 of 3" },
+			harness.ViewModel.DefaultBackgrounds.Select(b => b.Name).ToArray());
+	}
 }

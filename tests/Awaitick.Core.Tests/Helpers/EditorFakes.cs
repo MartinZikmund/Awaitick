@@ -26,7 +26,15 @@ internal sealed class EditorHarness
 	{
 	}
 
-	public EditorHarness(DateTimeOffset now, bool hasPro = true, params EventCountdown[] countdowns)
+	public EditorHarness(DateTimeOffset now, bool hasPro = true, params EventCountdown[] countdowns) : this(now, hasPro, new NoDefaultBackgrounds(), countdowns)
+	{
+	}
+
+	public EditorHarness(IDefaultBackgrounds backgrounds) : this(Now, true, backgrounds)
+	{
+	}
+
+	private EditorHarness(DateTimeOffset now, bool hasPro, IDefaultBackgrounds backgrounds, params EventCountdown[] countdowns)
 	{
 		Store = new SwitchableStoreService { HasPro = hasPro };
 		Data = new InMemoryDataService(countdowns);
@@ -43,7 +51,7 @@ internal sealed class EditorHarness
 			Store,
 			localizer,
 			Navigation,
-			new NoDefaultBackgrounds(),
+			backgrounds,
 			new NoXamlRoot(),
 			new GrantingPermissionService(),
 			new FakeAppPreferences(),
@@ -162,6 +170,11 @@ internal sealed class NoImagePicker : IImagePickerService
 internal sealed class NoDefaultBackgrounds : IDefaultBackgrounds
 {
 	public Task<DefaultBackground[]> GetDefaultBackgroundsAsync() => Task.FromResult(Array.Empty<DefaultBackground>());
+}
+
+internal sealed class ThreeDefaultBackgrounds : IDefaultBackgrounds
+{
+	public Task<DefaultBackground[]> GetDefaultBackgroundsAsync() => Task.FromResult(new[] { new DefaultBackground("Beach"), new DefaultBackground("Snow"), new DefaultBackground("Forest") });
 }
 
 internal sealed class NoXamlRoot : IXamlRootProvider

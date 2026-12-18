@@ -21,4 +21,9 @@ public class DefaultBackground
 	public Uri BackgroundUri { get; }
 
 	public Uri ThumbnailUri { get; }
+
+	/// <summary>
+	/// What a screen reader says, such as "Photo 3 of 12".
+	/// </summary>
+	public string? Name { get; set; }
 }
