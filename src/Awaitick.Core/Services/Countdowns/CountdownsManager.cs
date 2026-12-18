@@ -1,8 +1,9 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Awaitick.Core.Configuration;
 using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
 using Awaitick.Core.Services.Data;
+using Awaitick.Core.Services.Display;
 using Awaitick.Core.Services.EventCountdownManager;
 using Awaitick.Core.Services.Recurrence;
 using Awaitick.Core.ViewModels;
@@ -101,7 +102,8 @@ public class CountdownsManager : ICountdownsManager
 	public async Task DuplicateAsync(CountdownViewModel countdown)
 	{
 		// Respect the free-tier limit, consistent with adding a new countdown.
-		if (!await _storeService.HasProOrNotAsync())
+		var hasPro = await _storeService.HasProOrNotAsync();
+		if (!hasPro)
 		{
 			var existing = await _dataService.GetCountdownsAsync();
 			if (existing.Count >= FreeTierLimits.MaxCountdowns)
@@ -120,11 +122,11 @@ public class CountdownsManager : ICountdownsManager
 			TextTheme = source.TextTheme,
 			BackgroundImageOpacity = source.BackgroundImageOpacity,
 			BackgroundImageVerticalPosition = source.BackgroundImageVerticalPosition,
-			Recurrence = source.Recurrence,
-			SeriesStart = source.SeriesStart,
+			Recurrence = hasPro ? source.Recurrence : null,
+			SeriesStart = hasPro ? source.SeriesStart : null,
 			CelebrationMinutes = source.CelebrationMinutes,
 			CelebrationMessage = source.CelebrationMessage,
-			LayoutKey = source.LayoutKey,
+			LayoutKey = LayoutAccess.KeyToSave(source.LayoutKey, null, hasPro),
 			FontKey = source.FontKey,
 			MovementKey = source.MovementKey,
 			EffectKey = source.EffectKey,
