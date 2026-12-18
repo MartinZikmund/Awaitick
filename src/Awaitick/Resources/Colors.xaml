@@ -47,6 +47,10 @@
                 <GradientStop Offset="1" Color="#59000000" />
             </LinearGradientBrush>
             <SolidColorBrush x:Key="BannerShadeBrush" Color="#8C000000" />
+            <SolidColorBrush x:Key="SketchPhotoBrush" Color="#FF1A1D24" />
+            <SolidColorBrush x:Key="SketchVeilBrush" Color="#AA000000" />
+            <SolidColorBrush x:Key="SketchVeilBorderBrush" Color="#66FFFFFF" />
+            <SolidColorBrush x:Key="SketchForegroundBrush" Color="White" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <Color x:Key="PageBackgroundSolidColor">#F3F3F3</Color>
@@ -93,6 +97,10 @@
                 <GradientStop Offset="1" Color="#59000000" />
             </LinearGradientBrush>
             <SolidColorBrush x:Key="BannerShadeBrush" Color="#8C000000" />
+            <SolidColorBrush x:Key="SketchPhotoBrush" Color="#FF1A1D24" />
+            <SolidColorBrush x:Key="SketchVeilBrush" Color="#AA000000" />
+            <SolidColorBrush x:Key="SketchVeilBorderBrush" Color="#66FFFFFF" />
+            <SolidColorBrush x:Key="SketchForegroundBrush" Color="White" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
             <StaticResource x:Key="PageBackgroundSolidColor" ResourceKey="SystemColorWindowColor" />
@@ -122,6 +130,10 @@
             <SolidColorBrush x:Key="OwnEventForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
             <SolidColorBrush x:Key="OwnEventScrimBrush" Color="{ThemeResource SystemColorHighlightColor}" />
             <SolidColorBrush x:Key="BannerShadeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SketchPhotoBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SketchVeilBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SketchVeilBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SketchForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

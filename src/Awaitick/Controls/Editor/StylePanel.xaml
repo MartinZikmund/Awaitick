@@ -10,7 +10,7 @@
     <local:EditorPanelBase.Resources>
         <!--  The small drawings sit on the event's own photo, darkened a little, so they read like the real thing.  -->
         <Style x:Key="SketchTextStyle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Foreground" Value="{ThemeResource SketchForegroundBrush}" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="LineHeight" Value="1" />
             <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
@@ -18,20 +18,20 @@
         <Style x:Key="LayoutThumbStyle" TargetType="Grid">
             <Setter Property="Height" Value="52" />
             <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Background" Value="#FF1A1D24" />
+            <Setter Property="Background" Value="{ThemeResource SketchPhotoBrush}" />
         </Style>
         <Style x:Key="SketchCardStyle" TargetType="Border">
             <Setter Property="Width" Value="13" />
             <Setter Property="Height" Value="19" />
-            <Setter Property="Background" Value="#AA000000" />
-            <Setter Property="BorderBrush" Value="#66FFFFFF" />
+            <Setter Property="Background" Value="{ThemeResource SketchVeilBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource SketchVeilBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="3" />
         </Style>
         <Style x:Key="SketchRingStyle" TargetType="Ellipse">
             <Setter Property="Width" Value="15" />
             <Setter Property="Height" Value="15" />
-            <Setter Property="Stroke" Value="White" />
+            <Setter Property="Stroke" Value="{ThemeResource SketchForegroundBrush}" />
             <Setter Property="StrokeThickness" Value="2.5" />
         </Style>
         <Style x:Key="ProBadgeStyle" TargetType="Border">
@@ -219,7 +219,7 @@
                             Padding="6,3"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Bottom"
-                            Background="#AA000000"
+                            Background="{ThemeResource SketchVeilBrush}"
                             CornerRadius="8">
                             <TextBlock
                                 FontSize="10"
