@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using Awaitick.Core.Models.Presets;
 using Awaitick.Services.Localization;
 using Awaitick.Services.Navigation;

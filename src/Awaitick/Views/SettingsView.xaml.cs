@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Awaitick.Controls.Editor;
 using Awaitick.Core.ViewModels;
 using Microsoft.UI.Xaml.Input;

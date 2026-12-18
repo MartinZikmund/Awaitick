@@ -69,7 +69,7 @@ public abstract class EventPreset
 	internal EventCountdown CreateCore(string name, string celebrationMessage, bool repeating = false, DateTimeOffset? now = null)
 	{
 		var repeats = repeating && CanRepeat;
-		var targetDate = ToLocalWallClock(GetTargetDate(now ?? DateTimeOffset.Now));
+		var targetDate = ToLocalWallClock(NextDate(now ?? DateTimeOffset.Now));
 
 		EventCountdown countdown = new()
 		{
