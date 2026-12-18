@@ -1,3 +1,5 @@
+using Awaitick.Controls;
+using Awaitick.Services.Dialogs;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Awaitick.Core.Configuration;
 using Awaitick.Core.Infrastructure;
@@ -272,6 +274,7 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddScoped<IDialogService, DialogService>();
 
 		services.AddScoped<ISystemSharingService, SystemSharingService>();
+		services.AddSingleton<IProHintPreview, ProHintPreview>();
 		services.AddScoped<ICountdownsManager, CountdownsManager>();
 		services.AddSingleton<ICountdownsDataService, CountdownsDataService>();
 		services.AddSingleton(TimeProvider.System);

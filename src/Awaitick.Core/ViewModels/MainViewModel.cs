@@ -455,7 +455,7 @@ public partial class MainViewModel : PageViewModel
 	{
 		if (!HasProLicense && Events.Count >= FreeTierLimits.MaxCountdowns)
 		{
-			_navigationService.Navigate<GetProViewModel>();
+			_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(Current?.Id));
 			return false;
 		}
 
@@ -466,7 +466,7 @@ public partial class MainViewModel : PageViewModel
 	private void GoToAllEvents() => _navigationService.Navigate<AllEventsViewModel>();
 
 	[RelayCommand]
-	private void GoToGetPro() => _navigationService.Navigate<GetProViewModel>();
+	private void GoToGetPro() => _navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(Current?.Id));
 
 	[RelayCommand]
 	private void GoToSettings() => _navigationService.Navigate<SettingsViewModel>();

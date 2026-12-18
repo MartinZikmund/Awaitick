@@ -1,0 +1,239 @@
+using Awaitick.Core.Models;
+using Awaitick.Core.Models.Display;
+using Awaitick.Core.Services.Data;
+using Awaitick.Core.Tests.Helpers;
+using Awaitick.Core.ViewModels;
+using Awaitick.Services.Store;
+using Awaitick.ViewModels;
+
+namespace Awaitick.Core.Tests.ViewModels;
+
+[TestClass]
+public class GetProViewModelTests
+{
+	private readonly RecordingNavigationService _navigation = new();
+	private readonly FakeStore _store = new();
+	private readonly InMemoryDataService _data;
+	private readonly EventCountdown _birthday = new()
+	{
+		Id = "b1",
+		Name = "Birthday",
+		CelebrationMessage = "Yay",
+		TargetDateTime = DateTimeOffset.Now.AddDays(20),
+		LayoutKey = nameof(CountdownLayout.Classic),
+	};
+
+	public GetProViewModelTests() => _data = new(_birthday);
+
+	private GetProViewModel Create(IDataService? data = null)
+	{
+		var time = new DateTime(2026, 12, 17, 12, 0, 0);
+		return new(
+			_navigation,
+			_store,
+			data ?? _data,
+			new ReswStringLocalizer("en-US"),
+			new FixedTimeProvider(new DateTimeOffset(time, TimeZoneInfo.Local.GetUtcOffset(time)), TimeZoneInfo.Local))
+		{
+			ThankYouTime = TimeSpan.Zero,
+		};
+	}
+
+	private static GetProViewModel.NavigationModel Showing(string? id) => new(id);
+
+	[TestMethod]
+	public async Task ThePreviewIsTheEventThatWasShowing()
+	{
+		var viewModel = Create();
+
+		await viewModel.LoadAsync(Showing("b1"));
+
+		Assert.AreEqual("b1", viewModel.Preview!.Id);
+		Assert.AreEqual("Birthday", viewModel.Preview.Name);
+		Assert.AreEqual(CountdownLayout.Cards, viewModel.Preview.Layout);
+	}
+
+	[TestMethod]
+	public async Task WithNoEventsThePreviewIsChristmas()
+	{
+		var viewModel = Create(new InMemoryDataService());
+
+		await viewModel.LoadAsync(Showing(null));
+
+		Assert.AreEqual("Christmas", viewModel.Preview!.Name);
+		Assert.AreEqual(CountdownLayout.Cards, viewModel.Preview.Layout);
+	}
+
+	[TestMethod]
+	public async Task AnEventThatIsGoneMeansChristmasToo()
+	{
+		var viewModel = Create();
+
+		await viewModel.LoadAsync(Showing("gone"));
+
+		Assert.AreEqual("Christmas", viewModel.Preview!.Name);
+	}
+
+	[TestMethod]
+	public async Task LayoutsTakeTurnsUntilOneIsChosen()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		var seen = new List<CountdownLayout> { viewModel.PreviewLayout };
+
+		for (var i = 0; i < 3; i++)
+		{
+			viewModel.AdvancePreview();
+			seen.Add(viewModel.PreviewLayout);
+		}
+
+		CollectionAssert.AreEqual(new[] { CountdownLayout.Cards, CountdownLayout.Rings, CountdownLayout.Sleeps, CountdownLayout.Cards }, seen);
+		Assert.AreEqual(CountdownLayout.Cards, viewModel.Preview!.Layout);
+
+		viewModel.SelectPreviewCommand.Execute(CountdownLayout.Rings);
+		viewModel.AdvancePreview();
+
+		Assert.AreEqual(CountdownLayout.Rings, viewModel.PreviewLayout);
+		Assert.AreEqual(CountdownLayout.Rings, viewModel.Preview.Layout);
+	}
+
+	[TestMethod]
+	public async Task TheButtonNamesThePriceOnceKnown()
+	{
+		var viewModel = Create();
+		var price = new TaskCompletionSource<string?>();
+		_store.Price = price.Task;
+
+		var loading = viewModel.LoadAsync(Showing("b1"));
+		Assert.AreEqual("Get Pro", viewModel.BuyText);
+
+		price.SetResult("$0.99");
+		await loading;
+
+		Assert.AreEqual("Get Pro for $0.99", viewModel.BuyText);
+	}
+
+	[TestMethod]
+	public async Task BuyingSaysThankYouThenGoesBack()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		_store.Buys = true;
+		TaskCompletionSource thankYou = new();
+		TaskCompletionSource waiting = new();
+		viewModel.Wait = _ =>
+		{
+			waiting.SetResult();
+			return thankYou.Task;
+		};
+
+		var buying = viewModel.GetProCommand.ExecuteAsync(null);
+		await waiting.Task;
+
+		Assert.IsTrue(viewModel.JustBought);
+		Assert.IsTrue(viewModel.HasPro);
+		Assert.AreEqual("Thank you! Awaitick Pro is yours.", viewModel.ThankYouText);
+		Assert.AreEqual(0, _navigation.GoBacks);
+
+		thankYou.SetResult();
+		await buying;
+
+		Assert.AreEqual(1, _navigation.GoBacks);
+	}
+
+	[TestMethod]
+	public async Task TheButtonIsOffWhileThePurchaseRuns()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		TaskCompletionSource<bool> purchase = new();
+		_store.Purchase = purchase.Task;
+
+		var buying = viewModel.GetProCommand.ExecuteAsync(null);
+
+		Assert.IsFalse(viewModel.GetProCommand.CanExecute(null));
+
+		purchase.SetResult(false);
+		await buying;
+
+		Assert.IsTrue(viewModel.GetProCommand.CanExecute(null));
+	}
+
+	[TestMethod]
+	public async Task ACancelledPurchaseStaysOnThePage()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		_store.Buys = false;
+
+		await viewModel.GetProCommand.ExecuteAsync(null);
+
+		Assert.AreEqual(0, _navigation.GoBacks);
+		Assert.IsFalse(viewModel.HasPro);
+		Assert.IsFalse(viewModel.JustBought);
+		Assert.IsTrue(viewModel.GetProCommand.CanExecute(null));
+	}
+
+	[TestMethod]
+	public async Task AFailedPurchaseStaysOnThePageToo()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		_store.Purchase = Task.FromException<bool>(new InvalidOperationException("Store on fire."));
+
+		await viewModel.GetProCommand.ExecuteAsync(null);
+
+		Assert.AreEqual(0, _navigation.GoBacks);
+		Assert.IsFalse(viewModel.HasPro);
+		Assert.IsTrue(viewModel.GetProCommand.CanExecute(null));
+	}
+
+	[TestMethod]
+	public async Task WithProThereIsNoButton()
+	{
+		_store.HasProNow = true;
+		var viewModel = Create();
+
+		await viewModel.LoadAsync(Showing("b1"));
+
+		Assert.IsTrue(viewModel.HasPro);
+		Assert.IsFalse(viewModel.JustBought);
+		Assert.IsFalse(viewModel.ShowsBuyButton);
+		Assert.AreEqual("You have Awaitick Pro. Thank you!", viewModel.ThankYouText);
+
+		viewModel.AdvancePreview();
+
+		Assert.AreEqual(CountdownLayout.Rings, viewModel.PreviewLayout);
+	}
+
+	[TestMethod]
+	public async Task ThePreviewNeverChangesTheSavedEvent()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+
+		viewModel.AdvancePreview();
+		viewModel.SelectPreviewCommand.Execute(CountdownLayout.Sleeps);
+
+		var saved = await _data.GetCountdownAsync("b1");
+		Assert.AreEqual(CountdownLayout.Classic, saved!.Layout);
+		Assert.AreEqual(CountdownLayout.Sleeps, viewModel.Preview!.Layout);
+	}
+
+	private sealed class FakeStore : IStoreService
+	{
+		public Task<string?> Price { get; set; } = Task.FromResult<string?>(null);
+
+		public bool HasProNow { get; set; }
+
+		public bool Buys { get; set; }
+
+		public Task<bool>? Purchase { get; set; }
+
+		public Task<string?> GetPriceAsync() => Price;
+
+		public Task<bool> HasProAsync() => Task.FromResult(HasProNow);
+
+		public Task<bool> TryPurchaseProAsync() => Purchase ?? Task.FromResult(Buys);
+	}
+}

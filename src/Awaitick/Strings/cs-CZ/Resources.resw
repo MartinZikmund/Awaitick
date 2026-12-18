@@ -363,9 +363,6 @@
   <data name="FluentAwaitickPro" xml:space="preserve">
     <value>Awaitick Pro</value>
   </data>
-  <data name="LearnMore" xml:space="preserve">
-    <value>Více informací</value>
-  </data>
   <data name="PickColor" xml:space="preserve">
     <value>Vyberte barvu</value>
   </data>
@@ -570,35 +567,17 @@
   <data name="MultipleAwaitickesDescription" xml:space="preserve">
     <value>Vytvářejte a spravujte více než jeden odpočet.</value>
   </data>
-  <data name="NoAds" xml:space="preserve">
-    <value>Bez reklam</value>
-  </data>
-  <data name="NoAdsDescription" xml:space="preserve">
-    <value>Užívejte si aplikaci bez reklam.</value>
-  </data>
   <data name="EndlessCustomization" xml:space="preserve">
     <value>Nekonečné přizpůsobení</value>
   </data>
   <data name="EndlessCustomizationDescription" xml:space="preserve">
     <value>Přizpůsobte své odpočty díky více možnostem.</value>
   </data>
-  <data name="FutureProFeatures" xml:space="preserve">
-    <value>Další Pro funkce už brzy</value>
-  </data>
   <data name="InAppPriceOnly" xml:space="preserve">
     <value>Jenom</value>
   </data>
-  <data name="GetProNow" xml:space="preserve">
-    <value>Získat Pro nyní</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Otevřít</value>
-  </data>
-  <data name="SupportDevelopment" xml:space="preserve">
-    <value>Podpořte vývoj</value>
-  </data>
-  <data name="SupportDevelopmentDescription" xml:space="preserve">
-    <value>Pomozte podpořit průběžný vývoj aplikace.</value>
   </data>
   <data name="TextColor" xml:space="preserve">
     <value>Barva textu</value>
@@ -627,47 +606,11 @@
   <data name="FullScreen" xml:space="preserve">
     <value>Celá obrazovka</value>
   </data>
-  <data name="WhyGoPro" xml:space="preserve">
-    <value>Proč přejít na Pro?</value>
-  </data>
   <data name="OneTimePurchaseForever" xml:space="preserve">
     <value>Jednorázový nákup. Navždy vaše.</value>
   </data>
-  <data name="UnlimitedCountdowns" xml:space="preserve">
-    <value>Neomezené odpočty</value>
-  </data>
-  <data name="UnlimitedCountdownsDescription" xml:space="preserve">
-    <value>Sledujte každý důležitý okamžik</value>
-  </data>
-  <data name="UnlimitedCountdownsFree" xml:space="preserve">
-    <value>max 3</value>
-  </data>
-  <data name="UnlimitedCountdownsPro" xml:space="preserve">
-    <value>∞</value>
-  </data>
-  <data name="NoAdsFree" xml:space="preserve">
-    <value>Reklamy</value>
-  </data>
-  <data name="NoAdsPro" xml:space="preserve">
-    <value>Žádné</value>
-  </data>
-  <data name="FullCustomization" xml:space="preserve">
-    <value>Plné přizpůsobení</value>
-  </data>
-  <data name="FullCustomizationDescription" xml:space="preserve">
-    <value>Vlastní pozadí a další</value>
-  </data>
-  <data name="SupportDevelopmentProDescription" xml:space="preserve">
-    <value>Pomozte formovat budoucí aktualizace</value>
-  </data>
-  <data name="FutureProFeaturesDescription" xml:space="preserve">
-    <value>Přístup k novým funkcím jako první</value>
-  </data>
   <data name="OneTimePurchase" xml:space="preserve">
     <value>Jednorázový nákup</value>
-  </data>
-  <data name="Free" xml:space="preserve">
-    <value>Zdarma</value>
   </data>
   <data name="Pro" xml:space="preserve">
     <value>Pro</value>
@@ -1589,5 +1532,50 @@
   </data>
   <data name="Onboarding_Picked" xml:space="preserve">
     <value>vybráno</value>
+  </data>
+  <data name="GetPro_Headline" xml:space="preserve">
+    <value>Víc místa pro dobré věci</value>
+  </data>
+  <data name="GetPro_Reason_Events" xml:space="preserve">
+    <value>Tolik událostí, kolik chcete</value>
+  </data>
+  <data name="GetPro_Reason_Events_Text" xml:space="preserve">
+    <value>Zdarma se vejdou 3</value>
+  </data>
+  <data name="GetPro_Reason_Repeat" xml:space="preserve">
+    <value>Opakující se události</value>
+  </data>
+  <data name="GetPro_Reason_Repeat_Text" xml:space="preserve">
+    <value>Narozeniny, Vánoce, každý pátek, dokonce i Velikonoce</value>
+  </data>
+  <data name="GetPro_Reason_Layouts" xml:space="preserve">
+    <value>Všech šest rozložení</value>
+  </data>
+  <data name="GetPro_Reason_Layouts_Text" xml:space="preserve">
+    <value>Přidají se Kartičky, Kroužky a Spaní</value>
+  </data>
+  <data name="GetPro_Reason_Photos" xml:space="preserve">
+    <value>Vaše vlastní fotky</value>
+  </data>
+  <data name="GetPro_Reason_Photos_Text" xml:space="preserve">
+    <value>Dejte za čísla své blízké a svá místa</value>
+  </data>
+  <data name="GetPro_TryLayout" xml:space="preserve">
+    <value>Vyzkoušejte rozložení Pro u události {0}</value>
+  </data>
+  <data name="GetPro_ForPrice" xml:space="preserve">
+    <value>Získat Pro za {0}</value>
+  </data>
+  <data name="GetPro_ThankYou" xml:space="preserve">
+    <value>Děkujeme! Awaitick Pro je váš.</value>
+  </data>
+  <data name="GetPro_AlreadyPro" xml:space="preserve">
+    <value>Máte Awaitick Pro. Děkujeme!</value>
+  </data>
+  <data name="ProHint_See" xml:space="preserve">
+    <value>Zobrazit Awaitick Pro</value>
+  </data>
+  <data name="ProHint_NotNow" xml:space="preserve">
+    <value>Teď ne</value>
   </data>
 </root>

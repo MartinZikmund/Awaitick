@@ -363,9 +363,6 @@
   <data name="FluentAwaitickPro" xml:space="preserve">
     <value>Awaitick Pro</value>
   </data>
-  <data name="LearnMore" xml:space="preserve">
-    <value>Learn more</value>
-  </data>
   <data name="PickColor" xml:space="preserve">
     <value>Pick a color</value>
   </data>
@@ -570,35 +567,17 @@
   <data name="MultipleAwaitickesDescription" xml:space="preserve">
     <value>Create and manage more than one countdown.</value>
   </data>
-  <data name="NoAds" xml:space="preserve">
-    <value>No ads</value>
-  </data>
-  <data name="NoAdsDescription" xml:space="preserve">
-    <value>Enjoy an ad-free experience.</value>
-  </data>
   <data name="EndlessCustomization" xml:space="preserve">
     <value>Endless customization</value>
   </data>
   <data name="EndlessCustomizationDescription" xml:space="preserve">
     <value>Customize your countdowns with more options.</value>
   </data>
-  <data name="FutureProFeatures" xml:space="preserve">
-    <value>More Pro features are coming soon</value>
-  </data>
   <data name="InAppPriceOnly" xml:space="preserve">
     <value>Only</value>
   </data>
-  <data name="GetProNow" xml:space="preserve">
-    <value>Get Pro now</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Open</value>
-  </data>
-  <data name="SupportDevelopment" xml:space="preserve">
-    <value>Support development</value>
-  </data>
-  <data name="SupportDevelopmentDescription" xml:space="preserve">
-    <value>Help support ongoing development of the app.</value>
   </data>
   <data name="TextColor" xml:space="preserve">
     <value>Text color</value>
@@ -627,47 +606,11 @@
   <data name="FullScreen" xml:space="preserve">
     <value>Full screen</value>
   </data>
-  <data name="WhyGoPro" xml:space="preserve">
-    <value>Why go Pro?</value>
-  </data>
   <data name="OneTimePurchaseForever" xml:space="preserve">
     <value>One-time purchase. Yours forever.</value>
   </data>
-  <data name="UnlimitedCountdowns" xml:space="preserve">
-    <value>Unlimited countdowns</value>
-  </data>
-  <data name="UnlimitedCountdownsDescription" xml:space="preserve">
-    <value>Track every moment that matters</value>
-  </data>
-  <data name="UnlimitedCountdownsFree" xml:space="preserve">
-    <value>3 max</value>
-  </data>
-  <data name="UnlimitedCountdownsPro" xml:space="preserve">
-    <value>∞</value>
-  </data>
-  <data name="NoAdsFree" xml:space="preserve">
-    <value>Ads</value>
-  </data>
-  <data name="NoAdsPro" xml:space="preserve">
-    <value>None</value>
-  </data>
-  <data name="FullCustomization" xml:space="preserve">
-    <value>Full customization</value>
-  </data>
-  <data name="FullCustomizationDescription" xml:space="preserve">
-    <value>Custom backgrounds and more</value>
-  </data>
-  <data name="SupportDevelopmentProDescription" xml:space="preserve">
-    <value>Help shape future updates</value>
-  </data>
-  <data name="FutureProFeaturesDescription" xml:space="preserve">
-    <value>First access to new capabilities</value>
-  </data>
   <data name="OneTimePurchase" xml:space="preserve">
     <value>One-time purchase</value>
-  </data>
-  <data name="Free" xml:space="preserve">
-    <value>Free</value>
   </data>
   <data name="Pro" xml:space="preserve">
     <value>Pro</value>
@@ -1589,5 +1532,50 @@
   </data>
   <data name="Onboarding_Picked" xml:space="preserve">
     <value>picked</value>
+  </data>
+  <data name="GetPro_Headline" xml:space="preserve">
+    <value>More room for good things</value>
+  </data>
+  <data name="GetPro_Reason_Events" xml:space="preserve">
+    <value>As many events as you like</value>
+  </data>
+  <data name="GetPro_Reason_Events_Text" xml:space="preserve">
+    <value>Free has room for 3</value>
+  </data>
+  <data name="GetPro_Reason_Repeat" xml:space="preserve">
+    <value>Events that repeat</value>
+  </data>
+  <data name="GetPro_Reason_Repeat_Text" xml:space="preserve">
+    <value>Birthdays, Christmas, every Friday, even Easter</value>
+  </data>
+  <data name="GetPro_Reason_Layouts" xml:space="preserve">
+    <value>All six layouts</value>
+  </data>
+  <data name="GetPro_Reason_Layouts_Text" xml:space="preserve">
+    <value>Cards, Rings and Sleeps join in</value>
+  </data>
+  <data name="GetPro_Reason_Photos" xml:space="preserve">
+    <value>Your own photos</value>
+  </data>
+  <data name="GetPro_Reason_Photos_Text" xml:space="preserve">
+    <value>Put your people and places behind the numbers</value>
+  </data>
+  <data name="GetPro_TryLayout" xml:space="preserve">
+    <value>Try a Pro layout on {0}</value>
+  </data>
+  <data name="GetPro_ForPrice" xml:space="preserve">
+    <value>Get Pro for {0}</value>
+  </data>
+  <data name="GetPro_ThankYou" xml:space="preserve">
+    <value>Thank you! Awaitick Pro is yours.</value>
+  </data>
+  <data name="GetPro_AlreadyPro" xml:space="preserve">
+    <value>You have Awaitick Pro. Thank you!</value>
+  </data>
+  <data name="ProHint_See" xml:space="preserve">
+    <value>See Awaitick Pro</value>
+  </data>
+  <data name="ProHint_NotNow" xml:space="preserve">
+    <value>Not now</value>
   </data>
 </root>

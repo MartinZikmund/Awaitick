@@ -205,7 +205,7 @@ public partial class SettingsViewModel : PageViewModel
 	private Task SendFeedbackAsync() => _mailService.ComposeMailAsync("Feedback", "awaitickapp@sphereline.com");
 
 	[RelayCommand]
-	private void GoToGetPro() => NavigationService.Navigate<GetProViewModel>();
+	private void GoToGetPro() => NavigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_home.Current?.Id));
 
 	[RelayCommand]
 	private void GoToCredits() => NavigationService.Navigate<CreditsViewModel>();

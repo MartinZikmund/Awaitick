@@ -106,7 +106,7 @@ public class CountdownsManager : ICountdownsManager
 			var existing = await _dataService.GetCountdownsAsync();
 			if (existing.Count >= FreeTierLimits.MaxCountdowns)
 			{
-				_navigationService.Navigate<GetProViewModel>();
+				_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(countdown.Id));
 				return;
 			}
 		}

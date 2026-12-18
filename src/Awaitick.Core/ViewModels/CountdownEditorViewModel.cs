@@ -394,7 +394,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 	{
 		if (!HasProLicense)
 		{
-			await _dialogService.ShowAsync(new ProOnlyFeatureDialog { DescriptionKey = "ProOnlyFeature_OwnPhoto" });
+			await _dialogService.ShowAsync(new ProOnlyFeatureDialog { DescriptionKey = "ProOnlyFeature_OwnPhoto", EventId = _editedEventCountdown?.Id });
 			return;
 		}
 
@@ -439,7 +439,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 	private void RemoveBackgroundColor() => BackgroundColor = Colors.Transparent;
 
 	[RelayCommand]
-	private void GetPro() => _navigationService.Navigate<GetProViewModel>();
+	private void GetPro() => _navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_editedEventCountdown?.Id));
 
 	/// <summary>
 	/// Shows the celebration on the photo for as long as its effect plays; trying again starts over.
@@ -521,7 +521,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 		{
 			// Let the list that raised this close before a dialog opens over it.
 			await Task.Yield();
-			await _dialogService.ShowAsync(new ProOnlyFeatureDialog { DescriptionKey = "ProOnlyFeature_Recurrence" });
+			await _dialogService.ShowAsync(new ProOnlyFeatureDialog { DescriptionKey = "ProOnlyFeature_Recurrence", EventId = _editedEventCountdown?.Id });
 		}
 		catch (Exception ex)
 		{

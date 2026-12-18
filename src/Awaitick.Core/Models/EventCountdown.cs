@@ -117,4 +117,6 @@ public class EventCountdown
 
 	[JsonIgnore]
 	public bool IsRecurring => Recurrence is not null && SeriesStart is not null;
+
+	public EventCountdown Copy() => (EventCountdown)MemberwiseClone();
 }
