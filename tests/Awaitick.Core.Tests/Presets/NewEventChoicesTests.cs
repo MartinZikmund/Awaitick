@@ -15,12 +15,14 @@ public class NewEventChoicesTests
 		return new DateTimeOffset(time, TimeZoneInfo.Local.GetUtcOffset(time));
 	}
 
-	private NewCountdownViewModel Opened()
+	private NewCountdownViewModel Opened() => Opened(Local(2026, 12, 17));
+
+	private NewCountdownViewModel Opened(DateTimeOffset now)
 	{
 		NewCountdownViewModel viewModel = new(
 			_navigation,
 			new ReswStringLocalizer("en-US"),
-			new FixedTimeProvider(Local(2026, 12, 17), TimeZoneInfo.Local));
+			new FixedTimeProvider(now, TimeZoneInfo.Local));
 		viewModel.ViewNavigatedTo(null);
 		return viewModel;
 	}
@@ -36,6 +38,32 @@ public class NewEventChoicesTests
 		CollectionAssert.AreEqual(
 			viewModel.ComingUp.Select(c => c.DaysLeft).OrderBy(d => d).ToArray(),
 			viewModel.ComingUp.Select(c => c.DaysLeft).ToArray());
+	}
+
+	[TestMethod]
+	[DataRow(24, 23, 59, 1)]
+	[DataRow(24, 0, 1, 1)]
+	[DataRow(25, 10, 0, 0)]
+	[DataRow(25, 0, 1, 0)]
+	public void DaysLeftAreCalendarDaysAroundMidnight(int day, int hour, int minute, int expected)
+	{
+		var time = new DateTime(2026, 12, day, hour, minute, 0);
+		var now = new DateTimeOffset(time, TimeZoneInfo.Local.GetUtcOffset(time));
+
+		var christmas = Opened(now).ComingUp.Single(c => c.Preset.Key == "Christmas");
+
+		Assert.AreEqual(expected, christmas.DaysLeft);
+	}
+
+	[TestMethod]
+	public void TheWelcomeIdeasCountTheSameDays()
+	{
+		var time = new DateTime(2026, 12, 25, 10, 0, 0);
+		var now = new DateTimeOffset(time, TimeZoneInfo.Local.GetUtcOffset(time));
+
+		var idea = WelcomeIdeas.Get(now).Single(i => i.Preset.Key == "Christmas");
+
+		Assert.AreEqual(now.Date, idea.Date!.Value.Date);
 	}
 
 	[TestMethod]
