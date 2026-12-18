@@ -1,10 +1,12 @@
 using System.Collections.ObjectModel;
 using Awaitick.Core.Configuration;
 using Awaitick.Core.Models.Presets;
+using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.EventCountdownManager;
 using Awaitick.Core.Services.ScheduledNotification;
 using Awaitick.Core.Services.Settings;
 using Awaitick.Services.Navigation;
+using Awaitick.Services.Store;
 
 namespace Awaitick.Core.ViewModels;
 
@@ -24,6 +26,8 @@ public partial class OnboardingViewModel : PageViewModel
 		INavigationService navigationService,
 		IAppPreferences appPreferences,
 		ICountdownsDataService dataService,
+		IDataService existingEvents,
+		IStoreService storeService,
 		INotificationPermissionService permissionService,
 		IStringLocalizer localizer,
 		TimeProvider timeProvider) : base(navigationService)
@@ -65,13 +69,17 @@ public partial class OnboardingViewModel : PageViewModel
 
 	partial void OnStepChanged(int value) => OnPropertyChanged(nameof(Photo));
 
-	public override void ViewNavigatedTo(object? parameter)
+	public override void ViewNavigatedTo(object? parameter) => _ = LoadAsync();
+
+	public Task LoadAsync()
 	{
 		Choices.Clear();
 		foreach (var choice in NewEventChoice.SoonestFirst(EventPresets.Presets, _timeProvider))
 		{
 			Choices.Add(choice);
 		}
+
+		return Task.CompletedTask;
 	}
 
 	/// <returns>False on the first step, where going back is up to the platform.</returns>
