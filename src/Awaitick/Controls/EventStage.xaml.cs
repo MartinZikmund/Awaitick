@@ -111,6 +111,19 @@ public sealed partial class EventStage : UserControl
 	public static DependencyProperty ContentInsetProperty { get; } =
 		DependencyProperty.Register(nameof(ContentInset), typeof(Thickness), typeof(EventStage), new PropertyMetadata(default(Thickness), (d, _) => ((EventStage)d).SlideToInset()));
 
+	/// <summary>
+	/// Sizes the text for the space left after <see cref="ContentInset"/> instead of the whole stage,
+	/// so it fits beside the editor's panels.
+	/// </summary>
+	public bool SizesToContent
+	{
+		get => (bool)GetValue(SizesToContentProperty);
+		set => SetValue(SizesToContentProperty, value);
+	}
+
+	public static DependencyProperty SizesToContentProperty { get; } =
+		DependencyProperty.Register(nameof(SizesToContent), typeof(bool), typeof(EventStage), new PropertyMetadata(false, (d, _) => ((EventStage)d).Place()));
+
 	public bool IsPhotoMoving
 	{
 		get => (bool)GetValue(IsPhotoMovingProperty);
@@ -349,8 +362,10 @@ public sealed partial class EventStage : UserControl
 			return;
 		}
 
-		var metrics = StageMetrics.Get(width, height);
 		var inset = ContentInset;
+		var metrics = SizesToContent
+			? StageMetrics.Get(Math.Max(1, width - inset.Left - inset.Right), Math.Max(1, height - inset.Top - inset.Bottom))
+			: StageMetrics.Get(width, height);
 		_state.Metrics = metrics;
 		_state.ContentWidth = Math.Max(0, width - inset.Left - inset.Right - 2 * metrics.SideMargin);
 

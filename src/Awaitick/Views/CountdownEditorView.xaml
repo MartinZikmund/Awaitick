@@ -18,8 +18,9 @@
         </TransitionCollection>
     </local:CountdownEditorViewBase.Transitions>
 
-    <!--  Tab order follows the tree: Cancel, the event, the four buttons, the panel, Done. Canvas.ZIndex puts the buttons on top.  -->
-    <Grid x:Name="Root">
+    <!--  Tab order follows the tree: Cancel, the event, the four buttons, the panel, Done. Canvas.ZIndex puts the buttons on top.
+          The pills and panels have their own high contrast colours; automatic backplates would box their text.  -->
+    <Grid x:Name="Root" HighContrastAdjustment="None">
         <Button
             x:Name="CancelButton"
             Canvas.ZIndex="2"
@@ -49,7 +50,8 @@
                 DateRequested="OnDateRequested"
                 EditableName="{x:Bind ViewModel.Name, Mode=TwoWay}"
                 IsNameEditable="True"
-                IsPhotoMoving="True" />
+                IsPhotoMoving="True"
+                SizesToContent="True" />
         </Grid>
 
         <Border

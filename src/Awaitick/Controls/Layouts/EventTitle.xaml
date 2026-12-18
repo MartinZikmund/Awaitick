@@ -134,6 +134,7 @@
         <Button
             HorizontalAlignment="{x:Bind EditorAlignment, Mode=OneWay}"
             AutomationProperties.AutomationId="EventDateButton"
+            AutomationProperties.Name="{x:Bind local:StageText.DateLine(State.Countdown.DateText, State.Countdown.RecurrenceSummary), Mode=OneWay}"
             Click="OnDateClick"
             Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
             Style="{StaticResource StageDateButtonStyle}"
