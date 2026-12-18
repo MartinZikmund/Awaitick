@@ -6,6 +6,7 @@ using Awaitick.Core.Messages;
 using Awaitick.Core.Models.Display;
 using Awaitick.Core.Services.Home;
 using Awaitick.Services.Localization;
+using Awaitick.Services.Navigation;
 using Awaitick.ViewModels;
 using Awaitick.Views.Home;
 using CommunityToolkit.Mvvm.Messaging;
@@ -19,15 +20,23 @@ namespace Awaitick.Views;
 /// <summary>
 /// Awaitick Pro on the person's own event: it turns through the Pro layouts while the reasons and the buy button sit beside it.
 /// </summary>
-public sealed partial class GetProView : GetProViewBase
+public sealed partial class GetProView : GetProViewBase, IHandlesBack
 {
 	private static readonly TimeSpan TurnTime = TimeSpan.FromSeconds(3.5);
-	private static readonly TimeSpan ThankYouWait = TimeSpan.FromSeconds(3);
 
 	private readonly DispatcherQueueTimer _clock;
 	private readonly DispatcherQueueTimer _turns;
 	private readonly IMessenger _messenger = IoC.GetRequiredService<IMessenger>();
 	private readonly ChipGroup<CountdownLayout> _chips;
+	private readonly TextBlock _thankYou = new()
+	{
+		FontSize = 44,
+		FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+		TextAlignment = TextAlignment.Center,
+		TextWrapping = TextWrapping.WrapWholeWords,
+		HorizontalAlignment = HorizontalAlignment.Center,
+		VerticalAlignment = VerticalAlignment.Center,
+	};
 	private CaptionButtonsArea? _caption;
 	private GetProViewModel? _listeningTo;
 	private double _topBarBottom;
@@ -45,7 +54,13 @@ public sealed partial class GetProView : GetProViewBase
 
 		_clock = DispatcherQueue.GetForCurrentThread().CreateTimer();
 		_clock.Interval = TimeSpan.FromSeconds(1);
-		_clock.Tick += (_, _) => ViewModel?.Preview?.UpdateBindings();
+		_clock.Tick += (_, _) =>
+		{
+			if (XamlRoot?.IsHostVisible == true)
+			{
+				ViewModel?.Preview?.UpdateBindings();
+			}
+		};
 		_turns = DispatcherQueue.GetForCurrentThread().CreateTimer();
 		_turns.Interval = TurnTime;
 		_turns.Tick += OnTurn;
@@ -59,6 +74,9 @@ public sealed partial class GetProView : GetProViewBase
 
 	public static Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
+	// While buying and during the thank-you the page stays; it goes back by itself.
+	public bool TryHandleBack() => ViewModel?.GetProCommand.IsRunning == true;
+
 	public static string TryText(string? name) => string.Format(Localizer.Instance.GetString("GetPro_TryLayout"), name);
 
 	private static bool AnimationsEnabled => new UISettings().AnimationsEnabled;
@@ -69,7 +87,7 @@ public sealed partial class GetProView : GetProViewBase
 		_isShown = true;
 		if (ViewModel is { } viewModel)
 		{
-			viewModel.ThankYouTime = AnimationsEnabled ? ThankYouWait : TimeSpan.Zero;
+			Stage.UsesCustomContent = false;
 			Listen(viewModel);
 			_chips.Update();
 		}
@@ -150,8 +168,20 @@ public sealed partial class GetProView : GetProViewBase
 				_chips.Update();
 				break;
 			case nameof(GetProViewModel.JustBought) when ViewModel?.JustBought == true:
-				Confetti.Play(CelebrationEffect.Confetti);
+				ShowThankYou();
 				break;
+		}
+	}
+
+	// The message fills the event's place, like a celebration message; the confetti only plays when animations are on.
+	private void ShowThankYou()
+	{
+		_thankYou.Text = ViewModel!.ThankYouText;
+		Stage.CustomContent = _thankYou;
+		Stage.UsesCustomContent = true;
+		if (AnimationsEnabled)
+		{
+			Confetti.Play(CelebrationEffect.Confetti);
 		}
 	}
 
@@ -197,12 +227,7 @@ public sealed partial class GetProView : GetProViewBase
 			return;
 		}
 
-		_messenger.Send(new TitleBarThemeOverrideMessage(Stage.TextElementTheme switch
-		{
-			ElementTheme.Dark => ApplicationTheme.Dark,
-			ElementTheme.Light => ApplicationTheme.Light,
-			_ => null,
-		}));
+		_messenger.Send(TitleBarThemeOverrideMessage.Following(Stage.TextElementTheme));
 	}
 }
 

@@ -432,12 +432,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		AppNameText.RequestedTheme = theme;
 		if (_isShown)
 		{
-			_messenger.Send(new TitleBarThemeOverrideMessage(theme switch
-			{
-				ElementTheme.Dark => ApplicationTheme.Dark,
-				ElementTheme.Light => ApplicationTheme.Light,
-				_ => null,
-			}));
+			_messenger.Send(TitleBarThemeOverrideMessage.Following(theme));
 		}
 	}
 

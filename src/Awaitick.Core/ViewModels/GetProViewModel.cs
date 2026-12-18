@@ -22,6 +22,7 @@ public partial class GetProViewModel : PageViewModel
 	private EventCountdown? _event;
 	private string? _price;
 	private bool _isChosen;
+	private bool _isBuying;
 
 	public GetProViewModel(
 		INavigationService navigationService,
@@ -41,7 +42,7 @@ public partial class GetProViewModel : PageViewModel
 	public sealed record NavigationModel(string? EventId);
 
 	/// <summary>
-	/// How long the thank-you stays before going back; the page makes it zero when animations are off.
+	/// How long the thank-you stays before going back.
 	/// </summary>
 	public TimeSpan ThankYouTime { get; set; } = TimeSpan.FromSeconds(3);
 
@@ -73,14 +74,25 @@ public partial class GetProViewModel : PageViewModel
 
 	public async Task LoadAsync(NavigationModel? model)
 	{
-		HasPro = await _storeService.HasProAsync();
 		_event = await FindEventAsync(model?.EventId);
 		_isChosen = false;
 		JustBought = false;
 		ShowPreview(ProLayouts[0]);
 
+		HasPro = await _storeService.HasProAsync();
 		_price = await _storeService.GetPriceAsync();
 		OnPropertyChanged(nameof(BuyText));
+	}
+
+	/// <summary>
+	/// Back is ignored while buying and during the thank-you, which goes back by itself.
+	/// </summary>
+	public override void GoBack()
+	{
+		if (!_isBuying)
+		{
+			base.GoBack();
+		}
 	}
 
 	/// <summary>
@@ -104,23 +116,27 @@ public partial class GetProViewModel : PageViewModel
 	[RelayCommand]
 	private async Task GetProAsync()
 	{
+		_isBuying = true;
 		try
 		{
 			if (!await _storeService.TryPurchaseProAsync())
 			{
 				return;
 			}
+
+			JustBought = true;
+			HasPro = true;
+			await Wait(ThankYouTime);
+			NavigationService.GoBack();
 		}
 		catch (Exception ex)
 		{
 			this.Log().LogError(ex, "The purchase of Pro failed.");
-			return;
 		}
-
-		JustBought = true;
-		HasPro = true;
-		await Wait(ThankYouTime);
-		GoBack();
+		finally
+		{
+			_isBuying = false;
+		}
 	}
 
 	private async Task LoadSafelyAsync(NavigationModel? model)
@@ -137,7 +153,7 @@ public partial class GetProViewModel : PageViewModel
 
 	private async Task<EventCountdown> FindEventAsync(string? id)
 	{
-		if (id is not null && await _dataService.GetCountdownAsync(id) is { } found)
+		if (id is not null && await _dataService.GetCountdownAsync(id) is { } found && (found.IsRecurring || found.TargetDateTime > _timeProvider.GetLocalNow()))
 		{
 			return found;
 		}

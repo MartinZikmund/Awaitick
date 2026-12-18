@@ -390,12 +390,7 @@ public sealed partial class CountdownEditorView : CountdownEditorViewBase, IHand
 			return;
 		}
 
-		_messenger.Send(new TitleBarThemeOverrideMessage(Stage.TextElementTheme switch
-		{
-			ElementTheme.Dark => ApplicationTheme.Dark,
-			ElementTheme.Light => ApplicationTheme.Light,
-			_ => null,
-		}));
+		_messenger.Send(TitleBarThemeOverrideMessage.Following(Stage.TextElementTheme));
 	}
 
 	// Name and date are edited by tapping them; anywhere else on the event a tap closes the panel.

@@ -228,12 +228,7 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 		var theme = ViewModel?.Step == 1 ? ElementTheme.Dark : Stage.TextElementTheme;
 		Dots.RequestedTheme = theme;
 		AppNameText.RequestedTheme = theme;
-		_messenger.Send(new TitleBarThemeOverrideMessage(theme switch
-		{
-			ElementTheme.Dark => ApplicationTheme.Dark,
-			ElementTheme.Light => ApplicationTheme.Light,
-			_ => null,
-		}));
+		_messenger.Send(TitleBarThemeOverrideMessage.Following(theme));
 	}
 
 	private void ApplyLayout()

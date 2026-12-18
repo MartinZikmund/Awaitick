@@ -561,21 +561,6 @@
   <data name="Back" xml:space="preserve">
     <value>Back</value>
   </data>
-  <data name="MultipleAwaitickes" xml:space="preserve">
-    <value>Multiple countdowns</value>
-  </data>
-  <data name="MultipleAwaitickesDescription" xml:space="preserve">
-    <value>Create and manage more than one countdown.</value>
-  </data>
-  <data name="EndlessCustomization" xml:space="preserve">
-    <value>Endless customization</value>
-  </data>
-  <data name="EndlessCustomizationDescription" xml:space="preserve">
-    <value>Customize your countdowns with more options.</value>
-  </data>
-  <data name="InAppPriceOnly" xml:space="preserve">
-    <value>Only</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Open</value>
   </data>
@@ -608,9 +593,6 @@
   </data>
   <data name="OneTimePurchaseForever" xml:space="preserve">
     <value>One-time purchase. Yours forever.</value>
-  </data>
-  <data name="OneTimePurchase" xml:space="preserve">
-    <value>One-time purchase</value>
   </data>
   <data name="Pro" xml:space="preserve">
     <value>Pro</value>
@@ -1382,9 +1364,6 @@
   </data>
   <data name="ProOnlyFeature_OwnPhoto" xml:space="preserve">
     <value>Your own photos are part of Awaitick Pro. Put your people and places behind the numbers.</value>
-  </data>
-  <data name="ProOnlyFeature_Layout" xml:space="preserve">
-    <value>Cards, Rings and Sleeps are part of Awaitick Pro. Keep the layout you are trying.</value>
   </data>
   <data name="CelebrateAgain" xml:space="preserve">
     <value>Celebrate again</value>
