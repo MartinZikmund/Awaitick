@@ -350,6 +350,80 @@ public class EditorSnapshotTests
 	}
 
 	[TestMethod]
+	[DataRow("#00000000", false)]
+	[DataRow("#00FFFFFF", false)]
+	[DataRow("#FF008080", true)]
+	public async Task OnlyAVisibleColorIsAColor(string color, bool isSet)
+	{
+		var trip = Trip();
+		trip.BackgroundColor = color;
+		var harness = await EditingAsync(trip);
+
+		Assert.AreEqual(isSet, harness.ViewModel.IsBackgroundColorSet);
+	}
+
+	[TestMethod]
+	public async Task SavingKeepsWhatTheEditorDoesNotShow()
+	{
+		var trip = Trip();
+		trip.MyOrder = 3;
+		var harness = await EditingAsync(trip);
+
+		harness.ViewModel.Name = "Holiday";
+		await harness.ViewModel.SaveCommand.ExecuteAsync(null);
+
+		Assert.AreEqual(3, harness.Saving.Saved.Single().MyOrder);
+	}
+
+	[TestMethod]
+	public async Task ARepeatingEventIsSavedWithItsNextOccurrence()
+	{
+		var birthday = Birthday();
+		birthday.SeriesStart = P(2020, 3, 12, 0, 0);
+		birthday.TargetDateTime = P(2020, 3, 12, 0, 0);
+		var harness = await EditingAsync(birthday);
+
+		harness.ViewModel.Name = "Mum's birthday";
+		await harness.ViewModel.SaveCommand.ExecuteAsync(null);
+
+		var saved = harness.Saving.Saved.Single();
+		Assert.AreEqual(P(2027, 3, 12, 0, 0), saved.TargetDateTime);
+		Assert.AreEqual(P(2020, 3, 12, 0, 0), saved.SeriesStart);
+	}
+
+	[TestMethod]
+	public async Task LeavingIsIgnoredWhileSaving()
+	{
+		var harness = await EditingAsync(Trip());
+		harness.ViewModel.Name = "Holiday";
+		harness.Saving.Gate = new();
+
+		var saving = harness.ViewModel.SaveCommand.ExecuteAsync(null);
+		await harness.ViewModel.CancelCommand.ExecuteAsync(null);
+
+		Assert.AreEqual(0, harness.View.Asked);
+		Assert.AreEqual(0, harness.Navigation.GoBacks);
+		harness.Saving.Gate.SetResult();
+		await saving;
+		Assert.AreEqual(1, harness.Navigation.GoBacks);
+	}
+
+	[TestMethod]
+	public async Task OpeningAnotherEventShowsNothingOfTheLastOneMeanwhile()
+	{
+		var harness = await EditingAsync(Trip());
+		harness.Store.Gate = new();
+
+		var loading = harness.ViewModel.LoadAsync(CountdownEditorViewModel.NavigationModel.CreateAdd());
+
+		Assert.AreEqual("", harness.ViewModel.Name);
+		Assert.IsNull(harness.ViewModel.Preview);
+		Assert.IsNull(harness.ViewModel.BackgroundImageUri);
+		harness.Store.Gate.SetResult();
+		await loading;
+	}
+
+	[TestMethod]
 	public void SnapshotsOfTheSameEventAreEqual() =>
 		Assert.AreEqual(EditorSnapshot.Of(Trip()), EditorSnapshot.Of(Trip()));
 }

@@ -88,7 +88,20 @@ internal sealed class SwitchableStoreService : IStoreService
 
 	public Task<string?> GetPriceAsync() => Task.FromResult<string?>(null);
 
-	public Task<bool> HasProAsync() => Task.FromResult(HasPro);
+	/// <summary>
+	/// While set, asking for Pro waits until the test completes it.
+	/// </summary>
+	public TaskCompletionSource? Gate { get; set; }
+
+	public async Task<bool> HasProAsync()
+	{
+		if (Gate is { } gate)
+		{
+			await gate.Task;
+		}
+
+		return HasPro;
+	}
 
 	public Task<bool> TryPurchaseProAsync() => Task.FromResult(HasPro = true);
 }
@@ -96,6 +109,11 @@ internal sealed class SwitchableStoreService : IStoreService
 internal sealed class SavingCountdownsDataService(InMemoryDataService data) : ICountdownsDataService
 {
 	public List<EventCountdown> Saved { get; } = new();
+
+	/// <summary>
+	/// While set, saving waits until the test completes it.
+	/// </summary>
+	public TaskCompletionSource? Gate { get; set; }
 
 	public Task AddCountdownsAsync(params EventCountdown[] eventCountdowns) => throw new NotSupportedException();
 
@@ -107,6 +125,11 @@ internal sealed class SavingCountdownsDataService(InMemoryDataService data) : IC
 
 	public async Task UpdateCountdownAsync(EventCountdown eventCountdown)
 	{
+		if (Gate is { } gate)
+		{
+			await gate.Task;
+		}
+
 		Saved.Add(eventCountdown);
 		await data.UpdateCountdownAsync(eventCountdown);
 	}
