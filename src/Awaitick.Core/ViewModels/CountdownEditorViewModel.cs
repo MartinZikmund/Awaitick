@@ -1,7 +1,8 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using Awaitick.Core.DefaultData;
+using Awaitick.Core.Configuration;
 using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
 using Awaitick.Core.Models.Display;
@@ -230,7 +231,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 	{
 		if (ReferenceEquals(navigationModel, _loadedFrom) && _original is not null)
 		{
-			HasProLicense = await _storeService.HasProAsync();
+			HasProLicense = await _storeService.HasProOrNotAsync();
 			Recurrence.HasProLicense = HasProLicense;
 			return;
 		}
@@ -246,7 +247,7 @@ public partial class CountdownEditorViewModel : PageViewModel
 		CelebrationMessage = "";
 		BackgroundImageUri = null;
 		Mode = navigationModel.Mode;
-		HasProLicense = await _storeService.HasProAsync();
+		HasProLicense = await _storeService.HasProOrNotAsync();
 
 		var backgrounds = await _defaultBackgrounds.GetDefaultBackgroundsAsync();
 		DefaultBackgrounds.Clear();
@@ -485,6 +486,12 @@ public partial class CountdownEditorViewModel : PageViewModel
 			throw new InvalidOperationException("Edited Countdown should be set.");
 		}
 
+		if (Mode == EditorMode.Add && await IsAtFreeLimitAsync())
+		{
+			_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_editedEventCountdown.Id));
+			return;
+		}
+
 		IsWorking = true;
 		try
 		{
@@ -513,6 +520,13 @@ public partial class CountdownEditorViewModel : PageViewModel
 
 		_original = null;
 		_navigationService.GoBack();
+	}
+
+	private async Task<bool> IsAtFreeLimitAsync()
+	{
+		HasProLicense = await _storeService.HasProOrNotAsync();
+		Recurrence.HasProLicense = HasProLicense;
+		return !HasProLicense && (await _dataService.GetCountdownsAsync()).Count >= FreeTierLimits.MaxCountdowns;
 	}
 
 	private async void OnRecurrenceProRequired(object? sender, EventArgs e)

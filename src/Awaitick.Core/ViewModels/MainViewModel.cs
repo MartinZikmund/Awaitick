@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using Awaitick.Core.Configuration;
 using Awaitick.Core.Messages;
@@ -193,7 +193,7 @@ public partial class MainViewModel : PageViewModel
 			var known = Events.Select(e => e.Id).ToHashSet();
 			Arrange(models);
 
-			HasProLicense = await _storeService.HasProAsync();
+			_ = RefreshProAsync();
 
 			var pending = _deepLinkService.ConsumePendingNavigation();
 			var added = wasLoaded ? Events.FirstOrDefault(e => !known.Contains(e.Id)) : null;
@@ -220,6 +220,8 @@ public partial class MainViewModel : PageViewModel
 			this.Log().LogError(ex, "Failed to load the events.");
 		}
 	}
+
+	private async Task RefreshProAsync() => HasProLicense = await _storeService.HasProOrNotAsync();
 
 	// Puts the events in the chosen order, reusing view models so the previews keep their pictures.
 	private void Arrange(IEnumerable<EventCountdown> models)
@@ -431,18 +433,18 @@ public partial class MainViewModel : PageViewModel
 	private void ToggleFullScreen() => IsFullScreen = !IsFullScreen;
 
 	[RelayCommand]
-	private void Add()
+	private async Task AddAsync()
 	{
-		if (CanStartNewEvent())
+		if (await CanStartNewEventAsync())
 		{
 			_navigationService.Navigate<NewCountdownViewModel>();
 		}
 	}
 
 	[RelayCommand]
-	private void PickIdea(WelcomeIdea? idea)
+	private async Task PickIdeaAsync(WelcomeIdea? idea)
 	{
-		if (idea is not null && CanStartNewEvent())
+		if (idea is not null && await CanStartNewEventAsync())
 		{
 			// Ideas without a date open on When, where the date is picked.
 			_navigationService.Navigate<CountdownEditorViewModel>(
@@ -450,9 +452,10 @@ public partial class MainViewModel : PageViewModel
 		}
 	}
 
-	// Without Pro the free limit sends people to the Pro page instead.
-	private bool CanStartNewEvent()
+	// Without Pro the free limit sends people to the Pro page instead. The Store is asked, not the last answer.
+	private async Task<bool> CanStartNewEventAsync()
 	{
+		HasProLicense = await _storeService.HasProOrNotAsync();
 		if (!HasProLicense && Events.Count >= FreeTierLimits.MaxCountdowns)
 		{
 			_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(Current?.Id));

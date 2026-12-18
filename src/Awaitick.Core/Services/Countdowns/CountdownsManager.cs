@@ -101,7 +101,7 @@ public class CountdownsManager : ICountdownsManager
 	public async Task DuplicateAsync(CountdownViewModel countdown)
 	{
 		// Respect the free-tier limit, consistent with adding a new countdown.
-		if (!await _storeService.HasProAsync())
+		if (!await _storeService.HasProOrNotAsync())
 		{
 			var existing = await _dataService.GetCountdownsAsync();
 			if (existing.Count >= FreeTierLimits.MaxCountdowns)
