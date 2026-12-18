@@ -1,4 +1,4 @@
-﻿﻿using Awaitick.Core.Models;
+﻿using Awaitick.Core.Models;
 using Awaitick.Core.Models.Display;
 using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services.Data;
@@ -11,7 +11,7 @@ namespace Awaitick.ViewModels;
 /// <summary>
 /// Shows the event that was showing, drawn in the Pro layouts, and sells Pro. The event is a copy; nothing is saved.
 /// </summary>
-public partial class GetProViewModel : PageViewModel
+public partial class GetProViewModel : PageViewModel, ICanLeave
 {
 	private static readonly CountdownLayout[] ProLayouts = [CountdownLayout.Cards, CountdownLayout.Rings, CountdownLayout.Sleeps];
 
@@ -94,6 +94,9 @@ public partial class GetProViewModel : PageViewModel
 			base.GoBack();
 		}
 	}
+
+	// Temporary stand-in; the test comes first.
+	public Task<bool> CanLeaveAsync() => Task.FromResult(true);
 
 	/// <summary>
 	/// The next Pro layout, until one has been chosen by hand.

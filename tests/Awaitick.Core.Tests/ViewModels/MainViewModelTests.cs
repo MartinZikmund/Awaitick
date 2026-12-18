@@ -98,7 +98,7 @@ public class MainViewModelTests
 	}
 
 	[TestMethod]
-	public void ANotificationOnAnotherPageComesBackHome()
+	public void ANotificationOnAnotherPageGoesBackToTheHomePage()
 	{
 		var viewModel = Opened(ThreeEvents());
 		viewModel.ViewNavigatedFrom();
@@ -106,7 +106,26 @@ public class MainViewModelTests
 		_deepLinks.SetPendingNavigation("c");
 		_messenger.Send(new DeepLinkReceivedMessage());
 
-		CollectionAssert.AreEqual(new[] { nameof(MainViewModel) }, _navigation.Navigations);
+		CollectionAssert.AreEqual(new[] { nameof(MainViewModel) }, _navigation.Returns);
+		Assert.IsEmpty(_navigation.Navigations);
+	}
+
+	[TestMethod]
+	public void ANotificationThePageRefusesStaysPendingForTheNextTimeHomeLoads()
+	{
+		_navigation.ReturnResult = false;
+		var viewModel = Opened(ThreeEvents());
+		viewModel.ViewNavigatedFrom();
+
+		_deepLinks.SetPendingNavigation("c");
+		_messenger.Send(new DeepLinkReceivedMessage());
+
+		Assert.IsTrue(_deepLinks.HasPendingNavigation);
+		Assert.IsEmpty(_navigation.Navigations);
+
+		viewModel.ViewNavigatedTo(null);
+		Assert.AreEqual("c", viewModel.Current?.Id);
+		Assert.IsFalse(_deepLinks.HasPendingNavigation);
 	}
 
 	[TestMethod]

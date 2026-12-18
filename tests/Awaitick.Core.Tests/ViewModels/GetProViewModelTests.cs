@@ -221,6 +221,23 @@ public class GetProViewModelTests
 	}
 
 	[TestMethod]
+	public async Task ThePageCannotBeLeftForAnotherWhileThePurchaseRuns()
+	{
+		var viewModel = Create();
+		await viewModel.LoadAsync(Showing("b1"));
+		TaskCompletionSource<bool> purchase = new();
+		_store.Purchase = purchase.Task;
+
+		var buying = viewModel.GetProCommand.ExecuteAsync(null);
+
+		Assert.IsFalse(await viewModel.CanLeaveAsync());
+
+		purchase.SetResult(false);
+		await buying;
+		Assert.IsTrue(await viewModel.CanLeaveAsync());
+	}
+
+	[TestMethod]
 	public async Task GoingBackWhileThePurchaseRunsDoesNothing()
 	{
 		var viewModel = Create();

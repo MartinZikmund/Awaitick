@@ -42,6 +42,19 @@ internal sealed class RecordingNavigationService : INavigationService
 
 	public bool RequestBack() => GoBack();
 
+	public List<string> Returns { get; } = new();
+
+	/// <summary>
+	/// What the page being left answers.
+	/// </summary>
+	public bool ReturnResult { get; set; } = true;
+
+	public Task<bool> ReturnToAsync<TViewModel>()
+	{
+		Returns.Add(typeof(TViewModel).Name);
+		return Task.FromResult(ReturnResult);
+	}
+
 	public void Initialize()
 	{
 	}

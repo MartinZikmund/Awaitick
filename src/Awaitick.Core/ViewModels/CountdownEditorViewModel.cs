@@ -33,7 +33,7 @@ namespace Awaitick.Core.ViewModels;
 /// <summary>
 /// Edits one event on its own photo, one panel at a time.
 /// </summary>
-public partial class CountdownEditorViewModel : PageViewModel
+public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 {
 	// Changing any of these redraws the preview.
 	private static readonly HashSet<string> EditableProperties =
