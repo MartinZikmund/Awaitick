@@ -23,6 +23,7 @@ public class ShownEventNotifications
 	private bool _windowActive = true;
 	private ITimer? _timer;
 	private int _generation;
+	private bool _clearedLeftovers;
 
 	public ShownEventNotifications(
 		IScheduledNotificationService notificationService,
@@ -37,6 +38,7 @@ public class ShownEventNotifications
 	public void Show(EventCountdown? eventCountdown)
 	{
 		_context = SynchronizationContext.Current ?? _context;
+		ClearLeftovers();
 		if (_shown?.Id == eventCountdown?.Id)
 		{
 			// The same event after an edit or a rollover: keep its fresh dates, and silence the new date too.
@@ -118,6 +120,18 @@ public class ShownEventNotifications
 		{
 			this.Log().LogError(ex, "Failed to silence the notification of {CountdownId}.", target.Id);
 		}
+	}
+
+	// A run that ended while an event was silenced (a crash, a kill) left its toasts silenced.
+	private void ClearLeftovers()
+	{
+		if (_clearedLeftovers || !_appPreferences.NotificationsEnabled || !_notificationService.HasPermission)
+		{
+			return;
+		}
+
+		_clearedLeftovers = true;
+		Release();
 	}
 
 	private void Release()
