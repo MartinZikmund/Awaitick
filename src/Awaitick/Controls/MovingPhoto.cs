@@ -29,6 +29,10 @@ public sealed partial class MovingPhoto : UserControl
 	private readonly Canvas _mover = new();
 	private readonly DispatcherQueueTimer _fadeTimer;
 	private readonly DispatcherQueueTimer _motionCheck;
+	// Counts colour and high contrast changes: a photo shown before one can come back blank after the page was out of the tree.
+	private static readonly UISettings ColorSettings = CreateColorSettings();
+	private static int _colorChanges;
+
 	private readonly UISettings _uiSettings = new();
 	private Layer _front = new();
 	private Layer _back = new();
@@ -40,6 +44,7 @@ public sealed partial class MovingPhoto : UserControl
 	private Uri? _failedSource;
 	private int _decodedHeight;
 	private bool _isFading;
+	private int _openedAtColorChange;
 	private PhotoMovement? _runningMovement;
 	private bool _isPaused;
 	private bool _watchesAnimations;
@@ -73,7 +78,7 @@ public sealed partial class MovingPhoto : UserControl
 	}
 
 	public static DependencyProperty SourceProperty { get; } =
-		DependencyProperty.Register(nameof(Source), typeof(Uri), typeof(MovingPhoto), new PropertyMetadata(null, (d, _) => ((MovingPhoto)d).OnSourceChanged()));
+		DependencyProperty.Register(nameof(Source), typeof(Uri), typeof(MovingPhoto), new PropertyMetadata(null, (d, e) => ((MovingPhoto)d).OnSourceChanged(Equals(e.OldValue, e.NewValue))));
 
 	/// <summary>
 	/// 0 shows the top of the photo, 1 the bottom; anything in between works.
@@ -128,6 +133,13 @@ public sealed partial class MovingPhoto : UserControl
 	/// </summary>
 	public event EventHandler? AnimationsChanged;
 
+	private static UISettings CreateColorSettings()
+	{
+		UISettings settings = new();
+		settings.ColorValuesChanged += (_, _) => Interlocked.Increment(ref _colorChanges);
+		return settings;
+	}
+
 	private bool AnimationsEnabled => _uiSettings.AnimationsEnabled;
 
 	private void OnLoaded(object sender, RoutedEventArgs e)
@@ -150,6 +162,11 @@ public sealed partial class MovingPhoto : UserControl
 		}
 
 		_wereAnimationsEnabled = AnimationsEnabled;
+		if (_shownSource is { } shown && _openedAtColorChange != Volatile.Read(ref _colorChanges))
+		{
+			Load(shown, _decodedHeight, fade: false);
+		}
+
 		LoadIfNeeded();
 		UpdateMotion();
 	}
@@ -208,8 +225,13 @@ public sealed partial class MovingPhoto : UserControl
 		LoadIfNeeded();
 	}
 
-	private void OnSourceChanged()
+	private void OnSourceChanged(bool isSame)
 	{
+		if (isSame)
+		{
+			return;
+		}
+
 		CancelPending();
 		if (Source is null)
 		{
@@ -290,6 +312,7 @@ public sealed partial class MovingPhoto : UserControl
 		CancelPending();
 		_back.Aspect = opened.PixelWidth > 0 && opened.PixelHeight > 0 ? (double)opened.PixelWidth / opened.PixelHeight : GuessedAspect;
 		_decodedHeight = _pendingHeight;
+		_openedAtColorChange = Volatile.Read(ref _colorChanges);
 		_shownSource = _pendingSource;
 		_failedSource = null;
 
