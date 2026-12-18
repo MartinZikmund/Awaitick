@@ -1557,4 +1557,16 @@
   <data name="ProHint_NotNow" xml:space="preserve">
     <value>Not now</value>
   </data>
+  <data name="StoreError" xml:space="preserve">
+    <value>Purchase failed</value>
+  </data>
+  <data name="PurchaseNetworkError" xml:space="preserve">
+    <value>The Store could not be reached. Check your internet connection and try again.</value>
+  </data>
+  <data name="PurchaseServerError" xml:space="preserve">
+    <value>The Store had a problem. Please try again later.</value>
+  </data>
+  <data name="PurchaseUnknownError" xml:space="preserve">
+    <value>Something went wrong with the purchase.</value>
+  </data>
 </root>

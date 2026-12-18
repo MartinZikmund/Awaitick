@@ -1557,4 +1557,16 @@
   <data name="ProHint_NotNow" xml:space="preserve">
     <value>Teď ne</value>
   </data>
+  <data name="StoreError" xml:space="preserve">
+    <value>Nákup se nezdařil</value>
+  </data>
+  <data name="PurchaseNetworkError" xml:space="preserve">
+    <value>Obchod se nepodařilo kontaktovat. Zkontrolujte připojení k internetu a zkuste to znovu.</value>
+  </data>
+  <data name="PurchaseServerError" xml:space="preserve">
+    <value>V Obchodě nastal problém. Zkuste to prosím později.</value>
+  </data>
+  <data name="PurchaseUnknownError" xml:space="preserve">
+    <value>Při nákupu se něco pokazilo.</value>
+  </data>
 </root>

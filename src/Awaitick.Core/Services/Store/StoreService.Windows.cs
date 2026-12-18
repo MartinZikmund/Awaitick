@@ -1,4 +1,4 @@
-﻿#pragma warning disable Uno0001
+#pragma warning disable Uno0001
 
 using System.Globalization;
 using Awaitick.Services.Localization;
@@ -89,6 +89,9 @@ public class StoreService : IStoreService
 			case StorePurchaseStatus.AlreadyPurchased:
 			case StorePurchaseStatus.Succeeded:
 				result = true;
+				break;
+			case StorePurchaseStatus.NotPurchased:
+				// The person closed the Store window.
 				break;
 			case StorePurchaseStatus.NetworkError:
 				await ShowError("PurchaseNetworkError");
