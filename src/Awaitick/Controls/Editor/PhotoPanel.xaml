@@ -36,7 +36,7 @@
             </GridView.ItemsPanel>
             <GridView.ItemTemplate>
                 <DataTemplate x:DataType="models:DefaultBackground">
-                    <Image AutomationProperties.Name="{x:Bind local:PhotoPanel.PhotoName(BackgroundUri)}" Stretch="UniformToFill">
+                    <Image AutomationProperties.Name="{x:Bind Name}" Stretch="UniformToFill">
                         <Image.Source>
                             <BitmapImage DecodePixelWidth="200" UriSource="{x:Bind ThumbnailUri}" />
                         </Image.Source>
@@ -57,7 +57,7 @@
             XYFocusKeyboardNavigation="Enabled">
             <Button
                 AutomationProperties.AutomationId="PickOwnPhoto"
-                AutomationProperties.Name="{xaml:Localize Key=Editor_OwnPhoto}"
+                AutomationProperties.Name="{x:Bind local:PhotoPanel.OwnPhotoName(ViewModel.HasProLicense), Mode=OneWay}"
                 Command="{x:Bind ViewModel.PickBackgroundImageCommand, Mode=OneWay}"
                 Style="{StaticResource ChipButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="8">

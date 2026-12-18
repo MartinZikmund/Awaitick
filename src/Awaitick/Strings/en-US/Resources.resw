@@ -1530,4 +1530,13 @@
   <data name="PurchaseUnknownError" xml:space="preserve">
     <value>Something went wrong with the purchase.</value>
   </data>
+  <data name="Editor_PhotoNumbered" xml:space="preserve">
+    <value>Photo {0} of {1}</value>
+  </data>
+  <data name="Repeat_NameWithPro" xml:space="preserve">
+    <value>Repeat, Awaitick Pro</value>
+  </data>
+  <data name="Editor_OwnPhotoPro" xml:space="preserve">
+    <value>Your photo, Awaitick Pro</value>
+  </data>
 </root>

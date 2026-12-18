@@ -1530,4 +1530,13 @@
   <data name="PurchaseUnknownError" xml:space="preserve">
     <value>Při nákupu se něco pokazilo.</value>
   </data>
+  <data name="Editor_PhotoNumbered" xml:space="preserve">
+    <value>Fotka {0} z {1}</value>
+  </data>
+  <data name="Repeat_NameWithPro" xml:space="preserve">
+    <value>Opakování, Awaitick Pro</value>
+  </data>
+  <data name="Editor_OwnPhotoPro" xml:space="preserve">
+    <value>Vlastní fotka, Awaitick Pro</value>
+  </data>
 </root>

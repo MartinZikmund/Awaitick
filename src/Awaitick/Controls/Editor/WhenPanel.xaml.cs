@@ -1,3 +1,5 @@
+using Awaitick.Services.Localization;
+
 namespace Awaitick.Controls.Editor;
 
 /// <summary>
@@ -11,6 +13,8 @@ public sealed partial class WhenPanel : EditorPanelBase
 	}
 
 	public static Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
+
+	public static string RepeatName(bool hasPro) => Localizer.Instance.GetString(hasPro ? "Repeat" : "Repeat_NameWithPro");
 
 	public static Visibility Hide(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 

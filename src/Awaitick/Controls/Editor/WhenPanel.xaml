@@ -78,7 +78,7 @@
                 x:Name="RepeatComboBox"
                 HorizontalAlignment="Stretch"
                 AutomationProperties.AutomationId="RepeatComboBox"
-                AutomationProperties.Name="{xaml:Localize Key=Repeat}"
+                AutomationProperties.Name="{x:Bind local:WhenPanel.RepeatName(ViewModel.HasProLicense), Mode=OneWay}"
                 ItemsSource="{x:Bind ViewModel.Recurrence.RepeatChoices, Mode=OneWay}"
                 SelectedItem="{x:Bind ViewModel.Recurrence.SelectedRepeatChoice, Mode=TwoWay}"
                 SelectionChanged="OnRepeatSelectionChanged">

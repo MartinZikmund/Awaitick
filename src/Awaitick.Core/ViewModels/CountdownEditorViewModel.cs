@@ -251,9 +251,10 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 
 		var backgrounds = await _defaultBackgrounds.GetDefaultBackgroundsAsync();
 		DefaultBackgrounds.Clear();
-		foreach (var background in backgrounds)
+		for (var index = 0; index < backgrounds.Length; index++)
 		{
-			DefaultBackgrounds.Add(background);
+			backgrounds[index].Name = string.Format(CultureInfo.CurrentCulture, _localizationService.GetString("Editor_PhotoNumbered"), index + 1, backgrounds.Length);
+			DefaultBackgrounds.Add(backgrounds[index]);
 		}
 
 		_editedEventCountdown = Mode == EditorMode.Edit ? await _dataService.GetCountdownAsync(navigationModel.Id) : CreateNew(navigationModel);

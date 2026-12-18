@@ -1,3 +1,4 @@
+using Awaitick.Services.Localization;
 using Awaitick.Core.Models.Display;
 using Awaitick.Core.ViewModels;
 using Windows.UI;
@@ -29,8 +30,8 @@ public sealed partial class PhotoPanel : EditorPanelBase
 
 	public static Brush Brush(Color color) => new SolidColorBrush(color);
 
-	// "ms-appx:///Assets/EventBackgrounds/Beach.jpg" reads as "Beach".
-	public static string PhotoName(Uri uri) => System.IO.Path.GetFileNameWithoutExtension(uri.LocalPath);
+	// The badge says Pro to the eye, so the name says it too.
+	public static string OwnPhotoName(bool hasPro) => Localizer.Instance.GetString(hasPro ? "Editor_OwnPhoto" : "Editor_OwnPhotoPro");
 
 	protected override void OnViewModelChanged(string? propertyName)
 	{
