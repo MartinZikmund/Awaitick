@@ -9,7 +9,9 @@ namespace Awaitick.Controls.Editor;
 /// </summary>
 public sealed partial class PhotoPanel : EditorPanelBase
 {
-	private const int PhotosPerRow = 4;
+	// A little of the next column shows, so it is clear the photos scroll sideways. Two rows need a little more than their height.
+	private const double PhotosAcross = 4.4;
+	private const double ScrollBarRoom = 16;
 
 	private readonly ChipGroup<PhotoMovement> _movement;
 
@@ -36,15 +38,21 @@ public sealed partial class PhotoPanel : EditorPanelBase
 		{
 			_movement.Update();
 		}
+
+		if (propertyName is null or nameof(CountdownEditorViewModel.SelectedDefaultBackground) && ViewModel?.SelectedDefaultBackground is { } selected)
+		{
+			Photos.ScrollIntoView(selected);
+		}
 	}
 
 	private void OnPhotosSizeChanged(object sender, SizeChangedEventArgs e)
 	{
 		if (Photos.ItemsPanelRoot is ItemsWrapGrid grid && e.NewSize.Width > 0)
 		{
-			var width = Math.Floor(e.NewSize.Width / PhotosPerRow) - 4;
+			var width = Math.Floor(e.NewSize.Width / PhotosAcross) - 4;
 			grid.ItemWidth = width + 4;
 			grid.ItemHeight = Math.Round(width / 1.5) + 4;
+			Photos.Height = 2 * grid.ItemHeight + ScrollBarRoom;
 		}
 	}
 }

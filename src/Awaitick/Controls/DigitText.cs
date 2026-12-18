@@ -1,4 +1,5 @@
 using System.Globalization;
+using Awaitick.Core.Services.Display;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Windows.Foundation;
@@ -90,8 +91,7 @@ public sealed partial class DigitText : UserControl
 		var text = Math.Max(0, Value).ToString(CultureInfo.InvariantCulture).PadLeft(Math.Max(1, MinDigits), '0');
 		var widths = GetDigitWidths(FontFamily, FontWeight);
 		var ratio = widths.Max();
-		// A text size must be positive, also while a window is too small for the digits.
-		var size = Math.Max(1, Math.Min(FontSize, MaxTextWidth / (text.Length * ratio)));
+		var size = DigitFit.Size(FontSize, MaxTextWidth, text.Length, ratio);
 
 		while (_cells.Children.Count > text.Length)
 		{

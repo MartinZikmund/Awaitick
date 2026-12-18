@@ -10,6 +10,46 @@
     <StackPanel>
         <TextBlock Style="{StaticResource EditorPanelTitleTextBlockStyle}" Text="{xaml:Localize Key=Editor_Photo}" />
 
+        <GridView
+            x:Name="Photos"
+            Height="158"
+            Margin="0,0,-4,0"
+            AutomationProperties.AutomationId="BuiltInPhotos"
+            AutomationProperties.Name="{xaml:Localize Key=Editor_Photos}"
+            ItemsSource="{x:Bind ViewModel.DefaultBackgrounds, Mode=OneWay}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.HorizontalScrollMode="Enabled"
+            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollMode="Disabled"
+            SelectedItem="{x:Bind ViewModel.SelectedDefaultBackground, Mode=TwoWay}"
+            SelectionMode="Single"
+            SizeChanged="OnPhotosSizeChanged">
+            <!--  Two rows that scroll sideways, so the rest of the panel stays in view.  -->
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid
+                        ItemHeight="72"
+                        ItemWidth="104"
+                        MaximumRowsOrColumns="2"
+                        Orientation="Vertical" />
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="models:DefaultBackground">
+                    <Image AutomationProperties.Name="{x:Bind local:PhotoPanel.PhotoName(BackgroundUri)}" Stretch="UniformToFill">
+                        <Image.Source>
+                            <BitmapImage DecodePixelWidth="200" UriSource="{x:Bind ThumbnailUri}" />
+                        </Image.Source>
+                    </Image>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+            <GridView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                    <Setter Property="Margin" Value="0,0,4,4" />
+                    <Setter Property="CornerRadius" Value="6" />
+                </Style>
+            </GridView.ItemContainerStyle>
+        </GridView>
 
         <toolkit:WrapPanel
             HorizontalSpacing="6"
@@ -135,32 +175,5 @@
             </StackPanel>
         </Expander>
 
-        <TextBlock Style="{StaticResource EditorLabelTextBlockStyle}" Text="{xaml:Localize Key=Editor_Photos}" />
-        <GridView
-            x:Name="Photos"
-            Margin="0,0,-4,0"
-            AutomationProperties.AutomationId="BuiltInPhotos"
-            AutomationProperties.Name="{xaml:Localize Key=Editor_Photos}"
-            ItemsSource="{x:Bind ViewModel.DefaultBackgrounds, Mode=OneWay}"
-            ScrollViewer.VerticalScrollMode="Disabled"
-            SelectedItem="{x:Bind ViewModel.SelectedDefaultBackground, Mode=TwoWay}"
-            SelectionMode="Single"
-            SizeChanged="OnPhotosSizeChanged">
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="models:DefaultBackground">
-                    <Image AutomationProperties.Name="{x:Bind local:PhotoPanel.PhotoName(BackgroundUri)}" Stretch="UniformToFill">
-                        <Image.Source>
-                            <BitmapImage DecodePixelWidth="200" UriSource="{x:Bind ThumbnailUri}" />
-                        </Image.Source>
-                    </Image>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-            <GridView.ItemContainerStyle>
-                <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
-                    <Setter Property="Margin" Value="0,0,4,4" />
-                    <Setter Property="CornerRadius" Value="6" />
-                </Style>
-            </GridView.ItemContainerStyle>
-        </GridView>
     </StackPanel>
 </local:EditorPanelBase>

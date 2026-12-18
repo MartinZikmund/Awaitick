@@ -75,6 +75,7 @@ public sealed partial class StylePanel : EditorPanelBase
 			case nameof(CountdownEditorViewModel.BackgroundImageUri):
 			case nameof(CountdownEditorViewModel.BackgroundColor):
 			case nameof(CountdownEditorViewModel.BackgroundImageVerticalPosition):
+			case nameof(CountdownEditorViewModel.BackgroundImageOpacityPercent):
 				UpdatePhoto();
 				break;
 		}

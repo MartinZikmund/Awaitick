@@ -237,6 +237,11 @@ public partial class CountdownEditorViewModel : PageViewModel
 		_editedEventCountdown = null;
 		Preview = null;
 		OpenPanel = null;
+
+		// A page kept from the last edit shows nothing of that event while this one loads.
+		Name = "";
+		CelebrationMessage = "";
+		BackgroundImageUri = null;
 		Mode = navigationModel.Mode;
 		HasProLicense = await _storeService.HasProAsync();
 
@@ -369,6 +374,12 @@ public partial class CountdownEditorViewModel : PageViewModel
 	[RelayCommand]
 	private async Task CancelAsync()
 	{
+		// Saving leaves by itself.
+		if (SaveCommand.IsRunning)
+		{
+			return;
+		}
+
 		if (await CanLeaveAsync())
 		{
 			_navigationService.GoBack();
