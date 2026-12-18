@@ -318,3 +318,23 @@ Exact spacing, timings and easing, how movement and effects are drawn, which bun
 
 - Covers #441, #444 and #408. PRs #463 and #465 become unnecessary; Martin decides whether to close them.
 - #501 (XAML formatting) and #503 (Uno 7) touch the same files, so whichever lands second needs a careful rebase.
+
+## What changed while building
+
+Decisions made on the way, most important first. Where this differs from the text above, this wins.
+
+- **Windows is the main target.** The WinUI build was run and judged; the Skia desktop build got a short check. Uno fallbacks were compiled but mostly not run, and only gaps proven on the desktop build are filed.
+- **New events and old events differ on purpose.** New events get Big number, Modern font and photo strength 1.0; existing events keep Classic, Thin and strength 0.8, so an update changes nothing about them.
+- **Text colour:** light text unless the photo behind the text is brighter than 0.5 luminance (the plan's "less shade" rule put dark text on a milky veil over bright photos).
+- **Blur:** built-in acrylic with a fixed blur instead of a variable Gaussian; no extra dependency, but the amount cannot be tuned.
+- **Celebration effects** play once per celebration (event and occurrence), not on every return to the home page, so a trip to Settings does not replay them. They never play with system animations off or in high contrast.
+- **Photos and high contrast:** a shown photo is reloaded when the page comes back after a colour or high contrast change; before, it could stay blank.
+- **Home modes:** no events and one event show previews or dots as the table says; a second event switches to previews; a tap on the faded stage only wakes it; back from faded dots goes to previews.
+- **Fonts:** the modified Playfair file may not keep its Reserved Font Name, so its family is "Awaitick Elegant" (the label stays "Elegant").
+- **New event** drops its label at narrow widths on Windows, where the caption buttons leave no room.
+- **Language:** Czech is formal throughout, so the Sleeps strings use "vyspíte".
+- **Get Pro** back button arrived with the Get Pro redesign, not before; other platforms had none until then.
+- **Theme chooser** stays grouped RadioButtons with pictures; swap the control only if arrow keys or position-in-set turn out wrong.
+- **First start:** Skip keeps the picks, as in the mockup.
+- **Build order:** the app had to build after every task, so old controls and templates were deleted by the task that removed their last user, and the sort menu is one piece used by home and All events.
+
