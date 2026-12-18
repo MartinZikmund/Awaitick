@@ -376,7 +376,16 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 	/// System back and Escape: an open panel closes first.
 	/// </summary>
 	/// <returns>True when a panel was open.</returns>
-	public bool TryHandleBack() => false;
+	public bool TryHandleBack()
+	{
+		if (OpenPanel is null)
+		{
+			return false;
+		}
+
+		OpenPanel = null;
+		return true;
+	}
 
 	/// <summary>
 	/// Asks before unsaved changes are lost.

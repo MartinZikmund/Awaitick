@@ -73,7 +73,17 @@ public sealed partial class CountdownEditorView : CountdownEditorViewBase, IHand
 	// System back and the title bar's back: with changes, ask first.
 	public bool TryHandleBack()
 	{
-		if (ViewModel is not { HasChanges: true } viewModel)
+		if (ViewModel is not { } viewModel)
+		{
+			return false;
+		}
+
+		if (viewModel.TryHandleBack())
+		{
+			return true;
+		}
+
+		if (!viewModel.HasChanges)
 		{
 			return false;
 		}
@@ -133,11 +143,7 @@ public sealed partial class CountdownEditorView : CountdownEditorViewBase, IHand
 		}
 
 		e.Handled = true;
-		if (viewModel.OpenPanel is not null)
-		{
-			viewModel.OpenPanel = null;
-		}
-		else if (!viewModel.CancelCommand.IsRunning)
+		if (!viewModel.TryHandleBack() && !viewModel.CancelCommand.IsRunning)
 		{
 			viewModel.CancelCommand.Execute(null);
 		}
