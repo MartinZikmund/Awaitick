@@ -20,4 +20,17 @@ public class ResourceStringsTests
 		Assert.IsEmpty(english.Except(czech), "only in English");
 		Assert.IsEmpty(czech.Except(english), "only in Czech");
 	}
+
+	[TestMethod]
+	[DataRow("en-US")]
+	[DataRow("cs-CZ")]
+	public void TheStoreErrorDialogHasAllItsStrings(string culture)
+	{
+		ReswStringLocalizer localizer = new(culture);
+
+		foreach (var key in new[] { "StoreError", "PurchaseNetworkError", "PurchaseServerError", "PurchaseUnknownError" })
+		{
+			Assert.IsFalse(localizer[key].ResourceNotFound, key);
+		}
+	}
 }
