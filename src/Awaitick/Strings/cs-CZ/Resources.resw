@@ -190,7 +190,7 @@
     <value>Upravit</value>
   </data>
   <data name="EditEvent" xml:space="preserve">
-    <value>Úpravit událost</value>
+    <value>Upravit událost</value>
   </data>
   <data name="EventName" xml:space="preserve">
     <value>Název události</value>
@@ -376,7 +376,7 @@
     <value>Ohodnotit</value>
   </data>
   <data name="FluentAwaitickPro" xml:space="preserve">
-    <value>Event Countdowny Pro</value>
+    <value>Awaitick Pro</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Více informací</value>
@@ -384,17 +384,8 @@
   <data name="PickColor" xml:space="preserve">
     <value>Vyberte barvu</value>
   </data>
-  <data name="Customization" xml:space="preserve">
-    <value>Přizpůsobení</value>
-  </data>
-  <data name="Pick" xml:space="preserve">
-    <value>Vybrat</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Vymazat</value>
-  </data>
-  <data name="Browse" xml:space="preserve">
-    <value>Procházet</value>
   </data>
   <data name="BackgroundImage" xml:space="preserve">
     <value>Pozadí obrázku</value>
@@ -402,14 +393,8 @@
   <data name="BackgroundImageOpacity" xml:space="preserve">
     <value>Průhlednost obrázku pozadí</value>
   </data>
-  <data name="BackgroundImagePosition" xml:space="preserve">
-    <value>Pozice obrázku pozadí</value>
-  </data>
   <data name="BackgroundColor" xml:space="preserve">
     <value>Barva pozadí</value>
-  </data>
-  <data name="BackgroundColorSettingDescription" xml:space="preserve">
-    <value>Barva pozadí události.</value>
   </data>
   <data name="ElementTheme_Default" xml:space="preserve">
     <value>Výchozí</value>
@@ -579,15 +564,6 @@
   <data name="Onboarding_StartApp" xml:space="preserve">
     <value>Přeskočit</value>
   </data>
-  <data name="DateDescription" xml:space="preserve">
-    <value>Datum konání události.</value>
-  </data>
-  <data name="TimeDescription" xml:space="preserve">
-    <value>Čas konání události.</value>
-  </data>
-  <data name="CelebrationDescription" xml:space="preserve">
-    <value>Text, který se zobrazí po dosažení času události!</value>
-  </data>
   <data name="Debugging" xml:space="preserve">
     <value>Ladění</value>
   </data>
@@ -665,9 +641,6 @@
   </data>
   <data name="SupportDevelopmentDescription" xml:space="preserve">
     <value>Pomozte podpořit průběžný vývoj aplikace.</value>
-  </data>
-  <data name="TextColorDescription" xml:space="preserve">
-    <value>Vyberte barvu textu odpočtu</value>
   </data>
   <data name="TextColor" xml:space="preserve">
     <value>Barva textu</value>
@@ -1367,5 +1340,161 @@
   </data>
   <data name="AllEvents" xml:space="preserve">
     <value>Všechny události</value>
+  </data>
+  <data name="Editor_When" xml:space="preserve">
+    <value>Kdy</value>
+  </data>
+  <data name="Editor_Style" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="Editor_Photo" xml:space="preserve">
+    <value>Fotka</value>
+  </data>
+  <data name="Editor_Party" xml:space="preserve">
+    <value>Oslava</value>
+  </data>
+  <data name="Editor_Panels" xml:space="preserve">
+    <value>Nastavení události</value>
+  </data>
+  <data name="Editor_Tomorrow" xml:space="preserve">
+    <value>Zítra</value>
+  </data>
+  <data name="Editor_InAWeek" xml:space="preserve">
+    <value>Za týden</value>
+  </data>
+  <data name="Editor_InAMonth" xml:space="preserve">
+    <value>Za měsíc</value>
+  </data>
+  <data name="Editor_MovingDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Editor_Layout" xml:space="preserve">
+    <value>Rozložení</value>
+  </data>
+  <data name="Editor_Font" xml:space="preserve">
+    <value>Písmo</value>
+  </data>
+  <data name="Editor_ProPreview" xml:space="preserve">
+    <value>Jen náhled. S Pro si ho ponecháte.</value>
+  </data>
+  <data name="Editor_OwnPhoto" xml:space="preserve">
+    <value>Vlastní fotka</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Barva</value>
+  </data>
+  <data name="Editor_RemoveColor" xml:space="preserve">
+    <value>Odebrat barvu</value>
+  </data>
+  <data name="Editor_NoPhoto" xml:space="preserve">
+    <value>Bez fotky</value>
+  </data>
+  <data name="Editor_Photos" xml:space="preserve">
+    <value>Fotky</value>
+  </data>
+  <data name="Editor_Movement" xml:space="preserve">
+    <value>Pohyb</value>
+  </data>
+  <data name="Editor_More" xml:space="preserve">
+    <value>Více</value>
+  </data>
+  <data name="Editor_PhotoStrength" xml:space="preserve">
+    <value>Síla fotky</value>
+  </data>
+  <data name="Editor_PhotoPosition" xml:space="preserve">
+    <value>Pozice fotky</value>
+  </data>
+  <data name="Editor_Message" xml:space="preserve">
+    <value>Až nastane čas, zobrazit</value>
+  </data>
+  <data name="Editor_Effect" xml:space="preserve">
+    <value>Oslavit s efektem</value>
+  </data>
+  <data name="Editor_TryIt" xml:space="preserve">
+    <value>Vyzkoušet</value>
+  </data>
+  <data name="TextColor_Automatic" xml:space="preserve">
+    <value>Automatická</value>
+  </data>
+  <data name="TextColor_Light" xml:space="preserve">
+    <value>Světlá</value>
+  </data>
+  <data name="TextColor_Dark" xml:space="preserve">
+    <value>Tmavá</value>
+  </data>
+  <data name="CountdownLayout_BigNumber" xml:space="preserve">
+    <value>Velké číslo</value>
+  </data>
+  <data name="CountdownLayout_Classic" xml:space="preserve">
+    <value>Klasické</value>
+  </data>
+  <data name="CountdownLayout_PhotoFirst" xml:space="preserve">
+    <value>Hlavně fotka</value>
+  </data>
+  <data name="CountdownLayout_Cards" xml:space="preserve">
+    <value>Kartičky</value>
+  </data>
+  <data name="CountdownLayout_Rings" xml:space="preserve">
+    <value>Kroužky</value>
+  </data>
+  <data name="CountdownLayout_Sleeps" xml:space="preserve">
+    <value>Spaní</value>
+  </data>
+  <data name="CountdownFont_Modern" xml:space="preserve">
+    <value>Moderní</value>
+  </data>
+  <data name="CountdownFont_Thin" xml:space="preserve">
+    <value>Tenké</value>
+  </data>
+  <data name="CountdownFont_Round" xml:space="preserve">
+    <value>Oblé</value>
+  </data>
+  <data name="CountdownFont_Elegant" xml:space="preserve">
+    <value>Elegantní</value>
+  </data>
+  <data name="CountdownFont_Handwritten" xml:space="preserve">
+    <value>Ručně psané</value>
+  </data>
+  <data name="CountdownFont_Digital" xml:space="preserve">
+    <value>Digitální</value>
+  </data>
+  <data name="PhotoMovement_Still" xml:space="preserve">
+    <value>Bez pohybu</value>
+  </data>
+  <data name="PhotoMovement_Drift" xml:space="preserve">
+    <value>Plynutí</value>
+  </data>
+  <data name="PhotoMovement_SlowZoom" xml:space="preserve">
+    <value>Pomalé přiblížení</value>
+  </data>
+  <data name="CelebrationEffect_Confetti" xml:space="preserve">
+    <value>Konfety</value>
+  </data>
+  <data name="CelebrationEffect_Fireworks" xml:space="preserve">
+    <value>Ohňostroj</value>
+  </data>
+  <data name="CelebrationEffect_Snow" xml:space="preserve">
+    <value>Sníh</value>
+  </data>
+  <data name="CelebrationEffect_None" xml:space="preserve">
+    <value>Nic</value>
+  </data>
+  <data name="DiscardChanges_Title" xml:space="preserve">
+    <value>Zahodit změny?</value>
+  </data>
+  <data name="DiscardChanges_Content" xml:space="preserve">
+    <value>Změny této události se ztratí.</value>
+  </data>
+  <data name="DiscardChanges_Discard" xml:space="preserve">
+    <value>Zahodit</value>
+  </data>
+  <data name="DiscardChanges_Keep" xml:space="preserve">
+    <value>Pokračovat v úpravách</value>
+  </data>
+  <data name="ProOnlyFeature_OwnPhoto" xml:space="preserve">
+    <value>Vlastní fotky jsou součástí Awaitick Pro. Dejte za čísla své blízké a svá místa.</value>
+  </data>
+  <data name="ProOnlyFeature_Layout" xml:space="preserve">
+    <value>Kartičky, Kroužky a Spaní jsou součástí Awaitick Pro. Ponechte si rozložení, které právě zkoušíte.</value>
   </data>
 </root>

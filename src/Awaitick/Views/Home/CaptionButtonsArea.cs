@@ -11,12 +11,12 @@ namespace Awaitick.Views.Home;
 /// </summary>
 internal sealed class CaptionButtonsArea
 {
-	private readonly FrameworkElement _buttons;
+	private readonly FrameworkElement[] _buttons;
 	private readonly Window? _window;
 	private bool _isPassingThrough;
-	private Windows.Foundation.Rect _passedThrough;
+	private Windows.Foundation.Rect[] _passedThrough = [];
 
-	public CaptionButtonsArea(FrameworkElement buttons, Window? window, bool hasCaptionButtons)
+	public CaptionButtonsArea(Window? window, bool hasCaptionButtons, params FrameworkElement[] buttons)
 	{
 		_buttons = buttons;
 		_window = hasCaptionButtons ? window : null;
@@ -34,7 +34,7 @@ internal sealed class CaptionButtonsArea
 		get
 		{
 #if !HAS_UNO
-			if (_window is not null && _buttons.XamlRoot is { } root && root.RasterizationScale > 0)
+			if (_window is not null && _buttons[0].XamlRoot is { } root && root.RasterizationScale > 0)
 			{
 				return _window.AppWindow.TitleBar.RightInset / root.RasterizationScale;
 			}
@@ -52,8 +52,11 @@ internal sealed class CaptionButtonsArea
 
 		_window.SizeChanged -= OnWindowSizeChanged;
 		_window.SizeChanged += OnWindowSizeChanged;
-		_buttons.LayoutUpdated -= OnButtonsLayoutUpdated;
-		_buttons.LayoutUpdated += OnButtonsLayoutUpdated;
+		foreach (var buttons in _buttons)
+		{
+			buttons.LayoutUpdated -= OnButtonsLayoutUpdated;
+			buttons.LayoutUpdated += OnButtonsLayoutUpdated;
+		}
 	}
 
 	public void Stop()
@@ -64,7 +67,11 @@ internal sealed class CaptionButtonsArea
 		}
 
 		_window.SizeChanged -= OnWindowSizeChanged;
-		_buttons.LayoutUpdated -= OnButtonsLayoutUpdated;
+		foreach (var buttons in _buttons)
+		{
+			buttons.LayoutUpdated -= OnButtonsLayoutUpdated;
+		}
+
 		SetPassthrough(false);
 	}
 
@@ -89,29 +96,34 @@ internal sealed class CaptionButtonsArea
 			return;
 		}
 
-		var area = Windows.Foundation.Rect.Empty;
-		if (_isPassingThrough && _buttons.XamlRoot is { } root && _buttons.ActualWidth > 0)
-		{
-			var bounds = _buttons.TransformToVisual(null).TransformBounds(new(0, 0, _buttons.ActualWidth, _buttons.ActualHeight));
-			var scale = root.RasterizationScale;
-			area = new(Math.Round(bounds.X * scale), Math.Round(bounds.Y * scale), Math.Round(bounds.Width * scale), Math.Round(bounds.Height * scale));
-		}
-
-		if (area == _passedThrough)
+		var areas = _isPassingThrough ? _buttons.Select(Area).Where(area => !area.IsEmpty).ToArray() : [];
+		if (areas.SequenceEqual(_passedThrough))
 		{
 			return;
 		}
 
-		_passedThrough = area;
+		_passedThrough = areas;
 		var source = InputNonClientPointerSource.GetForWindowId(_window.AppWindow.Id);
-		if (area.IsEmpty)
+		if (areas.Length == 0)
 		{
 			source.ClearRegionRects(NonClientRegionKind.Passthrough);
 		}
 		else
 		{
-			source.SetRegionRects(NonClientRegionKind.Passthrough, [new RectInt32((int)area.X, (int)area.Y, (int)area.Width, (int)area.Height)]);
+			source.SetRegionRects(NonClientRegionKind.Passthrough, areas.Select(area => new RectInt32((int)area.X, (int)area.Y, (int)area.Width, (int)area.Height)).ToArray());
 		}
 #endif
+	}
+
+	private static Windows.Foundation.Rect Area(FrameworkElement buttons)
+	{
+		if (buttons.XamlRoot is not { } root || buttons.ActualWidth <= 0 || buttons.Visibility != Visibility.Visible)
+		{
+			return Windows.Foundation.Rect.Empty;
+		}
+
+		var bounds = buttons.TransformToVisual(null).TransformBounds(new(0, 0, buttons.ActualWidth, buttons.ActualHeight));
+		var scale = root.RasterizationScale;
+		return new(Math.Round(bounds.X * scale), Math.Round(bounds.Y * scale), Math.Round(bounds.Width * scale), Math.Round(bounds.Height * scale));
 	}
 }

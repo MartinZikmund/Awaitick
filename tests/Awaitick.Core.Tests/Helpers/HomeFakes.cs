@@ -40,6 +40,8 @@ internal sealed class RecordingNavigationService : INavigationService
 		return true;
 	}
 
+	public bool RequestBack() => GoBack();
+
 	public void Initialize()
 	{
 	}

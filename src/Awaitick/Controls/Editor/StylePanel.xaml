@@ -1,0 +1,309 @@
+<local:EditorPanelBase
+    x:Class="Awaitick.Controls.Editor.StylePanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:layouts="using:Awaitick.Controls.Layouts"
+    xmlns:local="using:Awaitick.Controls.Editor"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml">
+
+    <local:EditorPanelBase.Resources>
+        <!--  The small drawings sit on the event's own photo, darkened a little, so they read like the real thing.  -->
+        <Style x:Key="SketchTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="LineHeight" Value="1" />
+            <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+        </Style>
+        <Style x:Key="LayoutThumbStyle" TargetType="Grid">
+            <Setter Property="Height" Value="52" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="#FF1A1D24" />
+        </Style>
+        <Style x:Key="SketchCardStyle" TargetType="Border">
+            <Setter Property="Width" Value="13" />
+            <Setter Property="Height" Value="19" />
+            <Setter Property="Background" Value="#AA000000" />
+            <Setter Property="BorderBrush" Value="#66FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
+        <Style x:Key="SketchRingStyle" TargetType="Ellipse">
+            <Setter Property="Width" Value="15" />
+            <Setter Property="Height" Value="15" />
+            <Setter Property="Stroke" Value="White" />
+            <Setter Property="StrokeThickness" Value="2.5" />
+        </Style>
+        <Style x:Key="ProBadgeStyle" TargetType="Border">
+            <Setter Property="Margin" Value="0,4,4,0" />
+            <Setter Property="Padding" Value="6,1" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Background" Value="{ThemeResource ProBrush}" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style x:Key="ProBadgeTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{ThemeResource ProForegroundBrush}" />
+        </Style>
+        <Style x:Key="LayoutLabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,5,0,3" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </local:EditorPanelBase.Resources>
+
+    <StackPanel>
+        <TextBlock Style="{StaticResource EditorPanelTitleTextBlockStyle}" Text="{xaml:Localize Key=Editor_Style}" />
+
+        <Grid
+            x:Name="Layouts"
+            AutomationProperties.Name="{xaml:Localize Key=Editor_Layout}"
+            ColumnSpacing="8"
+            RowSpacing="8"
+            XYFocusKeyboardNavigation="Enabled">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <RadioButton
+                x:Name="BigNumberLayout"
+                AutomationProperties.AutomationId="Layout_BigNumber"
+                AutomationProperties.Name="{xaml:Localize Key=CountdownLayout_BigNumber}"
+                GroupName="Layout"
+                Style="{StaticResource LayoutTileRadioButtonStyle}"
+                Tag="BigNumber">
+                <StackPanel>
+                    <Grid x:Name="BigNumberThumb" Style="{StaticResource LayoutThumbStyle}">
+                        <TextBlock
+                            Margin="8,0,0,4"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            FontSize="28"
+                            Style="{StaticResource SketchTextStyle}"
+                            Text="{x:Bind local:StylePanel.ShortDays(ViewModel.Preview.DaysLeft), Mode=OneWay}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource LayoutLabelStyle}" Text="{xaml:Localize Key=CountdownLayout_BigNumber}" />
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton
+                Grid.Column="1"
+                AutomationProperties.AutomationId="Layout_Classic"
+                AutomationProperties.Name="{xaml:Localize Key=CountdownLayout_Classic}"
+                GroupName="Layout"
+                Style="{StaticResource LayoutTileRadioButtonStyle}"
+                Tag="Classic">
+                <StackPanel>
+                    <Grid x:Name="ClassicThumb" Style="{StaticResource LayoutThumbStyle}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="20"
+                                Style="{StaticResource SketchTextStyle}"
+                                Text="{x:Bind local:StylePanel.ShortDays(ViewModel.Preview.DaysLeft), Mode=OneWay}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                CharacterSpacing="300"
+                                FontSize="9"
+                                Style="{StaticResource SketchTextStyle}"
+                                Text="14 09 32" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource LayoutLabelStyle}" Text="{xaml:Localize Key=CountdownLayout_Classic}" />
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton
+                Grid.Column="2"
+                AutomationProperties.AutomationId="Layout_Cards"
+                AutomationProperties.Name="{xaml:Localize Key=CountdownLayout_Cards}"
+                GroupName="Layout"
+                Style="{StaticResource LayoutTileRadioButtonStyle}"
+                Tag="Cards">
+                <StackPanel>
+                    <Grid x:Name="CardsThumb" Style="{StaticResource LayoutThumbStyle}">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="3">
+                            <Border Style="{StaticResource SketchCardStyle}" />
+                            <Border Style="{StaticResource SketchCardStyle}" />
+                            <Border Style="{StaticResource SketchCardStyle}" />
+                            <Border Style="{StaticResource SketchCardStyle}" />
+                        </StackPanel>
+                        <Border Style="{StaticResource ProBadgeStyle}" Visibility="{x:Bind local:WhenPanel.Hide(ViewModel.HasProLicense), Mode=OneWay}">
+                            <TextBlock Style="{StaticResource ProBadgeTextStyle}" Text="{xaml:Localize Key=Pro}" />
+                        </Border>
+                    </Grid>
+                    <TextBlock Style="{StaticResource LayoutLabelStyle}" Text="{xaml:Localize Key=CountdownLayout_Cards}" />
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton
+                Grid.Row="1"
+                AutomationProperties.AutomationId="Layout_Rings"
+                AutomationProperties.Name="{xaml:Localize Key=CountdownLayout_Rings}"
+                GroupName="Layout"
+                Style="{StaticResource LayoutTileRadioButtonStyle}"
+                Tag="Rings">
+                <StackPanel>
+                    <Grid x:Name="RingsThumb" Style="{StaticResource LayoutThumbStyle}">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="4">
+                            <Ellipse Style="{StaticResource SketchRingStyle}" />
+                            <Ellipse Style="{StaticResource SketchRingStyle}" />
+                            <Ellipse Style="{StaticResource SketchRingStyle}" />
+                            <Ellipse Style="{StaticResource SketchRingStyle}" />
+                        </StackPanel>
+                        <Border Style="{StaticResource ProBadgeStyle}" Visibility="{x:Bind local:WhenPanel.Hide(ViewModel.HasProLicense), Mode=OneWay}">
+                            <TextBlock Style="{StaticResource ProBadgeTextStyle}" Text="{xaml:Localize Key=Pro}" />
+                        </Border>
+                    </Grid>
+                    <TextBlock Style="{StaticResource LayoutLabelStyle}" Text="{xaml:Localize Key=CountdownLayout_Rings}" />
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton
+                Grid.Row="1"
+                Grid.Column="1"
+                AutomationProperties.AutomationId="Layout_Sleeps"
+                AutomationProperties.Name="{xaml:Localize Key=CountdownLayout_Sleeps}"
+                GroupName="Layout"
+                Style="{StaticResource LayoutTileRadioButtonStyle}"
+                Tag="Sleeps">
+                <StackPanel>
+                    <Grid x:Name="SleepsThumb" Style="{StaticResource LayoutThumbStyle}">
+                        <TextBlock
+                            Margin="8,0,24,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            MaxLines="2"
+                            Style="{StaticResource SketchTextStyle}"
+                            Text="{x:Bind ViewModel.Preview.SleepsText, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                        <Border Style="{StaticResource ProBadgeStyle}" Visibility="{x:Bind local:WhenPanel.Hide(ViewModel.HasProLicense), Mode=OneWay}">
+                            <TextBlock Style="{StaticResource ProBadgeTextStyle}" Text="{xaml:Localize Key=Pro}" />
+                        </Border>
+                    </Grid>
+                    <TextBlock Style="{StaticResource LayoutLabelStyle}" Text="{xaml:Localize Key=CountdownLayout_Sleeps}" />
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton
+                Grid.Row="1"
+                Grid.Column="2"
+                AutomationProperties.AutomationId="Layout_PhotoFirst"
+                AutomationProperties.Name="{xaml:Localize Key=CountdownLayout_PhotoFirst}"
+                GroupName="Layout"
+                Style="{StaticResource LayoutTileRadioButtonStyle}"
+                Tag="PhotoFirst">
+                <StackPanel>
+                    <Grid x:Name="PhotoFirstThumb" Style="{StaticResource LayoutThumbStyle}">
+                        <Border
+                            Margin="6"
+                            Padding="6,3"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Background="#AA000000"
+                            CornerRadius="8">
+                            <TextBlock
+                                FontSize="10"
+                                Style="{StaticResource SketchTextStyle}"
+                                Text="{x:Bind local:StylePanel.DaysWithLabel(ViewModel.Preview.DaysLeft), Mode=OneWay}" />
+                        </Border>
+                    </Grid>
+                    <TextBlock Style="{StaticResource LayoutLabelStyle}" Text="{xaml:Localize Key=CountdownLayout_PhotoFirst}" />
+                </StackPanel>
+            </RadioButton>
+        </Grid>
+
+        <!--  Fonts: the event's days in each of them.  -->
+        <ScrollViewer
+            Margin="0,12,0,0"
+            HorizontalScrollBarVisibility="Auto"
+            HorizontalScrollMode="Enabled"
+            VerticalScrollBarVisibility="Disabled"
+            VerticalScrollMode="Disabled">
+            <StackPanel
+                x:Name="Fonts"
+                Padding="0,0,0,4"
+                AutomationProperties.Name="{xaml:Localize Key=Editor_Font}"
+                Orientation="Horizontal"
+                Spacing="6"
+                XYFocusKeyboardNavigation="Enabled" />
+        </ScrollViewer>
+
+        <TextBlock Style="{StaticResource EditorLabelTextBlockStyle}" Text="{xaml:Localize Key=TextColor}" />
+        <toolkit:WrapPanel
+            AutomationProperties.Name="{xaml:Localize Key=TextColor}"
+            HorizontalSpacing="6"
+            VerticalSpacing="6"
+            XYFocusKeyboardNavigation="Enabled">
+            <RadioButton
+                x:Name="AutomaticText"
+                AutomationProperties.AutomationId="TextColor_Automatic"
+                Content="{xaml:Localize Key=TextColor_Automatic}"
+                GroupName="TextColor"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Default" />
+            <RadioButton
+                x:Name="LightText"
+                AutomationProperties.AutomationId="TextColor_Light"
+                Content="{xaml:Localize Key=TextColor_Light}"
+                GroupName="TextColor"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Light" />
+            <RadioButton
+                x:Name="DarkText"
+                AutomationProperties.AutomationId="TextColor_Dark"
+                Content="{xaml:Localize Key=TextColor_Dark}"
+                GroupName="TextColor"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Dark" />
+        </toolkit:WrapPanel>
+
+        <!--  A free user trying a Pro layout.  -->
+        <Grid
+            Margin="0,14,0,0"
+            Padding="12,8,8,8"
+            Background="{ThemeResource ProTintBrush}"
+            BorderBrush="{ThemeResource ProBrush}"
+            BorderThickness="1"
+            ColumnSpacing="10"
+            CornerRadius="8"
+            Visibility="{x:Bind local:WhenPanel.Show(ViewModel.IsPreviewingProLayout), Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                VerticalAlignment="Center"
+                Text="{xaml:Localize Key=Editor_ProPreview}"
+                TextWrapping="WrapWholeWords" />
+            <Button
+                Grid.Column="1"
+                AutomationProperties.AutomationId="EditorGetPro"
+                Background="{ThemeResource ProBrush}"
+                Command="{x:Bind ViewModel.GetProCommand, Mode=OneWay}"
+                Content="{xaml:Localize Key=GetPro}"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource ProForegroundBrush}"
+                Style="{StaticResource ChipButtonStyle}" />
+        </Grid>
+    </StackPanel>
+</local:EditorPanelBase>

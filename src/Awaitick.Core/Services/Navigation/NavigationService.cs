@@ -82,11 +82,13 @@ public class NavigationService : INavigationService
 	// Left unhandled, the platform does what it does, such as closing the app.
 	private void NavigationManagerBackRequested(object? sender, BackRequestedEventArgs e)
 	{
-		if ((Frame.Content is IHandlesBack page && page.TryHandleBack()) || GoBack())
+		if (RequestBack())
 		{
 			e.Handled = true;
 		}
 	}
+
+	public bool RequestBack() => (Frame.Content is IHandlesBack page && page.TryHandleBack()) || GoBack();
 
 	public void ClearBackStack()
 	{

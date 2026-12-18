@@ -14,6 +14,11 @@ public interface INavigationService
 
 	bool GoBack();
 
+	/// <summary>
+	/// A back button or key: the page may handle it first (<see cref="IHandlesBack"/>), otherwise the app goes back.
+	/// </summary>
+	bool RequestBack();
+
 	bool CanGoBack { get; }
 
 	void Initialize();

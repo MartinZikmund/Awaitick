@@ -26,5 +26,5 @@ public sealed partial class PageHeaderControl : UserControl
 			new PropertyMetadata(""));
 
 	private void OnBackClick(object sender, RoutedEventArgs e) =>
-		Shell?.ServiceProvider.GetRequiredService<INavigationService>().GoBack();
+		Shell?.ServiceProvider.GetRequiredService<INavigationService>().RequestBack();
 }

@@ -1,0 +1,166 @@
+<local:EditorPanelBase
+    x:Class="Awaitick.Controls.Editor.PhotoPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls.Editor"
+    xmlns:models="using:Awaitick.Core.Models"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml">
+
+    <StackPanel>
+        <TextBlock Style="{StaticResource EditorPanelTitleTextBlockStyle}" Text="{xaml:Localize Key=Editor_Photo}" />
+
+
+        <toolkit:WrapPanel
+            HorizontalSpacing="6"
+            VerticalSpacing="6"
+            XYFocusKeyboardNavigation="Enabled">
+            <Button
+                AutomationProperties.AutomationId="PickOwnPhoto"
+                AutomationProperties.Name="{xaml:Localize Key=Editor_OwnPhoto}"
+                Command="{x:Bind ViewModel.PickBackgroundImageCommand, Mode=OneWay}"
+                Style="{StaticResource ChipButtonStyle}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="16" Glyph="&#xEB9F;" />
+                    <TextBlock Text="{xaml:Localize Key=Editor_OwnPhoto}" />
+                    <Border
+                        Padding="6,1"
+                        VerticalAlignment="Center"
+                        Background="{ThemeResource ProBrush}"
+                        CornerRadius="8"
+                        Visibility="{x:Bind local:WhenPanel.Hide(ViewModel.HasProLicense), Mode=OneWay}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="Bold"
+                            Foreground="{ThemeResource ProForegroundBrush}"
+                            Text="{xaml:Localize Key=Pro}" />
+                    </Border>
+                </StackPanel>
+            </Button>
+            <Button
+                AutomationProperties.AutomationId="PickColor"
+                AutomationProperties.Name="{xaml:Localize Key=Editor_Color}"
+                Command="{x:Bind ViewModel.PickBackgroundColorCommand, Mode=OneWay}"
+                Style="{StaticResource ChipButtonStyle}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon
+                        FontSize="16"
+                        Glyph="&#xE790;"
+                        Visibility="{x:Bind local:WhenPanel.Hide(ViewModel.IsBackgroundColorSet), Mode=OneWay}" />
+                    <Border
+                        Width="16"
+                        Height="16"
+                        VerticalAlignment="Center"
+                        Background="{x:Bind local:PhotoPanel.Brush(ViewModel.BackgroundColor), Mode=OneWay}"
+                        BorderBrush="{ThemeResource PillBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Visibility="{x:Bind ViewModel.IsBackgroundColorSet, Mode=OneWay}" />
+                    <TextBlock Text="{xaml:Localize Key=Editor_Color}" />
+                </StackPanel>
+            </Button>
+            <Button
+                AutomationProperties.AutomationId="RemoveColor"
+                AutomationProperties.Name="{xaml:Localize Key=Editor_RemoveColor}"
+                Command="{x:Bind ViewModel.RemoveBackgroundColorCommand, Mode=OneWay}"
+                Style="{StaticResource IconPillButtonStyle}"
+                ToolTipService.ToolTip="{xaml:Localize Key=Editor_RemoveColor}"
+                Visibility="{x:Bind ViewModel.IsBackgroundColorSet, Mode=OneWay}">
+                <FontIcon FontSize="14" Glyph="&#xE711;" />
+            </Button>
+            <Button
+                AutomationProperties.AutomationId="RemovePhoto"
+                Command="{x:Bind ViewModel.RemoveBackgroundImageCommand, Mode=OneWay}"
+                Content="{xaml:Localize Key=Editor_NoPhoto}"
+                Style="{StaticResource ChipButtonStyle}"
+                Visibility="{x:Bind ViewModel.IsBackgroundImageSet, Mode=OneWay}" />
+        </toolkit:WrapPanel>
+
+        <TextBlock Style="{StaticResource EditorLabelTextBlockStyle}" Text="{xaml:Localize Key=Editor_Movement}" />
+        <toolkit:WrapPanel
+            AutomationProperties.Name="{xaml:Localize Key=Editor_Movement}"
+            HorizontalSpacing="6"
+            VerticalSpacing="6"
+            XYFocusKeyboardNavigation="Enabled">
+            <RadioButton
+                x:Name="StillMovement"
+                AutomationProperties.AutomationId="Movement_Still"
+                Content="{xaml:Localize Key=PhotoMovement_Still}"
+                GroupName="Movement"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Still" />
+            <RadioButton
+                x:Name="DriftMovement"
+                AutomationProperties.AutomationId="Movement_Drift"
+                Content="{xaml:Localize Key=PhotoMovement_Drift}"
+                GroupName="Movement"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Drift" />
+            <RadioButton
+                x:Name="ZoomMovement"
+                AutomationProperties.AutomationId="Movement_SlowZoom"
+                Content="{xaml:Localize Key=PhotoMovement_SlowZoom}"
+                GroupName="Movement"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="SlowZoom" />
+        </toolkit:WrapPanel>
+
+        <Expander
+            Margin="0,14,0,0"
+            Padding="16,8,16,12"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            AutomationProperties.AutomationId="PhotoMore"
+            Header="{xaml:Localize Key=Editor_More}">
+            <StackPanel>
+                <Slider
+                    AutomationProperties.AutomationId="PhotoStrength"
+                    Header="{xaml:Localize Key=Editor_PhotoStrength}"
+                    IsEnabled="{x:Bind ViewModel.IsBackgroundImageSet, Mode=OneWay}"
+                    Maximum="100"
+                    Minimum="0"
+                    StepFrequency="1"
+                    Value="{x:Bind ViewModel.BackgroundImageOpacityPercent, Mode=TwoWay}" />
+                <Slider
+                    AutomationProperties.AutomationId="PhotoPosition"
+                    Header="{xaml:Localize Key=Editor_PhotoPosition}"
+                    IsEnabled="{x:Bind ViewModel.IsBackgroundImageSet, Mode=OneWay}"
+                    IsThumbToolTipEnabled="False"
+                    LargeChange="0.1"
+                    Maximum="1"
+                    Minimum="0"
+                    SmallChange="0.05"
+                    StepFrequency="0.01"
+                    Value="{x:Bind ViewModel.BackgroundImageVerticalPosition, Mode=TwoWay}" />
+            </StackPanel>
+        </Expander>
+
+        <TextBlock Style="{StaticResource EditorLabelTextBlockStyle}" Text="{xaml:Localize Key=Editor_Photos}" />
+        <GridView
+            x:Name="Photos"
+            Margin="0,0,-4,0"
+            AutomationProperties.AutomationId="BuiltInPhotos"
+            AutomationProperties.Name="{xaml:Localize Key=Editor_Photos}"
+            ItemsSource="{x:Bind ViewModel.DefaultBackgrounds, Mode=OneWay}"
+            ScrollViewer.VerticalScrollMode="Disabled"
+            SelectedItem="{x:Bind ViewModel.SelectedDefaultBackground, Mode=TwoWay}"
+            SelectionMode="Single"
+            SizeChanged="OnPhotosSizeChanged">
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="models:DefaultBackground">
+                    <Image AutomationProperties.Name="{x:Bind local:PhotoPanel.PhotoName(BackgroundUri)}" Stretch="UniformToFill">
+                        <Image.Source>
+                            <BitmapImage DecodePixelWidth="200" UriSource="{x:Bind ThumbnailUri}" />
+                        </Image.Source>
+                    </Image>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+            <GridView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                    <Setter Property="Margin" Value="0,0,4,4" />
+                    <Setter Property="CornerRadius" Value="6" />
+                </Style>
+            </GridView.ItemContainerStyle>
+        </GridView>
+    </StackPanel>
+</local:EditorPanelBase>

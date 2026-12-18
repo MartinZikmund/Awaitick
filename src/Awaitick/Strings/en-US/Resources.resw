@@ -384,17 +384,8 @@
   <data name="PickColor" xml:space="preserve">
     <value>Pick a color</value>
   </data>
-  <data name="Customization" xml:space="preserve">
-    <value>Customization</value>
-  </data>
-  <data name="Pick" xml:space="preserve">
-    <value>Pick</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Clear</value>
-  </data>
-  <data name="Browse" xml:space="preserve">
-    <value>Browse</value>
   </data>
   <data name="BackgroundImage" xml:space="preserve">
     <value>Background image</value>
@@ -402,14 +393,8 @@
   <data name="BackgroundImageOpacity" xml:space="preserve">
     <value>Background image opacity</value>
   </data>
-  <data name="BackgroundImagePosition" xml:space="preserve">
-    <value>Background image position</value>
-  </data>
   <data name="BackgroundColor" xml:space="preserve">
     <value>Background color</value>
-  </data>
-  <data name="BackgroundColorSettingDescription" xml:space="preserve">
-    <value>Color of the event background.</value>
   </data>
   <data name="ElementTheme_Default" xml:space="preserve">
     <value>Default</value>
@@ -579,15 +564,6 @@
   <data name="Onboarding_StartApp" xml:space="preserve">
     <value>Skip</value>
   </data>
-  <data name="DateDescription" xml:space="preserve">
-    <value>Date of the event.</value>
-  </data>
-  <data name="TimeDescription" xml:space="preserve">
-    <value>Time of day of the event.</value>
-  </data>
-  <data name="CelebrationDescription" xml:space="preserve">
-    <value>Text that will be shown when the event time comes!</value>
-  </data>
   <data name="Debugging" xml:space="preserve">
     <value>Debugging</value>
   </data>
@@ -665,9 +641,6 @@
   </data>
   <data name="SupportDevelopmentDescription" xml:space="preserve">
     <value>Help support ongoing development of the app.</value>
-  </data>
-  <data name="TextColorDescription" xml:space="preserve">
-    <value>Choose the countdown's text color</value>
   </data>
   <data name="TextColor" xml:space="preserve">
     <value>Text color</value>
@@ -1367,5 +1340,161 @@
   </data>
   <data name="AllEvents" xml:space="preserve">
     <value>All events</value>
+  </data>
+  <data name="Editor_When" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="Editor_Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Editor_Photo" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="Editor_Party" xml:space="preserve">
+    <value>Party</value>
+  </data>
+  <data name="Editor_Panels" xml:space="preserve">
+    <value>Event settings</value>
+  </data>
+  <data name="Editor_Tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="Editor_InAWeek" xml:space="preserve">
+    <value>In a week</value>
+  </data>
+  <data name="Editor_InAMonth" xml:space="preserve">
+    <value>In a month</value>
+  </data>
+  <data name="Editor_MovingDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Editor_Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Editor_Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Editor_ProPreview" xml:space="preserve">
+    <value>Just a preview. Keep it with Pro.</value>
+  </data>
+  <data name="Editor_OwnPhoto" xml:space="preserve">
+    <value>Your photo</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Editor_RemoveColor" xml:space="preserve">
+    <value>Remove color</value>
+  </data>
+  <data name="Editor_NoPhoto" xml:space="preserve">
+    <value>No photo</value>
+  </data>
+  <data name="Editor_Photos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="Editor_Movement" xml:space="preserve">
+    <value>Movement</value>
+  </data>
+  <data name="Editor_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Editor_PhotoStrength" xml:space="preserve">
+    <value>Photo strength</value>
+  </data>
+  <data name="Editor_PhotoPosition" xml:space="preserve">
+    <value>Photo position</value>
+  </data>
+  <data name="Editor_Message" xml:space="preserve">
+    <value>When it's time, say</value>
+  </data>
+  <data name="Editor_Effect" xml:space="preserve">
+    <value>Celebrate with</value>
+  </data>
+  <data name="Editor_TryIt" xml:space="preserve">
+    <value>Try it</value>
+  </data>
+  <data name="TextColor_Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="TextColor_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="TextColor_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="CountdownLayout_BigNumber" xml:space="preserve">
+    <value>Big number</value>
+  </data>
+  <data name="CountdownLayout_Classic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="CountdownLayout_PhotoFirst" xml:space="preserve">
+    <value>Photo first</value>
+  </data>
+  <data name="CountdownLayout_Cards" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="CountdownLayout_Rings" xml:space="preserve">
+    <value>Rings</value>
+  </data>
+  <data name="CountdownLayout_Sleeps" xml:space="preserve">
+    <value>Sleeps</value>
+  </data>
+  <data name="CountdownFont_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="CountdownFont_Thin" xml:space="preserve">
+    <value>Thin</value>
+  </data>
+  <data name="CountdownFont_Round" xml:space="preserve">
+    <value>Round</value>
+  </data>
+  <data name="CountdownFont_Elegant" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="CountdownFont_Handwritten" xml:space="preserve">
+    <value>Handwritten</value>
+  </data>
+  <data name="CountdownFont_Digital" xml:space="preserve">
+    <value>Digital</value>
+  </data>
+  <data name="PhotoMovement_Still" xml:space="preserve">
+    <value>Still</value>
+  </data>
+  <data name="PhotoMovement_Drift" xml:space="preserve">
+    <value>Drift</value>
+  </data>
+  <data name="PhotoMovement_SlowZoom" xml:space="preserve">
+    <value>Slow zoom</value>
+  </data>
+  <data name="CelebrationEffect_Confetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
+  <data name="CelebrationEffect_Fireworks" xml:space="preserve">
+    <value>Fireworks</value>
+  </data>
+  <data name="CelebrationEffect_Snow" xml:space="preserve">
+    <value>Snow</value>
+  </data>
+  <data name="CelebrationEffect_None" xml:space="preserve">
+    <value>Nothing</value>
+  </data>
+  <data name="DiscardChanges_Title" xml:space="preserve">
+    <value>Discard changes?</value>
+  </data>
+  <data name="DiscardChanges_Content" xml:space="preserve">
+    <value>What you changed on this event will be lost.</value>
+  </data>
+  <data name="DiscardChanges_Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="DiscardChanges_Keep" xml:space="preserve">
+    <value>Keep editing</value>
+  </data>
+  <data name="ProOnlyFeature_OwnPhoto" xml:space="preserve">
+    <value>Your own photos are part of Awaitick Pro. Put your people and places behind the numbers.</value>
+  </data>
+  <data name="ProOnlyFeature_Layout" xml:space="preserve">
+    <value>Cards, Rings and Sleeps are part of Awaitick Pro. Keep the layout you are trying.</value>
   </data>
 </root>

@@ -26,6 +26,7 @@
             <StaticResource x:Key="PanelBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
             <SolidColorBrush x:Key="ProBrush" Color="#F8D605" />
             <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
+            <SolidColorBrush x:Key="ProTintBrush" Color="#26F8D605" />
             <SolidColorBrush x:Key="TileTextBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TileBorderBrush" Color="Transparent" />
@@ -65,6 +66,7 @@
             <StaticResource x:Key="PanelBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
             <SolidColorBrush x:Key="ProBrush" Color="#F8D605" />
             <SolidColorBrush x:Key="ProForegroundBrush" Color="#222222" />
+            <SolidColorBrush x:Key="ProTintBrush" Color="#26F8D605" />
             <SolidColorBrush x:Key="TileTextBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TileBorderBrush" Color="Transparent" />
@@ -94,6 +96,7 @@
             <SolidColorBrush x:Key="PanelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="ProBrush" Color="{ThemeResource SystemColorHighlightColor}" />
             <SolidColorBrush x:Key="ProForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="ProTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="TileTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TileCurrentBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
             <SolidColorBrush x:Key="TileBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />

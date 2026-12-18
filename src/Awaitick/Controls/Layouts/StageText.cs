@@ -1,4 +1,6 @@
 using Awaitick.Core.Services.Display;
+using Awaitick.Services.Localization;
+using Windows.UI;
 
 namespace Awaitick.Controls.Layouts;
 
@@ -13,6 +15,15 @@ public static class StageText
 	public static string Label(CountdownUnit unit, int value) => CountdownUnits.Current.Label(unit, value);
 
 	public static string DaysLabel(int days) => Label(CountdownUnit.Days, days);
+
+	/// <summary>
+	/// The editable name is as wide as its text, or as its placeholder while empty.
+	/// </summary>
+	public static string NameOrPlaceholder(string? name) => string.IsNullOrEmpty(name) ? Placeholder : name;
+
+	public static string Placeholder => Localizer.Instance.GetString("EventName");
+
+	public static Brush Faded(Color color) => new SolidColorBrush(Color.FromArgb((byte)(color.A * 0.6), color.R, color.G, color.B));
 
 	public static string HoursShort => CountdownUnits.Current.ShortLabel(CountdownUnit.Hours);
 

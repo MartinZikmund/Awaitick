@@ -164,7 +164,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		_idle = new HomeIdle(viewModel.Home, this, Dots, IsSomethingOpen);
 		_idle.Start();
 		_caption?.Stop();
-		_caption = new CaptionButtonsArea(TopBar, (Application.Current as CountdownsApp)?.MainWindow, Shell?.HasCustomTitleBar == true);
+		_caption = new CaptionButtonsArea((Application.Current as CountdownsApp)?.MainWindow, Shell?.HasCustomTitleBar == true, TopBar);
 		_caption.Changed += OnCaptionChanged;
 		_caption.Start();
 		UpdateEvents();

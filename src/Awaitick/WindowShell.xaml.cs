@@ -102,6 +102,9 @@ public sealed partial class WindowShell : Page, IWindowShell
 	{
 		var blendsInTitleBar = InnerFrame.Content is IBlendsInTitleBar page && page.BlendsInTitleBar;
 
+		// A page that blends into the title bar brings its own way back.
+		BackButton.Visibility = blendsInTitleBar ? Visibility.Collapsed : Visibility.Visible;
+
 		if (blendsInTitleBar)
 		{
 			TitleBar.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);

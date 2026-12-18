@@ -86,7 +86,7 @@
                 MaxLines="{x:Bind NameMaxLines, Mode=OneWay}"
                 Opacity="0"
                 SizeChanged="OnNameSizerSizeChanged"
-                Text="{x:Bind State.EditableName, Mode=OneWay}"
+                Text="{x:Bind local:StageText.NameOrPlaceholder(State.EditableName), Mode=OneWay}"
                 TextWrapping="Wrap" />
             <TextBox
                 x:Name="NameBox"
@@ -96,6 +96,8 @@
                 FontSize="{x:Bind NameSize, Mode=OneWay}"
                 FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
                 Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                PlaceholderForeground="{x:Bind local:StageText.Faded(State.TextColor), Mode=OneWay}"
+                PlaceholderText="{x:Bind local:StageText.Placeholder}"
                 Style="{StaticResource StageTextBoxStyle}"
                 Text="{x:Bind State.EditableName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 TextAlignment="{x:Bind TextAlignment, Mode=OneWay}">
