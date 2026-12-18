@@ -78,8 +78,9 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 	// Get Pro waits for the events: the welcome page has only Settings.
 	public static Visibility ShowGetPro(bool hasEvents, bool hasProLicense) => Show(hasEvents && !hasProLicense);
 
-	// While the event celebrates, if it has an effect to play.
-	public static Visibility ShowCelebrateAgain(bool isCelebrating, CelebrationEffect effect) => Show(isCelebrating && effect != CelebrationEffect.None);
+	// While the event celebrates, if it has an effect and effects can play.
+	public static Visibility ShowCelebrateAgain(bool isCelebrating, CelebrationEffect effect, bool canCelebrate) =>
+		Show(isCelebrating && effect != CelebrationEffect.None && canCelebrate);
 
 	public static string FullScreenText(bool isFullScreen) => Localizer.Instance.GetString(isFullScreen ? "ExitFullScreen" : "FullScreen");
 

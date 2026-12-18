@@ -465,6 +465,10 @@ public partial class CountdownEditorViewModel : PageViewModel
 		{
 			return;
 		}
+		finally
+		{
+			trying.Dispose();
+		}
 
 		if (_tryingCelebration == trying)
 		{

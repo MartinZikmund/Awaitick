@@ -68,7 +68,7 @@
                     Click="OnCelebrateAgainClick"
                     Style="{StaticResource PillButtonStyle}"
                     ToolTipService.ToolTip="{xaml:Localize Key=CelebrateAgain}"
-                    Visibility="{x:Bind local:MainView.ShowCelebrateAgain(ViewModel.Current.IsCelebrating, ViewModel.Current.Effect), Mode=OneWay, FallbackValue=Collapsed}">
+                    Visibility="{x:Bind local:MainView.ShowCelebrateAgain(ViewModel.Current.IsCelebrating, ViewModel.Current.Effect, Stage.CanCelebrate), Mode=OneWay, FallbackValue=Collapsed}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon FontSize="16" Glyph="&#xEC24;" />
                         <TextBlock x:Name="CelebrateAgainLabel" Text="{xaml:Localize Key=CelebrateAgain}" />

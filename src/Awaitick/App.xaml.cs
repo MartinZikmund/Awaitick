@@ -280,6 +280,7 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddScoped<IImagePickerService, ImagePickerService>();
 		services.AddSingleton<IDefaultBackgrounds, DefaultBackgrounds>();
 		services.AddSingleton<IPhotoToneReader, PhotoToneReader>();
+		services.AddSingleton<CelebrationCue>();
 		services.AddSingleton<IFileService, FileService>();
 		services.AddSingleton<ITileService, TileService>();
 		services.AddSingleton<IMailService, MailService>();

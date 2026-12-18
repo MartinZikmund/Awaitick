@@ -44,20 +44,26 @@ public sealed partial class CelebrationOverlay : Grid
 	public event EventHandler? IsPlayingChanged;
 
 	/// <summary>
+	/// Effects may play: the system allows animations and high contrast is off.
+	/// </summary>
+	public bool CanPlay => _uiSettings.AnimationsEnabled && !_accessibility.HighContrast;
+
+	/// <summary>
 	/// Plays the effect from the start, stopping one that is playing.
 	/// </summary>
-	public void Play(CelebrationEffect effect)
+	/// <returns>Whether it started; not when effects cannot play, or the overlay is not on screen or has no size.</returns>
+	public bool Play(CelebrationEffect effect)
 	{
 		Stop();
-		if (!IsLoaded || !_uiSettings.AnimationsEnabled || _accessibility.HighContrast || XamlRoot?.IsHostVisible == false)
+		if (!IsLoaded || !CanPlay || XamlRoot?.IsHostVisible == false)
 		{
-			return;
+			return false;
 		}
 
 		var pieces = CelebrationPlanner.Plan(effect, ActualWidth, ActualHeight, Environment.TickCount);
 		if (pieces.Count == 0)
 		{
-			return;
+			return false;
 		}
 
 		var container = _container ??= CreateContainer();
@@ -76,6 +82,7 @@ public sealed partial class CelebrationOverlay : Grid
 		_end.Interval = CelebrationPlanner.Length;
 		_end.Start();
 		SetPlaying(true);
+		return true;
 	}
 
 	public void Stop()

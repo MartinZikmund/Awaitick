@@ -27,7 +27,6 @@ public sealed partial class EventStage : UserControl
 	private static readonly Color DarkText = Microsoft.UI.Colors.Black;
 
 	private readonly StageState _state = new();
-	private readonly CelebrationCue _cue = new();
 	private readonly AccessibilitySettings _accessibility = new();
 	private readonly UISettings _uiSettings = new();
 	private readonly DispatcherQueueTimer _speechTimer;
@@ -37,6 +36,8 @@ public sealed partial class EventStage : UserControl
 	private PhotoTone? _tone;
 	private Uri? _toneSource;
 	private Storyboard? _slide;
+	private Storyboard? _pop;
+	private XamlRoot? _xamlRoot;
 	private Color _shadeColor = Microsoft.UI.Colors.Black;
 	private double _shadeStrength;
 	private bool _isShadeOutdated;
@@ -62,12 +63,16 @@ public sealed partial class EventStage : UserControl
 		_state.PropertyChanged += OnStatePropertyChanged;
 		Loaded += OnLoaded;
 		Unloaded += OnUnloaded;
-		SizeChanged += (_, _) => Place();
+		SizeChanged += (_, _) =>
+		{
+			Place();
+			CueCelebration();
+		};
 		ActualThemeChanged += (_, _) => UpdateLook();
 		LayoutBox.SizeChanged += (_, _) => _isShadeOutdated = true;
 		CelebrationPanel.SizeChanged += (_, _) => _isShadeOutdated = true;
-		Effects.IsPlayingChanged += (_, _) => Photo.WatchesAnimations = Effects.IsPlaying;
-		Photo.AnimationsTurnedOff += (_, _) => Effects.Stop();
+		Effects.IsPlayingChanged += (_, _) => UpdateWatching();
+		Photo.AnimationsChanged += (_, _) => UpdateCanCelebrate();
 	}
 
 	public event EventHandler? DateRequested;
@@ -79,7 +84,7 @@ public sealed partial class EventStage : UserControl
 	}
 
 	public static DependencyProperty CountdownProperty { get; } =
-		DependencyProperty.Register(nameof(Countdown), typeof(CountdownViewModel), typeof(EventStage), new PropertyMetadata(null, (d, _) => ((EventStage)d).OnCountdownChanged()));
+		DependencyProperty.Register(nameof(Countdown), typeof(CountdownViewModel), typeof(EventStage), new PropertyMetadata(null, (d, e) => ((EventStage)d).OnCountdownChanged((CountdownViewModel?)e.OldValue)));
 
 	/// <summary>
 	/// Shown instead of the countdown while <see cref="UsesCustomContent"/> is on; the welcome page. It sits where the countdown sits,
@@ -180,6 +185,18 @@ public sealed partial class EventStage : UserControl
 		DependencyProperty.Register(nameof(TextElementTheme), typeof(ElementTheme), typeof(EventStage), new PropertyMetadata(ElementTheme.Dark));
 
 	/// <summary>
+	/// Effects can play: the system allows animations and high contrast is off. Checked live.
+	/// </summary>
+	public bool CanCelebrate
+	{
+		get => (bool)GetValue(CanCelebrateProperty);
+		private set => SetValue(CanCelebrateProperty, value);
+	}
+
+	public static DependencyProperty CanCelebrateProperty { get; } =
+		DependencyProperty.Register(nameof(CanCelebrate), typeof(bool), typeof(EventStage), new PropertyMetadata(false));
+
+	/// <summary>
 	/// The colour, photo and high contrast veil, for a swipe to move.
 	/// </summary>
 	public UIElement PhotoLayer => PhotoLayerRoot;
@@ -191,44 +208,74 @@ public sealed partial class EventStage : UserControl
 
 	private static bool AnimationsEnabled => new UISettings().AnimationsEnabled;
 
+	private static CelebrationCue Cue => IoC.GetRequiredService<CelebrationCue>();
+
 	private bool IsCentred => _shownLayout is CountdownLayout.Classic or CountdownLayout.Cards or CountdownLayout.Rings || (!UsesCustomContent && Countdown?.HasFinished == true);
 
 	/// <summary>
 	/// Plays the shown event's effect from the start, with its message popping up.
 	/// </summary>
-	public void Celebrate()
+	/// <returns>Whether the effect started.</returns>
+	public bool Celebrate()
 	{
-		if (UsesCustomContent || Countdown is not { } countdown)
+		if (UsesCustomContent || Countdown is not { } countdown || !Effects.Play(countdown.Effect))
 		{
-			return;
+			return false;
 		}
 
-		Effects.Play(countdown.Effect);
-		if (AnimationsEnabled && CelebrationPanel.Visibility == Visibility.Visible)
+		if (CelebrationPanel.Visibility == Visibility.Visible)
 		{
 			PopMessage();
 		}
+
+		return true;
 	}
 
 	private void OnLoaded(object sender, RoutedEventArgs e)
 	{
 		_uiSettings.ColorValuesChanged += OnColorValuesChanged;
 		LayoutUpdated += OnLayoutUpdated;
+		HookXamlRoot(XamlRoot);
 		_speechTimer.Start();
 		Listen(Countdown);
 		Refresh();
-		CueCelebration();
+		UpdateWatching();
+		UpdateCanCelebrate();
 	}
 
 	private void OnUnloaded(object sender, RoutedEventArgs e)
 	{
 		_uiSettings.ColorValuesChanged -= OnColorValuesChanged;
 		LayoutUpdated -= OnLayoutUpdated;
+		HookXamlRoot(null);
 		_speechTimer.Stop();
 		_toneTimeout.Stop();
 		_slide?.Stop();
+		_pop?.Stop();
 		Listen(null);
-		_cue.Forget();
+	}
+
+	private void HookXamlRoot(XamlRoot? xamlRoot)
+	{
+		if (_xamlRoot is not null)
+		{
+			_xamlRoot.Changed -= OnXamlRootChanged;
+		}
+
+		_xamlRoot = xamlRoot;
+		if (_xamlRoot is not null)
+		{
+			_xamlRoot.Changed += OnXamlRootChanged;
+		}
+	}
+
+	// A celebration that could not play while the window was hidden plays when it is shown again.
+	private void OnXamlRootChanged(XamlRoot sender, XamlRootChangedEventArgs args)
+	{
+		if (sender.IsHostVisible)
+		{
+			CueCelebration();
+		}
 	}
 
 	// The shade follows the text once layout has placed it.
@@ -242,7 +289,11 @@ public sealed partial class EventStage : UserControl
 	}
 
 	// Also raised when high contrast is switched on or off.
-	private void OnColorValuesChanged(UISettings sender, object args) => DispatcherQueue.TryEnqueue(UpdateLook);
+	private void OnColorValuesChanged(UISettings sender, object args) => DispatcherQueue.TryEnqueue(() =>
+	{
+		UpdateLook();
+		UpdateCanCelebrate();
+	});
 
 	private void OnStatePropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
@@ -261,28 +312,63 @@ public sealed partial class EventStage : UserControl
 		}
 	}
 
-	private void OnCountdownChanged()
+	private void OnCountdownChanged(CountdownViewModel? previous)
 	{
-		Effects.Stop();
+		// A refreshed copy of the same event keeps its effect going.
+		if (previous?.Id != Countdown?.Id)
+		{
+			Effects.Stop();
+		}
+
 		if (IsLoaded)
 		{
 			Listen(Countdown);
 			Refresh();
+			UpdateWatching();
 			CueCelebration();
 		}
 	}
 
+	// Each celebration plays by itself once while the app runs; one that cannot play yet stays due.
 	private void CueCelebration()
 	{
-		var countdown = UsesCustomContent ? null : Countdown;
-		if (_cue.Show(countdown?.Id, countdown?.IsCelebrating == true) && PlaysCelebrations)
+		if (!PlaysCelebrations || !IsLoaded || UsesCustomContent || Countdown is not { } countdown
+			|| !Cue.IsDue(countdown.Id, countdown.TargetDateTime, countdown.IsCelebrating))
 		{
-			Celebrate();
+			return;
 		}
+
+		if (countdown.Effect == CelebrationEffect.None || Celebrate())
+		{
+			Cue.Played(countdown.Id, countdown.TargetDateTime);
+		}
+	}
+
+	// The system animation setting is checked while an effect plays, or while Celebrate again may show.
+	private void UpdateWatching() =>
+		Photo.WatchesAnimations = Effects.IsPlaying || (PlaysCelebrations && Countdown?.IsCelebrating == true);
+
+	private void UpdateCanCelebrate()
+	{
+		var canCelebrate = Effects.CanPlay;
+		if (!canCelebrate)
+		{
+			Effects.Stop();
+		}
+
+		CanCelebrate = canCelebrate;
+		CueCelebration();
 	}
 
 	private void PopMessage()
 	{
+		if (_pop is not null)
+		{
+			_pop.Stop();
+			_pop.Begin();
+			return;
+		}
+
 		Storyboard pop = new();
 		foreach (var property in new[] { nameof(ScaleTransform.ScaleX), nameof(ScaleTransform.ScaleY) })
 		{
@@ -302,6 +388,7 @@ public sealed partial class EventStage : UserControl
 		Storyboard.SetTarget(fade, CelebrationText);
 		Storyboard.SetTargetProperty(fade, nameof(Opacity));
 		pop.Children.Add(fade);
+		_pop = pop;
 		pop.Begin();
 	}
 
@@ -333,11 +420,8 @@ public sealed partial class EventStage : UserControl
 				UpdateSpokenSummary();
 				break;
 			case nameof(CountdownViewModel.IsCelebrating):
-				if (_cue.Update(Countdown?.IsCelebrating == true) && PlaysCelebrations && !UsesCustomContent)
-				{
-					Celebrate();
-				}
-
+				UpdateWatching();
+				CueCelebration();
 				break;
 			case nameof(CountdownViewModel.Font):
 				ApplyFont();

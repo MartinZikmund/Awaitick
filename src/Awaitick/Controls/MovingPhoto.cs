@@ -43,6 +43,7 @@ public sealed partial class MovingPhoto : UserControl
 	private PhotoMovement? _runningMovement;
 	private bool _isPaused;
 	private bool _watchesAnimations;
+	private bool _wereAnimationsEnabled;
 	private XamlRoot? _xamlRoot;
 	private IAppPreferences? _preferences;
 
@@ -123,9 +124,9 @@ public sealed partial class MovingPhoto : UserControl
 	}
 
 	/// <summary>
-	/// Raised by each check that finds the system asking for no animations.
+	/// Raised when a check finds the system animation setting switched on or off.
 	/// </summary>
-	public event EventHandler? AnimationsTurnedOff;
+	public event EventHandler? AnimationsChanged;
 
 	private bool AnimationsEnabled => _uiSettings.AnimationsEnabled;
 
@@ -148,6 +149,7 @@ public sealed partial class MovingPhoto : UserControl
 			}
 		}
 
+		_wereAnimationsEnabled = AnimationsEnabled;
 		LoadIfNeeded();
 		UpdateMotion();
 	}
@@ -178,9 +180,11 @@ public sealed partial class MovingPhoto : UserControl
 
 	private void OnMotionCheck()
 	{
-		if (!AnimationsEnabled)
+		var animationsEnabled = AnimationsEnabled;
+		if (animationsEnabled != _wereAnimationsEnabled)
 		{
-			AnimationsTurnedOff?.Invoke(this, EventArgs.Empty);
+			_wereAnimationsEnabled = animationsEnabled;
+			AnimationsChanged?.Invoke(this, EventArgs.Empty);
 		}
 
 		UpdateMotion();
