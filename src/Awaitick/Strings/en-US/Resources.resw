@@ -135,9 +135,6 @@
   <data name="Background" xml:space="preserve">
     <value>Background</value>
   </data>
-  <data name="BuyMeCoffee" xml:space="preserve">
-    <value>Buy me coffee</value>
-  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -276,47 +273,14 @@
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
   </data>
-  <data name="DonateDescription" xml:space="preserve">
-    <value>Hi, my name is Martin Zikmund and I am the developer of this app. I love building apps for Windows, but as I am a full time student, I usually build them at night. And to fuel myself and stay alert, coffee is really necessary! If you like this app and want to keep me awake to bring more new apps and features, please consider buying me a coffee :-) . Thank you very much for your support and for using Windows :-) !</value>
-  </data>
-  <data name="GrandeCoffee" xml:space="preserve">
-    <value>Medium</value>
-  </data>
-  <data name="GrandeCoffeePrice" xml:space="preserve">
-    <value>1.99</value>
-  </data>
   <data name="InPrague" xml:space="preserve">
     <value>in Prague, Czech Republic</value>
   </data>
   <data name="MadeWith" xml:space="preserve">
     <value>Made with</value>
   </data>
-  <data name="TallCoffee" xml:space="preserve">
-    <value>Small</value>
-  </data>
-  <data name="TallCoffeePrice" xml:space="preserve">
-    <value>.99</value>
-  </data>
-  <data name="TrentaCoffee" xml:space="preserve">
-    <value>Giga!</value>
-  </data>
-  <data name="TrentaCoffeePrice" xml:space="preserve">
-    <value>4.99</value>
-  </data>
-  <data name="VentiCoffee" xml:space="preserve">
-    <value>Venti</value>
-  </data>
-  <data name="PricesInUsd" xml:space="preserve">
-    <value>Prices in USD</value>
-  </data>
   <data name="ShortAppName" xml:space="preserve">
     <value>Countdowns</value>
-  </data>
-  <data name="VentiCoffeePrice" xml:space="preserve">
-    <value>2.99</value>
-  </data>
-  <data name="CoffeeThankYou" xml:space="preserve">
-    <value>Thank you very much for the coffee :-) !</value>
   </data>
   <data name="SharingFinishedEventFormatString" xml:space="preserve">
     <value>{0} [from {1} app]</value>
@@ -1235,9 +1199,6 @@
   </data>
   <data name="Editor_InAMonth" xml:space="preserve">
     <value>In a month</value>
-  </data>
-  <data name="Editor_MovingDate" xml:space="preserve">
-    <value>Date</value>
   </data>
   <data name="Editor_Layout" xml:space="preserve">
     <value>Layout</value>

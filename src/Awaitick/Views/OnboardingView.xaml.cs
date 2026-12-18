@@ -262,7 +262,6 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 		PickPage.Margin = new Thickness(metrics.Margin, topBarBottom, metrics.Margin, BottomInset);
 		Tiles.Margin = new Thickness(-half, 0, -half, 0);
 
-		var tileHeight = ActualHeight < 520 ? 88 : ActualWidth < 560 ? 112 : 132;
 		TileGrid.Layout(Tiles, metrics.TileWidth, metrics.TileHeight, metrics.Gap);
 		ReserveTitleBar();
 	}

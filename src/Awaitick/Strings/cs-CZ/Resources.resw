@@ -135,9 +135,6 @@
   <data name="Background" xml:space="preserve">
     <value>Pozadí</value>
   </data>
-  <data name="BuyMeCoffee" xml:space="preserve">
-    <value>Kupte mi kafe</value>
-  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Zrušit</value>
   </data>
@@ -276,47 +273,14 @@
   <data name="Yes" xml:space="preserve">
     <value>Ano</value>
   </data>
-  <data name="DonateDescription" xml:space="preserve">
-    <value>Ahoj, jmenuji se Martin Zikmund a jsem autor této aplikace. Miluji vývoj aplikací na Windows, ale jako student je většinu musím vyvíjet až pozdě v noci. A abych se udržel ve stavu plné pozornosti, je potřeba dostatečné množství kávy! Pokud se vám tato aplikace líbí a chtěli byste podpořit vývoj nových aplikací a dalších funkcí, kupte mi prosím kávu :-) . Děkuji vám moc za podporu vývoje a za to, že používáte Windows :-) !</value>
-  </data>
-  <data name="GrandeCoffee" xml:space="preserve">
-    <value>Střední</value>
-  </data>
-  <data name="GrandeCoffeePrice" xml:space="preserve">
-    <value>1.99</value>
-  </data>
   <data name="InPrague" xml:space="preserve">
     <value>v Praze v České Republice</value>
   </data>
   <data name="MadeWith" xml:space="preserve">
     <value>Vytvořeno s</value>
   </data>
-  <data name="TallCoffee" xml:space="preserve">
-    <value>Malá</value>
-  </data>
-  <data name="TallCoffeePrice" xml:space="preserve">
-    <value>.99</value>
-  </data>
-  <data name="TrentaCoffee" xml:space="preserve">
-    <value>Giga!</value>
-  </data>
-  <data name="TrentaCoffeePrice" xml:space="preserve">
-    <value>4.99</value>
-  </data>
-  <data name="VentiCoffee" xml:space="preserve">
-    <value>Velká</value>
-  </data>
-  <data name="PricesInUsd" xml:space="preserve">
-    <value>Ceny v USD</value>
-  </data>
   <data name="ShortAppName" xml:space="preserve">
     <value>Odpočty</value>
-  </data>
-  <data name="VentiCoffeePrice" xml:space="preserve">
-    <value>2.99</value>
-  </data>
-  <data name="CoffeeThankYou" xml:space="preserve">
-    <value>Děkuji vám moc za kávu :-) .</value>
   </data>
   <data name="SharingFinishedEventFormatString" xml:space="preserve">
     <value>{0} [z aplikace {1}]</value>
@@ -1235,9 +1199,6 @@
   </data>
   <data name="Editor_InAMonth" xml:space="preserve">
     <value>Za měsíc</value>
-  </data>
-  <data name="Editor_MovingDate" xml:space="preserve">
-    <value>Datum</value>
   </data>
   <data name="Editor_Layout" xml:space="preserve">
     <value>Rozložení</value>
