@@ -291,13 +291,15 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 			return fromPreset;
 		}
 
-		// Tomorrow at this minute, as the editor always started.
+		// Tomorrow at this minute, as the editor always started: the wall clock, so a clock change in between does not move it.
+		var now = _timeProvider.GetLocalNow();
+		var tomorrow = DateTime.SpecifyKind(now.Date.AddDays(1).Add(new TimeSpan(now.Hour, now.Minute, 0)), DateTimeKind.Unspecified);
 		EventCountdown countdown = new()
 		{
 			Id = Guid.NewGuid().ToString(),
 			Name = "",
 			CelebrationMessage = "",
-			TargetDateTime = _timeProvider.GetLocalNow().AddDays(1),
+			TargetDateTime = new DateTimeOffset(tomorrow, _timeProvider.LocalTimeZone.GetUtcOffset(tomorrow)),
 		};
 		EventCountdown.ApplyNewEventLook(countdown);
 		return countdown;
