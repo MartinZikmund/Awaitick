@@ -28,6 +28,7 @@ public class MainViewModelTests
 	private readonly RecordingNavigationService _navigation = new();
 	private readonly RecordingNotificationService _notifications = new();
 	private readonly ManualTimeProvider _notificationTime = new();
+	private readonly SwitchableStoreService _store = new() { HasPro = true };
 
 	private static EventCountdown Event(string id, double days, string? name = null) => new()
 	{
@@ -48,7 +49,7 @@ public class MainViewModelTests
 		_messenger,
 		_preferences,
 		new StillRolloverService(),
-		new FixedStoreService(),
+		_store,
 		TimeProvider.System);
 
 	private MainViewModel Opened(IDataService data)
@@ -394,8 +395,8 @@ public class MainViewModelTests
 	[TestMethod]
 	public void IdeasLeadToGetProWhenThreeEventsExist()
 	{
+		_store.HasPro = false;
 		var viewModel = Opened(ThreeEvents());
-		viewModel.HasProLicense = false;
 
 		viewModel.PickIdeaCommand.Execute(WelcomeIdeas.Get(DateTimeOffset.Now)[0]);
 
@@ -415,13 +416,76 @@ public class MainViewModelTests
 	[TestMethod]
 	public void FreeUsersCannotAddAFourthEvent()
 	{
-		var viewModel = Create(ThreeEvents());
-		viewModel.ViewNavigatedTo(null);
-		viewModel.HasProLicense = false;
+		_store.HasPro = false;
+		var viewModel = Opened(ThreeEvents());
 
 		viewModel.AddCommand.Execute(null);
 
 		CollectionAssert.AreEqual(new[] { nameof(GetProViewModel) }, _navigation.Navigations);
+	}
+
+	[TestMethod]
+	public void FreeUsersCanAddUpToTheLimit()
+	{
+		_store.HasPro = false;
+		var viewModel = Opened(new InMemoryDataService(Event("a", 2), Event("b", 5)));
+
+		viewModel.AddCommand.Execute(null);
+
+		CollectionAssert.AreEqual(new[] { nameof(NewCountdownViewModel) }, _navigation.Navigations);
+	}
+
+	[TestMethod]
+	public async Task TheLimitHoldsWhileTheStoreIsStillAnswering()
+	{
+		_store.HasPro = false;
+		_store.Gate = new TaskCompletionSource();
+		var viewModel = Opened(ThreeEvents());
+		Assert.IsTrue(viewModel.IsLoaded);
+
+		viewModel.AddCommand.Execute(null);
+		_store.Gate.SetResult();
+		for (var wait = 0; wait < 100 && _navigation.Navigations.Count == 0; wait++)
+		{
+			await Task.Delay(10);
+		}
+
+		CollectionAssert.AreEqual(new[] { nameof(GetProViewModel) }, _navigation.Navigations);
+	}
+
+	[TestMethod]
+	public void AStoreThatThrowsDoesNotStopTheHomePageFromLoading()
+	{
+		_store.Throws = true;
+		_deepLinks.SetPendingNavigation("c");
+
+		var viewModel = Opened(ThreeEvents());
+
+		Assert.IsTrue(viewModel.IsLoaded);
+		Assert.AreEqual("c", viewModel.Current?.Id);
+		Assert.IsFalse(viewModel.HasProLicense);
+	}
+
+	[TestMethod]
+	public void AStoreThatThrowsMeansNoPro()
+	{
+		_store.Throws = true;
+		var viewModel = Opened(ThreeEvents());
+
+		viewModel.AddCommand.Execute(null);
+
+		CollectionAssert.AreEqual(new[] { nameof(GetProViewModel) }, _navigation.Navigations);
+	}
+
+	[TestMethod]
+	public void ASlowStoreDoesNotHoldTheHomePageBack()
+	{
+		_store.Gate = new TaskCompletionSource();
+
+		var viewModel = Opened(ThreeEvents());
+
+		Assert.IsTrue(viewModel.IsLoaded);
+		Assert.AreEqual("a", viewModel.Current?.Id);
 	}
 
 	/// <summary>

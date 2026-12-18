@@ -461,4 +461,32 @@ public class EditorSnapshotTests
 	[TestMethod]
 	public void SnapshotsOfTheSameEventAreEqual() =>
 		Assert.AreEqual(EditorSnapshot.Of(Trip()), EditorSnapshot.Of(Trip()));
+
+	[TestMethod]
+	public async Task AFreeUserAtTheLimitCannotSaveANewEvent()
+	{
+		EventCountdown[] three = [Trip(), Birthday(), Trip()];
+		three[2].Id = "other";
+		EditorHarness harness = new(false, three);
+		await harness.AddAsync();
+		harness.ViewModel.Name = "Fourth";
+
+		await harness.ViewModel.SaveCommand.ExecuteAsync(null);
+
+		Assert.IsEmpty(harness.Saving.Saved);
+		Assert.AreEqual(0, harness.Navigation.GoBacks);
+		CollectionAssert.AreEqual(new[] { nameof(Awaitick.ViewModels.GetProViewModel) }, harness.Navigation.Navigations);
+	}
+
+	[TestMethod]
+	public async Task AStoreThatThrowsStillOpensTheEditorWithoutPro()
+	{
+		EditorHarness harness = new(true);
+		harness.Store.Throws = true;
+
+		await harness.AddAsync();
+
+		Assert.IsFalse(harness.ViewModel.HasProLicense);
+		Assert.IsNotNull(harness.ViewModel.Preview);
+	}
 }

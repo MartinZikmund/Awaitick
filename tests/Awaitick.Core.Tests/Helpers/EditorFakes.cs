@@ -92,6 +92,11 @@ internal sealed class SwitchableStoreService : IStoreService
 {
 	public bool HasPro { get; set; }
 
+	/// <summary>
+	/// Asking for Pro fails, as when the Store cannot be reached.
+	/// </summary>
+	public bool Throws { get; set; }
+
 	public Task<string?> GetPriceAsync() => Task.FromResult<string?>(null);
 
 	/// <summary>
@@ -106,7 +111,7 @@ internal sealed class SwitchableStoreService : IStoreService
 			await gate.Task;
 		}
 
-		return HasPro;
+		return Throws ? throw new InvalidOperationException("The Store is away.") : HasPro;
 	}
 
 	public Task<bool> TryPurchaseProAsync() => Task.FromResult(HasPro = true);
