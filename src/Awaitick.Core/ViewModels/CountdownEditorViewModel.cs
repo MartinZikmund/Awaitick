@@ -373,6 +373,12 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 	private void PickDay(DateTime day) => Date = day;
 
 	/// <summary>
+	/// System back and Escape: an open panel closes first.
+	/// </summary>
+	/// <returns>True when a panel was open.</returns>
+	public bool TryHandleBack() => false;
+
+	/// <summary>
 	/// Asks before unsaved changes are lost.
 	/// </summary>
 	public async Task<bool> CanLeaveAsync() => !HasChanges || View is null || await View.ConfirmDiscardAsync();

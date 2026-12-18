@@ -527,4 +527,15 @@ public class EditorSnapshotTests
 		var model = (Awaitick.ViewModels.GetProViewModel.NavigationModel)harness.Navigation.Parameters.Single()!;
 		Assert.AreEqual("Fresh", model.Draft?.Name);
 	}
+
+	[TestMethod]
+	public async Task BackClosesAnOpenPanelFirst()
+	{
+		var harness = await EditingAsync(Trip());
+		harness.ViewModel.OpenPanel = EditorPanel.Style;
+
+		Assert.IsTrue(harness.ViewModel.TryHandleBack());
+		Assert.IsNull(harness.ViewModel.OpenPanel);
+		Assert.IsFalse(harness.ViewModel.TryHandleBack());
+	}
 }
