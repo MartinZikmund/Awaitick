@@ -174,7 +174,16 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 		ShowPhoto();
 		ApplyTextTheme();
 		ReserveTitleBar();
-		DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => TakeFocus(step));
+		DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+		{
+			// The tiles have no panel to size until the picker has been shown.
+			if (isPicking)
+			{
+				ApplyLayout();
+			}
+
+			TakeFocus(step);
+		});
 	}
 
 	private void TakeFocus(int step)
@@ -250,7 +259,7 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 		SubtitleText.FontSize = welcome.SubtitleSize;
 		Stage.ContentInset = new Thickness(0, topBarBottom, 0, BottomInset);
 
-		var metrics = AllEventsMetrics.Get(ActualWidth);
+		var metrics = PickerMetrics.Get(ActualWidth, ActualHeight);
 		var half = metrics.Gap / 2;
 		var pickTitle = Math.Clamp(Math.Min(0.036 * ActualWidth, 0.07 * ActualHeight), 28, 60);
 		PickTitle.FontSize = Math.Round(pickTitle);
@@ -259,7 +268,7 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 		Tiles.Margin = new Thickness(-half, 0, -half, 0);
 
 		var tileHeight = ActualHeight < 520 ? 88 : ActualWidth < 560 ? 112 : 132;
-		TileGrid.Layout(Tiles, metrics.TileWidth, tileHeight, metrics.Gap);
+		TileGrid.Layout(Tiles, metrics.TileWidth, metrics.TileHeight, metrics.Gap);
 		ReserveTitleBar();
 	}
 
@@ -285,7 +294,7 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 			eventTile.Countdown = tile;
 		}
 
-		container.Margin = new Thickness(AllEventsMetrics.Get(ActualWidth).Gap / 2);
+		container.Margin = new Thickness(PickerMetrics.Get(ActualWidth, ActualHeight).Gap / 2);
 		ShowPick(container, choice);
 	}
 
