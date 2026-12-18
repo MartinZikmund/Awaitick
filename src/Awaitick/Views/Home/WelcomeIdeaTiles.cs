@@ -16,7 +16,7 @@ internal sealed class WelcomeIdeaTiles
 		{
 			var model = idea.Preset.Create();
 			model.Id = $"idea-{idea.Preset.Key}";
-			CountdownViewModel tile = new(model, null) { IdeaGlyph = (idea.Preset as PersonalEventPreset)?.Glyph };
+			CountdownViewModel tile = new(model, null) { IdeaGlyph = (idea.Preset as PersonalEventPreset)?.Glyph, CountsCalendarDays = true };
 			_ideas[tile] = idea;
 			Tiles.Add(tile);
 		}

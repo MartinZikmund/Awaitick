@@ -41,6 +41,8 @@
                     x:Name="ProBanner"
                     Height="96"
                     AutomationProperties.AutomationId="ProBanner"
+                    AutomationProperties.HelpText="{ex:Localize Key=Settings_ProBanner_Text}"
+                    AutomationProperties.Name="{ex:Localize Key=Settings_ProBanner_Title}"
                     Command="{x:Bind ViewModel.GoToGetProCommand}"
                     Style="{StaticResource TileButtonStyle}"
                     Visibility="{x:Bind ViewModel.ShowsProBanner, Mode=OneWay}">

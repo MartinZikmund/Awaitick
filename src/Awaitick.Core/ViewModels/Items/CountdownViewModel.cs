@@ -114,7 +114,12 @@ public partial class CountdownViewModel : ObservableObject
 
 	public string? TileGlyph => IdeaGlyph ?? (_celebration.IsCelebrating ? CelebrationGlyph : null);
 
-	public TileCount Tile => TileCountFormatter.Current.Format(_celebration, DaysLeft, _cachedDaysAgo);
+	/// <summary>
+	/// Set for preview tiles of presets and ideas, which show whole calendar days instead of 24-hour blocks.
+	/// </summary>
+	public bool CountsCalendarDays { get; init; }
+
+	public TileCount Tile => TileCountFormatter.Current.Format(_celebration, CountsCalendarDays ? _cachedSleeps : DaysLeft, _cachedDaysAgo);
 
 	public string SpokenSummary => SpokenSummaryFormatter.Current.Format(Name, _cachedTimeLeft, TargetDateTime);
 
@@ -277,6 +282,7 @@ public partial class CountdownViewModel : ObservableObject
 
 		if (previousSleeps != _cachedSleeps)
 		{
+			OnPropertyChanged(nameof(Tile));
 			OnPropertyChanged(nameof(SleepsText));
 		}
 

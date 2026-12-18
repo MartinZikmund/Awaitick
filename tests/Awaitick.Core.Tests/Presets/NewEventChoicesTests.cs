@@ -34,7 +34,7 @@ public class NewEventChoicesTests
 
 		var first = viewModel.ComingUp.Take(3).Select(c => (c.Preset.Key, c.DaysLeft)).ToArray();
 
-		CollectionAssert.AreEqual(new[] { ("Christmas", (int?)7), ("NewYearsEve", 13), ("NewYear", 14) }, first);
+		CollectionAssert.AreEqual(new[] { ("Christmas", (int?)8), ("NewYearsEve", 14), ("NewYear", 15) }, first);
 		CollectionAssert.AreEqual(
 			viewModel.ComingUp.Select(c => c.DaysLeft).OrderBy(d => d).ToArray(),
 			viewModel.ComingUp.Select(c => c.DaysLeft).ToArray());

@@ -76,7 +76,7 @@ public sealed partial class NewCountdownView : NewCountdownViewBase
 		{
 			var model = choice.Preset.Create();
 			model.Id = $"new-{choice.Preset.Key}";
-			tile = new CountdownViewModel(model, null) { IdeaGlyph = (choice.Preset as PersonalEventPreset)?.Glyph };
+			tile = new CountdownViewModel(model, null) { IdeaGlyph = (choice.Preset as PersonalEventPreset)?.Glyph, CountsCalendarDays = true };
 			_tiles[choice.Preset.Key] = tile;
 		}
 

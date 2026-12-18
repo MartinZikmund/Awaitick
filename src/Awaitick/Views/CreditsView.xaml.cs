@@ -1,6 +1,7 @@
 using Awaitick.Core.Models.Credits;
 using Awaitick.Core.ViewModels;
 using Awaitick.Services.Localization;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
 using Windows.Storage;
 using VirtualKey = Windows.System.VirtualKey;
@@ -12,6 +13,8 @@ namespace Awaitick.Views;
 /// </summary>
 public sealed partial class CreditsView : CreditsViewBase
 {
+	private const string LicenceTextId = "LicenceText";
+
 	public CreditsView()
 	{
 		InitializeComponent();
@@ -35,7 +38,13 @@ public sealed partial class CreditsView : CreditsViewBase
 
 	private async void OnLicenceExpanding(Expander sender, ExpanderExpandingEventArgs args)
 	{
-		if (sender.DataContext is not FontCredit credit || sender.Content is not Panel panel || panel.Children.OfType<TextBlock>().FirstOrDefault() is not { } text || text.Text.Length > 0)
+		if (sender.DataContext is not FontCredit credit || sender.Content is not Panel panel)
+		{
+			return;
+		}
+
+		var text = panel.Children.OfType<TextBlock>().FirstOrDefault(t => AutomationProperties.GetAutomationId(t) == LicenceTextId);
+		if (text is null || text.Tag is true)
 		{
 			return;
 		}
@@ -44,9 +53,11 @@ public sealed partial class CreditsView : CreditsViewBase
 		{
 			var file = await StorageFile.GetFileFromApplicationUriAsync(credit.LicenceUri);
 			text.Text = await FileIO.ReadTextAsync(file);
+			text.Tag = true;
 		}
 		catch (Exception)
 		{
+			// Tag stays unset, so the next open tries again.
 			text.Text = Localizer.Instance.GetString("Credits_LicenceUnavailable");
 		}
 	}

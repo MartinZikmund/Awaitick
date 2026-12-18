@@ -52,9 +52,9 @@ public abstract class EventPreset
 	protected virtual bool CanRepeat => true;
 
 	/// <summary>
-	/// The next time this day comes, counted from <paramref name="now"/>.
+	/// The next time this day comes, counted from <paramref name="now"/>; today counts while it lasts.
 	/// </summary>
-	internal DateTimeOffset NextDate(DateTimeOffset now) => GetTargetDate(now);
+	internal DateTimeOffset NextDate(DateTimeOffset now) => GetTargetDate(new DateTimeOffset(now.Date, now.Offset));
 
 	/// <summary>
 	/// How the event repeats when created as a repeating one. Same date every year unless overridden.

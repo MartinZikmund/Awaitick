@@ -345,17 +345,11 @@
   <data name="Settings" xml:space="preserve">
     <value>Nastavení</value>
   </data>
-  <data name="ReviewApp" xml:space="preserve">
-    <value>Ohodnotit aplikaci</value>
-  </data>
   <data name="ReviewAppDescription" xml:space="preserve">
     <value>Dejte nám vědět, co si o této aplikaci myslíte</value>
   </data>
   <data name="KeepScreenOn" xml:space="preserve">
     <value>Ponechat obrazovku zapnutou</value>
-  </data>
-  <data name="KeepScreenOnSettingDescription" xml:space="preserve">
-    <value>Zabránit vypnutí obrazovky, když je aplikace spuštěna</value>
   </data>
   <data name="General" xml:space="preserve">
     <value>Obecné</value>
@@ -363,17 +357,8 @@
   <data name="Theme" xml:space="preserve">
     <value>Téma</value>
   </data>
-  <data name="About" xml:space="preserve">
-    <value>O aplikaci</value>
-  </data>
   <data name="ApplicationName" xml:space="preserve">
     <value>Odpočty</value>
-  </data>
-  <data name="AboutAppDescription" xml:space="preserve">
-    <value>Odpočet do důležitých událostí ve vašem životě</value>
-  </data>
-  <data name="ReviewAction" xml:space="preserve">
-    <value>Ohodnotit</value>
   </data>
   <data name="FluentAwaitickPro" xml:space="preserve">
     <value>Awaitick Pro</value>
@@ -648,9 +633,6 @@
   <data name="Notifications" xml:space="preserve">
     <value>Oznámení</value>
   </data>
-  <data name="NotificationsSettingDescription" xml:space="preserve">
-    <value>Dostávejte oznámení, když nastanou vaše odpočítávané události</value>
-  </data>
   <data name="NotificationPermission_PreDialog_Title" xml:space="preserve">
     <value>Povolit oznámení</value>
   </data>
@@ -719,15 +701,6 @@
   </data>
   <data name="NewCountdown_Title" xml:space="preserve">
     <value>Nová událost</value>
-  </data>
-  <data name="NewCountdown_StartFromPreset" xml:space="preserve">
-    <value>Začít ze šablony</value>
-  </data>
-  <data name="NewCountdown_Or" xml:space="preserve">
-    <value>nebo</value>
-  </data>
-  <data name="NewCountdown_CreateMyOwn" xml:space="preserve">
-    <value>Vytvořit vlastní událost</value>
   </data>
   <data name="Recurrence_Every_Day_One" xml:space="preserve">
     <value>Každý den</value>

@@ -1,5 +1,6 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Awaitick.Core.Models.Presets;
+using Awaitick.Core.Services.Display;
 using Awaitick.Services.Localization;
 using Awaitick.Services.Navigation;
 
@@ -46,7 +47,7 @@ public partial class NewCountdownViewModel : PageViewModel
 		var now = _timeProvider.GetLocalNow();
 		var choices = EventPresets.Presets
 			.Where(Matches)
-			.Select(p => new NewEventChoice(p, DaysLeft(p.NextDate(now), now)))
+			.Select(p => new NewEventChoice(p, SleepCounter.Count(now, p.NextDate(now), _timeProvider.LocalTimeZone)))
 			.OrderBy(c => c.DaysLeft)
 			.ToList();
 
@@ -63,8 +64,6 @@ public partial class NewCountdownViewModel : PageViewModel
 		PresetFilter.NationalDays => preset.Category == EventCategory.NationalHoliday,
 		_ => true,
 	};
-
-	private static int DaysLeft(DateTimeOffset date, DateTimeOffset now) => Math.Max(0, (int)Math.Floor((date - now).TotalDays));
 
 	[RelayCommand]
 	private void Choose(NewEventChoice? choice)
