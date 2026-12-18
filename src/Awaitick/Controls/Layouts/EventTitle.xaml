@@ -8,8 +8,10 @@
 
     <UserControl.Resources>
         <!--  Looks like the text on the photo, with a dashed line under it.  -->
+        <!--  The padding and the negative margin make a touch target of about 40 px without moving the text.  -->
         <Style x:Key="StageTextBoxStyle" TargetType="TextBox">
-            <Setter Property="Padding" Value="0" />
+            <Setter Property="Padding" Value="0,10" />
+            <Setter Property="Margin" Value="0,-10" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="MinWidth" Value="48" />
             <Setter Property="BorderThickness" Value="0" />
@@ -18,7 +20,8 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style x:Key="StageDateButtonStyle" TargetType="Button">
-            <Setter Property="Padding" Value="0" />
+            <Setter Property="Padding" Value="0,10" />
+            <Setter Property="Margin" Value="0,-10" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
