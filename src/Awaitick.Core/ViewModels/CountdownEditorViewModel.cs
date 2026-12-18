@@ -440,7 +440,7 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 	private void RemoveBackgroundColor() => BackgroundColor = Colors.Transparent;
 
 	[RelayCommand]
-	private void GetPro() => _navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_editedEventCountdown?.Id));
+	private void GetPro() => _navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_editedEventCountdown?.Id, Preview?.Model.Copy()));
 
 	/// <summary>
 	/// Shows the celebration on the photo for as long as its effect plays; trying again starts over.
@@ -488,7 +488,7 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 
 		if (Mode == EditorMode.Add && await IsAtFreeLimitAsync())
 		{
-			_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_editedEventCountdown.Id));
+			_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_editedEventCountdown.Id, Preview?.Model.Copy()));
 			return;
 		}
 

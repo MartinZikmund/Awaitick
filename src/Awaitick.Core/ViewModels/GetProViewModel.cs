@@ -75,7 +75,7 @@ public partial class GetProViewModel : PageViewModel, ICanLeave
 
 	public async Task LoadAsync(NavigationModel? model)
 	{
-		_event = await FindEventAsync(model?.EventId);
+		_event = await FindEventAsync(model?.EventId, model?.Draft);
 		_isChosen = false;
 		JustBought = false;
 		ShowPreview(ProLayouts[0]);
@@ -155,20 +155,24 @@ public partial class GetProViewModel : PageViewModel, ICanLeave
 		}
 	}
 
-	private async Task<EventCountdown> FindEventAsync(string? id)
+	private async Task<EventCountdown> FindEventAsync(string? id, EventCountdown? draft)
 	{
-		if (id is not null && await _dataService.GetCountdownAsync(id) is { } found && (found.IsRecurring || found.TargetDateTime > _timeProvider.GetLocalNow()))
+		var now = _timeProvider.GetLocalNow();
+		var shown = draft ?? (id is not null ? await _dataService.GetCountdownAsync(id) : null);
+		if (shown is not null && (shown.IsRecurring || shown.TargetDateTime > now))
 		{
-			return found;
+			return shown;
 		}
 
-		var christmas = EventPresets.GetByKey("Christmas")!;
-		return christmas.CreateCore(
+		return Christmas(now) is { } christmas && christmas.TargetDateTime > now ? christmas : Christmas(now.AddDays(1));
+	}
+
+	private EventCountdown Christmas(DateTimeOffset now) =>
+		EventPresets.GetByKey("Christmas")!.CreateCore(
 			_localizer.GetString("EventPreset_Christmas_Name"),
 			_localizer.GetString("EventCountdown_Christmas_CelebrationMessage"),
 			repeating: true,
-			now: _timeProvider.GetLocalNow());
-	}
+			now: now);
 
 	private void ShowPreview(CountdownLayout layout)
 	{
