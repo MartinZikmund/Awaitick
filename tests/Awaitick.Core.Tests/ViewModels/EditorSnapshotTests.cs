@@ -261,6 +261,19 @@ public class EditorSnapshotTests
 	}
 
 	[TestMethod]
+	public async Task ANewEventStartsTomorrowAtThisMinuteAlsoBeforeTheClocksChange()
+	{
+		// The clocks go forward in the night to Sunday 28 March 2027.
+		EditorHarness harness = new(P(2027, 3, 27, 14, 37));
+		await harness.AddAsync();
+		harness.ViewModel.Name = "Lunch";
+
+		await harness.ViewModel.SaveCommand.ExecuteAsync(null);
+
+		Assert.AreEqual(P(2027, 3, 28, 14, 37), harness.Saving.Saved.Single().TargetDateTime);
+	}
+
+	[TestMethod]
 	public async Task ANewEventStartsTomorrowAtThisMinute()
 	{
 		EditorHarness harness = new();

@@ -22,14 +22,18 @@ internal sealed class EditorHarness
 {
 	public static readonly DateTimeOffset Now = new(2026, 12, 15, 14, 37, 22, TimeSpan.FromHours(1));
 
-	public EditorHarness(bool hasPro = true, params EventCountdown[] countdowns)
+	public EditorHarness(bool hasPro = true, params EventCountdown[] countdowns) : this(Now, hasPro, countdowns)
+	{
+	}
+
+	public EditorHarness(DateTimeOffset now, bool hasPro = true, params EventCountdown[] countdowns)
 	{
 		Store = new SwitchableStoreService { HasPro = hasPro };
 		Data = new InMemoryDataService(countdowns);
 		Saving = new SavingCountdownsDataService(Data);
 		ReswStringLocalizer localizer = new("en-US");
 		RecurrenceSummaryFormatter formatter = new(localizer, CultureInfo.GetCultureInfo("en-US"));
-		ManualTimeProvider time = new(Now, TestTime.Prague);
+		ManualTimeProvider time = new(now, TestTime.Prague);
 		Time = time;
 		ViewModel = new CountdownEditorViewModel(
 			Saving,
