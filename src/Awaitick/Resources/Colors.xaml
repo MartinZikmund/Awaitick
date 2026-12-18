@@ -39,6 +39,16 @@
             <SolidColorBrush x:Key="PageDotDimBrush" Color="#99FFFFFF" />
             <SolidColorBrush x:Key="PageDotsBackgroundBrush" Color="#26000000" />
             <SolidColorBrush x:Key="PageDotsHoverBrush" Color="#66000000" />
+            <LinearGradientBrush x:Key="OwnEventBrush" StartPoint="0,1" EndPoint="1,0">
+                <GradientStop Offset="0" Color="#047ED6" />
+                <GradientStop Offset="1" Color="#28AFEA" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="OwnEventForegroundBrush" Color="#FFFFFF" />
+            <LinearGradientBrush x:Key="OwnEventScrimBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0.4" Color="#00000000" />
+                <GradientStop Offset="1" Color="#59000000" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="BannerShadeBrush" Color="#8C000000" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <Color x:Key="PageBackgroundSolidColor">#F3F3F3</Color>
@@ -79,6 +89,16 @@
             <SolidColorBrush x:Key="PageDotDimBrush" Color="#991A1A1A" />
             <SolidColorBrush x:Key="PageDotsBackgroundBrush" Color="#33FFFFFF" />
             <SolidColorBrush x:Key="PageDotsHoverBrush" Color="#80FFFFFF" />
+            <LinearGradientBrush x:Key="OwnEventBrush" StartPoint="0,1" EndPoint="1,0">
+                <GradientStop Offset="0" Color="#047ED6" />
+                <GradientStop Offset="1" Color="#28AFEA" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="OwnEventForegroundBrush" Color="#FFFFFF" />
+            <LinearGradientBrush x:Key="OwnEventScrimBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0.4" Color="#00000000" />
+                <GradientStop Offset="1" Color="#59000000" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="BannerShadeBrush" Color="#8C000000" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
             <StaticResource x:Key="PageBackgroundSolidColor" ResourceKey="SystemColorWindowColor" />
@@ -105,6 +125,10 @@
             <SolidColorBrush x:Key="PageDotDimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="PageDotsBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="PageDotsHoverBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OwnEventBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OwnEventForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="OwnEventScrimBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="BannerShadeBrush" Color="{ThemeResource SystemColorWindowColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

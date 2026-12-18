@@ -257,6 +257,7 @@ public partial class CountdownsApp : Application, IApplication
 		services.AddTransient<RecurrenceEditorViewModel>();
 		services.AddTransient<NewCountdownViewModel>();
 		services.AddTransient<AllEventsViewModel>();
+		services.AddTransient<CreditsViewModel>();
 
 		services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 

@@ -6,13 +6,16 @@
     xmlns:local="using:Awaitick.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:toolkit="using:Uno.UI.Toolkit"
-	xmlns:xaml="using:Awaitick.Extensions.Xaml"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml"
     d:DesignHeight="100"
     d:DesignWidth="400"
+    IsTabStop="False"
     mc:Ignorable="d">
 
     <Grid
         x:Name="HeaderGrid"
+        MinHeight="48"
+        ColumnSpacing="8"
         toolkit:VisibleBoundsPadding.PaddingMask="Top,Left,Right">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -29,8 +32,10 @@
             Visibility="Collapsed" />
         <TextBlock
             Grid.Column="1"
+            VerticalAlignment="Center"
+            AutomationProperties.HeadingLevel="Level1"
             FontWeight="{x:Bind FontWeight, Mode=OneWay}"
-            Style="{ThemeResource TitleTextBlockStyle}"
+            Style="{ThemeResource SubtitleTextBlockStyle}"
             Text="{x:Bind Title, Mode=OneWay}" />
     </Grid>
 </UserControl>

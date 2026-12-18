@@ -17,6 +17,7 @@
 		<!-- The real strings, so tests check what users read. -->
 		<Content Include="..\..\src\Awaitick\Strings\**\*.resw" LinkBase="Strings" CopyToOutputDirectory="PreserveNewest" />
 		<Content Include="..\..\src\Awaitick\Assets\EventBackgrounds\*.jpg" LinkBase="Assets\EventBackgrounds" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="..\..\src\Awaitick\Assets\EventBackgrounds\Attributions.txt" LinkBase="Assets\EventBackgrounds" CopyToOutputDirectory="PreserveNewest" />
 		<Content Include="..\..\src\Awaitick\Assets\Fonts\*.ttf" LinkBase="Assets\Fonts" CopyToOutputDirectory="PreserveNewest" />
 		<Content Include="..\..\src\Awaitick\Assets\Fonts\Licenses\*" LinkBase="Assets\Fonts\Licenses" CopyToOutputDirectory="PreserveNewest" />
 		<!-- The app's own colour and font declarations, read as text. -->

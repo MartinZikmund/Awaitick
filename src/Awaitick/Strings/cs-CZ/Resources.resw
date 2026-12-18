@@ -718,7 +718,7 @@
     <value>Pro</value>
   </data>
   <data name="NewCountdown_Title" xml:space="preserve">
-    <value>Nové odpočítávání</value>
+    <value>Nová událost</value>
   </data>
   <data name="NewCountdown_StartFromPreset" xml:space="preserve">
     <value>Začít ze šablony</value>
@@ -1499,5 +1499,122 @@
   </data>
   <data name="CelebrateAgain" xml:space="preserve">
     <value>Oslavit znovu</value>
+  </data>
+  <data name="Settings_ThankYou" xml:space="preserve">
+    <value>Máte Awaitick Pro. Děkujeme!</value>
+  </data>
+  <data name="Credits_Title" xml:space="preserve">
+    <value>Poděkování a licence</value>
+  </data>
+  <data name="NewCountdown_OwnTitle" xml:space="preserve">
+    <value>Vlastní událost</value>
+  </data>
+  <data name="NewCountdown_OwnSubtitle" xml:space="preserve">
+    <value>Začněte názvem a datem</value>
+  </data>
+  <data name="NewCountdown_ComingUp" xml:space="preserve">
+    <value>Co se blíží</value>
+  </data>
+  <data name="NewCountdown_Filter_Name" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
+  <data name="NewCountdown_Filter_All" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="NewCountdown_Filter_Holidays" xml:space="preserve">
+    <value>Svátky</value>
+  </data>
+  <data name="NewCountdown_Filter_NationalDays" xml:space="preserve">
+    <value>Státní svátky</value>
+  </data>
+  <data name="Settings_ProBanner_Title" xml:space="preserve">
+    <value>Awaitick Pro</value>
+  </data>
+  <data name="Settings_ProBanner_Text" xml:space="preserve">
+    <value>Opakující se události, všechna rozvržení, vlastní fotky</value>
+  </data>
+  <data name="Settings_ProBanner_Action" xml:space="preserve">
+    <value>Zjistit více</value>
+  </data>
+  <data name="Settings_Look" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="Settings_Theme_System" xml:space="preserve">
+    <value>Systém</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="Settings_MovingBackgrounds" xml:space="preserve">
+    <value>Pohyblivá pozadí</value>
+  </data>
+  <data name="Settings_MovingBackgrounds_Description" xml:space="preserve">
+    <value>Fotky se pomalu pohybují za vašimi odpočty</value>
+  </data>
+  <data name="Settings_WhenItMatters" xml:space="preserve">
+    <value>Když na tom záleží</value>
+  </data>
+  <data name="Settings_Notifications_Description" xml:space="preserve">
+    <value>Jedno, když událost nastane</value>
+  </data>
+  <data name="Settings_KeepScreenOn" xml:space="preserve">
+    <value>Nechat obrazovku zapnutou</value>
+  </data>
+  <data name="Settings_KeepScreenOn_Description" xml:space="preserve">
+    <value>Dokud je Awaitick otevřený</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Awaitick</value>
+  </data>
+  <data name="Settings_Rate" xml:space="preserve">
+    <value>Ohodnotit Awaitick</value>
+  </data>
+  <data name="Settings_Rate_Description" xml:space="preserve">
+    <value>Pomůže víc, než byste čekali</value>
+  </data>
+  <data name="Settings_Feedback" xml:space="preserve">
+    <value>Poslat zpětnou vazbu</value>
+  </data>
+  <data name="Settings_Feedback_Description" xml:space="preserve">
+    <value>Nápady, chyby, milá slova</value>
+  </data>
+  <data name="Settings_Credits" xml:space="preserve">
+    <value>Poděkování a licence</value>
+  </data>
+  <data name="Settings_Credits_Description" xml:space="preserve">
+    <value>Fotky a písma od štědrých lidí</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Awaitick {0}</value>
+  </data>
+  <data name="Credits_Photos" xml:space="preserve">
+    <value>Fotky</value>
+  </data>
+  <data name="Credits_Photos_Description" xml:space="preserve">
+    <value>Odkud pocházejí fotky za vašimi odpočty</value>
+  </data>
+  <data name="Credits_Fonts" xml:space="preserve">
+    <value>Písma</value>
+  </data>
+  <data name="Credits_Fonts_Description" xml:space="preserve">
+    <value>Svobodná písma pod licencí SIL Open Font License</value>
+  </data>
+  <data name="Credits_Source" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="Credits_SourceUnknown" xml:space="preserve">
+    <value>Zdroj není zaznamenán</value>
+  </data>
+  <data name="Credits_By" xml:space="preserve">
+    <value>Autor: {0}</value>
+  </data>
+  <data name="Credits_Licence" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="Credits_LicenceUnavailable" xml:space="preserve">
+    <value>Text licence se nepodařilo načíst.</value>
   </data>
 </root>
