@@ -85,16 +85,7 @@ public sealed partial class NewCountdownView : NewCountdownViewBase
 		ComingUpGrid.Padding = new Thickness(side - half, 0, side - half, 24 - half);
 		Top.Margin = new Thickness(half, 0, -half, 0);
 
-		if (ComingUpGrid.ItemsPanelRoot is ItemsWrapGrid panel)
-		{
-			panel.ItemWidth = metrics.TileWidth + metrics.Gap;
-			panel.ItemHeight = metrics.TileHeight + metrics.Gap;
-		}
-
-		foreach (var container in ComingUpGrid.ItemsPanelRoot?.Children.OfType<GridViewItem>() ?? Enumerable.Empty<GridViewItem>())
-		{
-			container.Margin = new Thickness(half);
-		}
+		TileGrid.Layout(ComingUpGrid, metrics.TileWidth, metrics.TileHeight, metrics.Gap);
 
 		LayOutStarters(metrics, content - 2 * metrics.Margin);
 	}

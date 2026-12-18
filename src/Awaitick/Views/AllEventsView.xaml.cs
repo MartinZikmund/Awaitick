@@ -96,16 +96,7 @@ public sealed partial class AllEventsView : AllEventsViewBase
 		var half = _metrics.Gap / 2;
 		Header.Margin = new Thickness(_metrics.Margin, 8, _metrics.Margin, 8);
 		EventGrid.Padding = new Thickness(_metrics.Margin - half, 0, _metrics.Margin - half, 24 - half);
-		if (EventGrid.ItemsPanelRoot is ItemsWrapGrid panel)
-		{
-			panel.ItemWidth = _metrics.TileWidth + _metrics.Gap;
-			panel.ItemHeight = _metrics.TileHeight + _metrics.Gap;
-		}
-
-		foreach (var container in EventGrid.ItemsPanelRoot?.Children.OfType<GridViewItem>() ?? Enumerable.Empty<GridViewItem>())
-		{
-			container.Margin = new Thickness(half);
-		}
+		TileGrid.Layout(EventGrid, _metrics.TileWidth, _metrics.TileHeight, _metrics.Gap);
 	}
 
 	private void OnContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)

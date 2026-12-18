@@ -16,11 +16,16 @@ public partial class OnboardingViewModel : PageViewModel
 
 	private readonly IAppPreferences _appPreferences;
 	private readonly ICountdownsDataService _dataService;
+	private readonly IDataService _existingEvents;
+	private readonly IStoreService _storeService;
 	private readonly INotificationPermissionService _permissionService;
 	private readonly IStringLocalizer _localizer;
 	private readonly TimeProvider _timeProvider;
 	private readonly List<NewEventChoice> _picked = new();
+	private int _room = FreeTierLimits.MaxCountdowns;
+	private int _saved;
 	private bool _isFinished;
+	private bool _isAnswering;
 
 	public OnboardingViewModel(
 		INavigationService navigationService,
@@ -34,6 +39,8 @@ public partial class OnboardingViewModel : PageViewModel
 	{
 		_appPreferences = appPreferences;
 		_dataService = dataService;
+		_existingEvents = existingEvents;
+		_storeService = storeService;
 		_permissionService = permissionService;
 		_localizer = localizer;
 		_timeProvider = timeProvider;
@@ -46,7 +53,7 @@ public partial class OnboardingViewModel : PageViewModel
 
 	public IReadOnlyList<NewEventChoice> Picked => _picked;
 
-	public bool CanPickMore => _picked.Count < FreeTierLimits.MaxCountdowns;
+	public bool CanPickMore => _picked.Count < _room;
 
 	public string ContinueText => _picked.Count == 0
 		? _localizer.GetString("Onboarding_Continue")
@@ -71,7 +78,10 @@ public partial class OnboardingViewModel : PageViewModel
 
 	public override void ViewNavigatedTo(object? parameter) => _ = LoadAsync();
 
-	public Task LoadAsync()
+	/// <summary>
+	/// Reads how many events there already are: without Pro, they use up the free limit.
+	/// </summary>
+	public async Task LoadAsync()
 	{
 		Choices.Clear();
 		foreach (var choice in NewEventChoice.SoonestFirst(EventPresets.Presets, _timeProvider))
@@ -79,7 +89,11 @@ public partial class OnboardingViewModel : PageViewModel
 			Choices.Add(choice);
 		}
 
-		return Task.CompletedTask;
+		_room = await _storeService.HasProAsync()
+			? int.MaxValue
+			: Math.Max(0, FreeTierLimits.MaxCountdowns - (await _existingEvents.GetCountdownsAsync()).Count);
+		OnPropertyChanged(nameof(CanPickMore));
+		OnPropertyChanged(nameof(PickHint));
 	}
 
 	/// <returns>False on the first step, where going back is up to the platform.</returns>
@@ -128,22 +142,41 @@ public partial class OnboardingViewModel : PageViewModel
 		OnPropertyChanged(nameof(Photo));
 	}
 
-	[RelayCommand]
+	private bool CanAnswer() => !_isAnswering;
+
+	[RelayCommand(CanExecute = nameof(CanAnswer))]
 	private async Task AllowNotificationsAsync()
 	{
-		_appPreferences.NotificationsEnabled = await _permissionService.RequestPermissionAsync();
+		SetAnswering(true);
+		try
+		{
+			_appPreferences.NotificationsEnabled = await _permissionService.RequestPermissionAsync();
+		}
+		finally
+		{
+			SetAnswering(false);
+		}
+
 		await FinishAsync();
 	}
 
-	[RelayCommand]
+	[RelayCommand(CanExecute = nameof(CanAnswer))]
 	private async Task NotNowAsync()
 	{
 		_appPreferences.NotificationsEnabled = false;
 		await FinishAsync();
 	}
 
-	[RelayCommand]
+	[RelayCommand(CanExecute = nameof(CanAnswer))]
 	private Task SkipAsync() => FinishAsync();
+
+	private void SetAnswering(bool isAnswering)
+	{
+		_isAnswering = isAnswering;
+		AllowNotificationsCommand.NotifyCanExecuteChanged();
+		NotNowCommand.NotifyCanExecuteChanged();
+		SkipCommand.NotifyCanExecuteChanged();
+	}
 
 	private async Task FinishAsync()
 	{
@@ -153,16 +186,27 @@ public partial class OnboardingViewModel : PageViewModel
 		}
 
 		_isFinished = true;
-		foreach (var choice in _picked)
+		try
 		{
-			var key = choice.Preset.Key;
-			var countdown = choice.Preset.CreateCore(
-				_localizer.GetString($"EventPreset_{key}_Name"),
-				_localizer.GetString($"EventCountdown_{key}_CelebrationMessage"));
-			await _dataService.AddCountdownAsync(countdown);
+			_appPreferences.FirstStart = false;
+			foreach (var choice in _picked.Take(_room).Skip(_saved))
+			{
+				var key = choice.Preset.Key;
+				var countdown = choice.Preset.CreateCore(
+					_localizer.GetString($"EventPreset_{key}_Name"),
+					_localizer.GetString($"EventCountdown_{key}_CelebrationMessage"),
+					now: _timeProvider.GetLocalNow());
+				await _dataService.AddCountdownAsync(countdown);
+				_saved++;
+			}
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to save the events picked on the first start.");
+			_isFinished = false;
+			return;
 		}
 
-		_appPreferences.FirstStart = false;
 		NavigationService.Navigate<MainViewModel>();
 		NavigationService.ClearBackStack();
 	}

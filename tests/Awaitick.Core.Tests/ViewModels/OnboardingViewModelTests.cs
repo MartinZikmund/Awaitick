@@ -286,7 +286,8 @@ public class OnboardingViewModelTests
 		Pick(viewModel, 2);
 		_data.FailOnce = true;
 
-		await Assert.ThrowsAsync<InvalidOperationException>(() => viewModel.SkipCommand.ExecuteAsync(null));
+		await viewModel.SkipCommand.ExecuteAsync(null);
+		Assert.AreEqual(0, _navigation.BackStackClears);
 		await viewModel.SkipCommand.ExecuteAsync(null);
 
 		Assert.HasCount(2, _data.Added);

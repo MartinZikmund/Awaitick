@@ -259,17 +259,7 @@ public sealed partial class OnboardingView : OnboardingViewBase, IHandlesBack
 		Tiles.Margin = new Thickness(-half, 0, -half, 0);
 
 		var tileHeight = ActualHeight < 520 ? 88 : ActualWidth < 560 ? 112 : 132;
-		if (Tiles.ItemsPanelRoot is ItemsWrapGrid panel)
-		{
-			panel.ItemWidth = metrics.TileWidth + metrics.Gap;
-			panel.ItemHeight = tileHeight + metrics.Gap;
-		}
-
-		foreach (var container in Tiles.ItemsPanelRoot?.Children.OfType<GridViewItem>() ?? Enumerable.Empty<GridViewItem>())
-		{
-			container.Margin = new Thickness(half);
-		}
-
+		TileGrid.Layout(Tiles, metrics.TileWidth, tileHeight, metrics.Gap);
 		ReserveTitleBar();
 	}
 
