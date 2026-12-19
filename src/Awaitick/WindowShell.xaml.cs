@@ -107,7 +107,8 @@ public sealed partial class WindowShell : Page, IWindowShell
 
 		if (blendsInTitleBar)
 		{
-			TitleBar.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+			// No brush at all: a transparent one would swallow clicks meant for the page's own buttons up there.
+			TitleBar.Background = null;
 		}
 		else
 		{
