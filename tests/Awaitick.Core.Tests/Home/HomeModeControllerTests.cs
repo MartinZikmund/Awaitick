@@ -63,11 +63,24 @@ public class HomeModeControllerTests
 	}
 
 	[TestMethod]
-	public void EightSecondsInPreviewsFadesToDots()
+	public void FiveIdleSecondsInPreviewsGoToDotsWithButtons()
 	{
 		var controller = Controller();
 
-		Assert.AreEqual(TimeSpan.FromSeconds(8), controller.IdleDelay);
+		Assert.AreEqual(TimeSpan.FromSeconds(5), controller.IdleDelay);
+		controller.IdleElapsed();
+
+		Assert.AreEqual(HomeMode.Dots, controller.Mode);
+		Assert.IsTrue(controller.IsChromeVisible);
+	}
+
+	[TestMethod]
+	public void DotsReachedByIdlingFadeThreeSecondsLater()
+	{
+		var controller = Controller();
+		controller.IdleElapsed();
+
+		Assert.AreEqual(TimeSpan.FromSeconds(3), controller.IdleDelay);
 		controller.IdleElapsed();
 
 		Assert.AreEqual(HomeMode.Dots, controller.Mode);
@@ -228,7 +241,7 @@ public class HomeModeControllerTests
 
 		controller.IsHeld = false;
 
-		Assert.AreEqual(TimeSpan.FromSeconds(8), controller.IdleDelay);
+		Assert.AreEqual(TimeSpan.FromSeconds(5), controller.IdleDelay);
 	}
 
 	[TestMethod]
