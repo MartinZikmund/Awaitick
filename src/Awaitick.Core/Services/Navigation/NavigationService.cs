@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Awaitick.Core.Messages;
 using CommunityToolkit.Mvvm.Messaging;
 using Windows.UI.Core;
@@ -32,6 +32,34 @@ public class NavigationService : INavigationService
 			return true;
 		}
 		return false;
+	}
+
+	public async Task<bool> ReturnToAsync<TViewModel>()
+	{
+		if (!TryFindViewForViewModel(typeof(TViewModel), out var viewType))
+		{
+			throw new InvalidOperationException($"ViewModel type {typeof(TViewModel).Name} is not registered for navigation.");
+		}
+
+		if (Frame.Content is FrameworkElement { DataContext: ICanLeave page } && !await page.CanLeaveAsync())
+		{
+			return false;
+		}
+
+		var index = Frame.BackStack.ToList().FindLastIndex(entry => entry.SourcePageType == viewType);
+		if (index < 0)
+		{
+			Frame.Navigate(viewType);
+			return true;
+		}
+
+		while (Frame.BackStack.Count > index + 1)
+		{
+			Frame.BackStack.RemoveAt(Frame.BackStack.Count - 1);
+		}
+
+		Frame.GoBack();
+		return true;
 	}
 
 	public void Navigate<TViewModel>() => Navigate<TViewModel>(null);
@@ -68,10 +96,27 @@ public class NavigationService : INavigationService
 		}
 	}
 
-	public void Initialize() =>
+	/// <summary>
+	/// Listens to the system back button. Windows desktop apps have none, so there it does nothing.
+	/// </summary>
+	public void Initialize()
+	{
+#if HAS_UNO
 		SystemNavigationManager.GetForCurrentView().BackRequested += NavigationManagerBackRequested;
+#endif
+	}
 
-	private void NavigationManagerBackRequested(object? sender, BackRequestedEventArgs? e) => GoBack();
+	// The page goes first (it may leave full screen or show its previews), then the app goes back.
+	// Left unhandled, the platform does what it does, such as closing the app.
+	private void NavigationManagerBackRequested(object? sender, BackRequestedEventArgs e)
+	{
+		if (RequestBack())
+		{
+			e.Handled = true;
+		}
+	}
+
+	public bool RequestBack() => (Frame.Content is IHandlesBack page && page.TryHandleBack()) || GoBack();
 
 	public void ClearBackStack()
 	{

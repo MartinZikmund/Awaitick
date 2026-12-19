@@ -1,0 +1,46 @@
+<UserControl
+    x:Class="Awaitick.Controls.Layouts.RingsLayout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls.Layouts"
+    IsTabStop="False">
+
+    <!--  Four rings showing what is left of each unit.  -->
+    <StackPanel HorizontalAlignment="Center">
+        <local:EventTitle
+            NameSize="{x:Bind State.Metrics.NameSize, Mode=OneWay}"
+            State="{x:Bind State}"
+            TextAlignment="Center" />
+
+        <StackPanel
+            Margin="{x:Bind local:StageText.CardsTop(State.Metrics), Mode=OneWay}"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="{x:Bind State.Metrics.CardGap, Mode=OneWay}">
+            <local:UnitCell
+                Kind="Ring"
+                Metrics="{x:Bind State.Metrics, Mode=OneWay}"
+                State="{x:Bind State}"
+                Unit="Days"
+                Value="{x:Bind State.Countdown.DaysLeft, Mode=OneWay}" />
+            <local:UnitCell
+                Kind="Ring"
+                Metrics="{x:Bind State.Metrics, Mode=OneWay}"
+                State="{x:Bind State}"
+                Unit="Hours"
+                Value="{x:Bind State.Countdown.HoursLeft, Mode=OneWay}" />
+            <local:UnitCell
+                Kind="Ring"
+                Metrics="{x:Bind State.Metrics, Mode=OneWay}"
+                State="{x:Bind State}"
+                Unit="Minutes"
+                Value="{x:Bind State.Countdown.MinutesLeft, Mode=OneWay}" />
+            <local:UnitCell
+                Kind="Ring"
+                Metrics="{x:Bind State.Metrics, Mode=OneWay}"
+                State="{x:Bind State}"
+                Unit="Seconds"
+                Value="{x:Bind State.Countdown.SecondsLeft, Mode=OneWay}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

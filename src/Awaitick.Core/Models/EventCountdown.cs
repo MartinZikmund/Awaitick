@@ -1,5 +1,6 @@
 ﻿
 using System.Text.Json.Serialization;
+using Awaitick.Core.Models.Display;
 using Awaitick.Core.Models.Recurrence;
 using Awaitick.Core.Services.Recurrence;
 using Microsoft.UI;
@@ -60,6 +61,62 @@ public class EventCountdown
 	/// </summary>
 	public int? CelebrationMinutes { get; set; }
 
+	/// <summary>
+	/// Stored as text; an unknown value from a newer version is kept as it is.
+	/// </summary>
+	public string? LayoutKey { get; set; }
+
+	public string? FontKey { get; set; }
+
+	public string? MovementKey { get; set; }
+
+	public string? EffectKey { get; set; }
+
+	/// <summary>
+	/// Position in the user's own order; null until they arrange the events by hand.
+	/// </summary>
+	public int? MyOrder { get; set; }
+
+	[JsonIgnore]
+	public CountdownLayout Layout
+	{
+		get => DisplayKeys.Parse<CountdownLayout>(LayoutKey);
+		set => LayoutKey = value.ToString();
+	}
+
+	[JsonIgnore]
+	public CountdownFont Font
+	{
+		get => DisplayKeys.Parse<CountdownFont>(FontKey);
+		set => FontKey = value.ToString();
+	}
+
+	[JsonIgnore]
+	public PhotoMovement Movement
+	{
+		get => DisplayKeys.Parse<PhotoMovement>(MovementKey);
+		set => MovementKey = value.ToString();
+	}
+
+	[JsonIgnore]
+	public CelebrationEffect Effect
+	{
+		get => DisplayKeys.Parse<CelebrationEffect>(EffectKey);
+		set => EffectKey = value.ToString();
+	}
+
+	/// <summary>
+	/// What events created from now on look like; existing ones keep Classic, Thin and their photo strength.
+	/// </summary>
+	public static void ApplyNewEventLook(EventCountdown countdown)
+	{
+		countdown.Layout = CountdownLayout.BigNumber;
+		countdown.Font = CountdownFont.Modern;
+		countdown.BackgroundImageOpacity = 1;
+	}
+
 	[JsonIgnore]
 	public bool IsRecurring => Recurrence is not null && SeriesStart is not null;
+
+	public EventCountdown Copy() => (EventCountdown)MemberwiseClone();
 }

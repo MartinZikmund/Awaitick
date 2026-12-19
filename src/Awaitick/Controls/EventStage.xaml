@@ -1,0 +1,72 @@
+<UserControl
+    x:Class="Awaitick.Controls.EventStage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls"
+    AutomationProperties.AutomationId="EventStage"
+    IsTabStop="False">
+
+    <Grid x:Name="Root">
+        <!--  Photo and text are separate layers, so a swipe can move the photo slower than the text.  -->
+        <Grid x:Name="PhotoLayerRoot">
+            <!--  Colour behind the photo; transparent lets the app background show.  -->
+            <Border x:Name="Backdrop" />
+
+            <local:MovingPhoto x:Name="Photo" />
+
+            <!--  High contrast: the photo is veiled so system text colours read on it.  -->
+            <Rectangle
+                x:Name="HighContrastVeil"
+                IsHitTestVisible="False"
+                Opacity="0.85"
+                Visibility="Collapsed" />
+        </Grid>
+
+        <!--  Under the text, so the message stays readable; the shade dims what passes behind it.  -->
+        <local:CelebrationOverlay x:Name="Effects" />
+
+        <Grid x:Name="TextLayerRoot">
+            <local:StageShade x:Name="Shade">
+                <local:StageShade.RenderTransform>
+                    <TranslateTransform x:Name="ShadeShift" />
+                </local:StageShade.RenderTransform>
+            </local:StageShade>
+
+            <Grid x:Name="ContentArea">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="ContentShift" />
+                </Grid.RenderTransform>
+
+                <!--  Shrinks the layout only when it would not fit, e.g. with large system text.  -->
+                <Viewbox x:Name="LayoutBox" StretchDirection="DownOnly" />
+
+                <StackPanel
+                    x:Name="CelebrationPanel"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12"
+                    Visibility="Collapsed">
+                    <!--  The stage's name says these.  -->
+                    <TextBlock
+                        x:Name="CelebrationText"
+                        AutomationProperties.AccessibilityView="Raw"
+                        MaxLines="3"
+                        RenderTransformOrigin="0.5,0.5"
+                        TextAlignment="Center"
+                        TextTrimming="CharacterEllipsis"
+                        TextWrapping="WrapWholeWords">
+                        <TextBlock.RenderTransform>
+                            <ScaleTransform x:Name="CelebrationScale" />
+                        </TextBlock.RenderTransform>
+                    </TextBlock>
+                    <TextBlock
+                        x:Name="CelebrationCaptionText"
+                        AutomationProperties.AccessibilityView="Raw"
+                        FontSize="18"
+                        TextAlignment="Center"
+                        TextWrapping="WrapWholeWords" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

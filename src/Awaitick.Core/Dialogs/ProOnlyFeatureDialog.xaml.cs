@@ -1,4 +1,5 @@
-﻿using Awaitick.Extensions;
+﻿using Awaitick.Core.Infrastructure;
+using Awaitick.Extensions;
 using Awaitick.Services.Localization;
 using Awaitick.Services.Navigation;
 using Awaitick.ViewModels;
@@ -12,6 +13,7 @@ public sealed partial class ProOnlyFeatureDialog : ContentDialog
 		this.InitializeComponent();
 
 		UpdateDescription();
+		PreviewHost.Child = IoC.GetService<IProHintPreview>()?.Create();
 	}
 
 	private void UpdateDescription()
@@ -19,6 +21,11 @@ public sealed partial class ProOnlyFeatureDialog : ContentDialog
 		var description = Localizer.Instance.GetString(DescriptionKey);
 		DescriptionTextBlock.Text = description;
 	}
+
+	/// <summary>
+	/// The event the person was on, so the Pro page can show it.
+	/// </summary>
+	public string? EventId { get; set; }
 
 	public string DescriptionKey
 	{
@@ -33,6 +40,6 @@ public sealed partial class ProOnlyFeatureDialog : ContentDialog
 
 	private void ContentDialog_PrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
 	{
-		sender.GetServiceProvider()?.GetRequiredService<INavigationService>().Navigate<GetProViewModel>();
+		sender.GetServiceProvider()?.GetRequiredService<INavigationService>().Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(EventId));
 	}
 }

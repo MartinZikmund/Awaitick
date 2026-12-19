@@ -41,7 +41,7 @@ The project uses **Central Package Management** with versions defined in `src/Di
 ```
 src/
 ├── Awaitick/              # Main application with UI and platform-specific implementations
-│   ├── Views/            # XAML pages (MainView, CountdownEditorView, etc.)
+│   ├── Views/            # XAML pages (MainView, AllEventsView, CountdownEditorView, etc.)
 │   ├── Controls/         # Custom UI controls
 │   ├── Platforms/        # Platform-specific entry points (Android, iOS, Desktop, WASM)
 │   ├── Services/         # Platform-specific service implementations
@@ -154,16 +154,21 @@ public override void ViewNavigatedTo(object? parameter)
 - Handles custom title bar and Mica backdrop on Windows
 - Initializes theme via `IThemeManager`
 
-**Main ViewModel (`MainViewModel`):**
-- Entry point showing list of countdowns
-- Uses `IMessenger` to receive `CountdownDeletedMessage` notifications
-- Manages countdown collection as `ObservableCollection<CountdownViewModel>`
-- Integrates with store service for Pro license checking
+**Home page (`MainView`, `MainViewModel`):**
+- One immersive page: the shown event fills the window as an `EventStage` (photo, shade, text layout, celebration effect). There is no separate detail page.
+- Two modes: previews (strip of event tiles, `EventStrip`) and dots (`PageDots`, the calm mode). `HomeModeController` (Core, `Services/Home`) decides the mode, what fades and when; `HomeMetrics` sizes the strip and tiles; `Views/Home/HomeChrome` applies it. Buttons and strip fade after 8 s (previews) or 3 s (dots, one event); a key or touch wakes them.
+- Swiping between events is `Controls/Composition/StageSwiper` (`.Windows.cs` with InteractionTracker, `.Uno.cs` with manipulation events and storyboards).
+- All events (`AllEventsView`, `TileGrid`) lists every event with sorting; `NewCountdownView` picks a starting point; `OnboardingView` is the first start; `WelcomePanel` shows when there are no events.
+- `MainViewModel` keeps `ObservableCollection<CountdownViewModel>`, listens to `IMessenger` and checks the Pro licence.
 
-**Countdown Editor (`CountdownEditorViewModel`):**
-- Supports Add/Edit modes via `EditorMode` enum
-- Handles background image selection via `IImagePickerService`
-- Updates scheduled notifications after saving
+**EventStage (`Controls/EventStage`):**
+- Takes a `CountdownViewModel`; shows one layout from `Controls/Layouts` (Big number, Classic, Photo first, Cards, Rings, Sleeps), the photo (`MovingPhoto`), the shade (`StageShade`) and celebration effects (`CelebrationOverlay`).
+- The editor uses the same stage, so editing happens on the photo.
+- Rules live in Core, so they have tests: `Services/Display` (`TextLegibility`, `PhotoFrame`, `PhotoLoads`, `LayoutAccess`, `CelebrationPlanner`, `CelebrationCue`, `StageMetrics`, `DigitFit`, text formatters) and `Services/Home`.
+
+**Countdown Editor (`CountdownEditorViewModel`, `CountdownEditorView`):**
+- Add/Edit via `EditorMode`; the event is edited live on the stage, with four panels in `Controls/Editor`: When (name, date, repeat), Photo (picker, strength, position, movement), Style (layout, font, text colour), Party (celebration message, effect, try it).
+- Pro-gated parts (Cards, Rings, Sleeps, repeat) go through `LayoutAccess` and the store service; saving updates scheduled notifications.
 
 **Services Organization:**
 - Each service type in its own subdirectory under `Services/`
@@ -205,3 +210,16 @@ dotnet test tests/Awaitick.Core.Tests/Awaitick.Core.Tests.csproj
 **Localization:** Configured via `UseLocalization()` in app builder, resources in `Strings/` directory
 
 **Source Generators:** Uses CommunityToolkit.Mvvm source generators - be aware of generated code when debugging (partial properties/commands)
+
+## Extending the stage
+
+- **A layout:** add a value to `CountdownLayout` (Core), a `<Name>Layout.xaml` control in `Controls/Layouts` reading `StageState`, one line in `EventStage.ShowLayout`, a name string and a tile in `StylePanel`; decide in `LayoutAccess` whether it is free or Pro. Add rules (what shows when) to Core with tests first.
+- **A font:** add a value to `CountdownFont`, the file to `Assets/Fonts` and one line in `CountdownFonts`; all fonts are free. Check the licence and, if the file is modified, the Reserved Font Name.
+- **A celebration effect:** add a value to `CelebrationEffect`, a recipe in `CelebrationPlanner` (pure, seeded, tested at several sizes) and let `CelebrationOverlay` play it; effects play once per celebration (`CelebrationCue`), never with system animations off or in high contrast.
+- Anything that needs composition APIs Uno lacks goes in `<Name>.Windows.cs` (`#if !HAS_UNO`) with a plainer `<Name>.Uno.cs` and a `// Uno:` note.
+
+## Checking a change
+
+- Tests: `dotnet test tests/Awaitick.Core.Tests/Awaitick.Core.Tests.csproj`.
+- Build the Windows head with MSBuild (`/p:TargetFramework=net10.0-windows10.0.26100`); `dotnet build` of the app fails by design (UNOB0008). Other heads: `net10.0-desktop`, `-android`, `-ios`, `-browserwasm`.
+- Run it in the Windows Sandbox (`winapp run <bin folder> --on sandbox --detach`, then `winapp ui ... --on sandbox`) and look at every screen in light, dark and high contrast, at phone and laptop sizes, in Czech, and with system animations off.

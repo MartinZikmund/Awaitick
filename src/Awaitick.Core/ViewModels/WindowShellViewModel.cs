@@ -29,7 +29,7 @@ public partial class WindowShellViewModel : ViewModelBase
 	public partial string LoadingStatusMessage { get; set; } = "";
 
 	[RelayCommand]
-	public void GoBack() => _navigationService.GoBack();
+	public void GoBack() => _navigationService.RequestBack();
 
 	public bool CanGoBack => _navigationService.CanGoBack;
 

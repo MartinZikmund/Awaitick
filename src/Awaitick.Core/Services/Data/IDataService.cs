@@ -12,6 +12,11 @@ public interface IDataService
 
 	Task UpdateCountdownsAsync(params EventCountdown[] eventCountdowns);
 
+	/// <summary>
+	/// Saves My order and nothing else: each event's position is its index in <paramref name="idsInOrder"/>.
+	/// </summary>
+	Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder);
+
 	Task DeleteCountdownAsync(string id);
 
 	Task AddCountdownAsync(EventCountdown eventCountdown);

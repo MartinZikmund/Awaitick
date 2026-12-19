@@ -1,0 +1,162 @@
+<UserControl
+    x:Class="Awaitick.Controls.Layouts.EventTitle"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls.Layouts"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <!--  Looks like the text on the photo, with a dashed line under it.  -->
+        <!--  The padding and the negative margin make a touch target of about 40 px without moving the text.  -->
+        <Style x:Key="StageTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="0,10" />
+            <Setter Property="Margin" Value="0,-10" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="48" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="IsSpellCheckEnabled" Value="False" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="StageDateButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="0,10" />
+            <Setter Property="Margin" Value="0,-10" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Background="{TemplateBinding Background}"
+                            Content="{TemplateBinding Content}"
+                            Foreground="{TemplateBinding Foreground}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="ContentPresenter.Opacity" Value="0.8" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="ContentPresenter.Opacity" Value="0.6" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </ContentPresenter>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel x:Name="Root" Spacing="4">
+        <!--  Name, read only; the stage already says it  -->
+        <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
+            FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+            FontSize="{x:Bind NameSize, Mode=OneWay}"
+            FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+            Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+            LineHeight="{x:Bind NameLineHeight, Mode=OneWay}"
+            LineStackingStrategy="BlockLineHeight"
+            MaxLines="{x:Bind NameMaxLines, Mode=OneWay}"
+            Text="{x:Bind State.Countdown.Name, Mode=OneWay}"
+            TextAlignment="{x:Bind TextAlignment, Mode=OneWay}"
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind local:StageText.ShowReadOnly(ShowsName, State.IsNameEditable), Mode=OneWay}" />
+
+        <!--  Name, editable in place  -->
+        <Grid HorizontalAlignment="{x:Bind EditorAlignment, Mode=OneWay}" Visibility="{x:Bind local:StageText.ShowEditable(ShowsName, State.IsNameEditable), Mode=OneWay}">
+            <!--  Gives the box and its line the width of the name.  -->
+            <TextBlock
+                x:Name="NameSizer"
+                HorizontalAlignment="Left"
+                AutomationProperties.AccessibilityView="Raw"
+                FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+                FontSize="{x:Bind NameSize, Mode=OneWay}"
+                FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+                IsHitTestVisible="False"
+                MaxLines="{x:Bind NameMaxLines, Mode=OneWay}"
+                Opacity="0"
+                SizeChanged="OnNameSizerSizeChanged"
+                Text="{x:Bind local:StageText.NameOrPlaceholder(State.EditableName), Mode=OneWay}"
+                TextWrapping="Wrap" />
+            <TextBox
+                x:Name="NameBox"
+                AutomationProperties.AutomationId="EventNameBox"
+                AutomationProperties.Name="{xaml:Localize Key=EventName}"
+                FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+                FontSize="{x:Bind NameSize, Mode=OneWay}"
+                FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+                Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                PlaceholderForeground="{x:Bind local:StageText.Faded(State.TextColor), Mode=OneWay}"
+                PlaceholderText="{x:Bind local:StageText.Placeholder}"
+                Style="{StaticResource StageTextBoxStyle}"
+                Text="{x:Bind State.EditableName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextAlignment="{x:Bind TextAlignment, Mode=OneWay}">
+                <TextBox.Resources>
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                </TextBox.Resources>
+            </TextBox>
+            <Line
+                x:Name="NameLine"
+                VerticalAlignment="Bottom"
+                IsHitTestVisible="False"
+                Opacity="0.7"
+                Stroke="{x:Bind State.TextBrush, Mode=OneWay}"
+                StrokeDashArray="2,2"
+                StrokeThickness="2" />
+        </Grid>
+
+        <!--  Date and repeat, read only; the stage already says it  -->
+        <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
+            FontSize="{x:Bind DateSize, Mode=OneWay}"
+            Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+            MaxLines="2"
+            Text="{x:Bind local:StageText.DateLine(State.Countdown.DateText, State.Countdown.RecurrenceSummary), Mode=OneWay}"
+            TextAlignment="{x:Bind TextAlignment, Mode=OneWay}"
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind local:StageText.ShowReadOnly(ShowsDate, State.IsNameEditable), Mode=OneWay}" />
+
+        <!--  Date and repeat, opens When while editing  -->
+        <Button
+            HorizontalAlignment="{x:Bind EditorAlignment, Mode=OneWay}"
+            AutomationProperties.AutomationId="EventDateButton"
+            AutomationProperties.Name="{x:Bind local:StageText.DateLine(State.Countdown.DateText, State.Countdown.RecurrenceSummary), Mode=OneWay}"
+            Click="OnDateClick"
+            Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+            Style="{StaticResource StageDateButtonStyle}"
+            Visibility="{x:Bind local:StageText.ShowEditable(ShowsDate, State.IsNameEditable), Mode=OneWay}">
+            <StackPanel Spacing="2">
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    FontSize="{x:Bind DateSize, Mode=OneWay}"
+                    SizeChanged="OnDateSizeChanged"
+                    Text="{x:Bind local:StageText.DateLine(State.Countdown.DateText, State.Countdown.RecurrenceSummary), Mode=OneWay}"
+                    TextAlignment="{x:Bind TextAlignment, Mode=OneWay}"
+                    TextWrapping="Wrap" />
+                <Line
+                    x:Name="DateLine"
+                    Opacity="0.7"
+                    Stroke="{x:Bind State.TextBrush, Mode=OneWay}"
+                    StrokeDashArray="2,2"
+                    StrokeThickness="1" />
+            </StackPanel>
+        </Button>
+    </StackPanel>
+</UserControl>

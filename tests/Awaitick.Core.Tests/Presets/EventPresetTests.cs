@@ -24,6 +24,11 @@ public class EventPresetTests
 
 	[TestMethod]
 	[DynamicData(nameof(PresetKeys))]
+	public void PresetsShowTheirPhotoAtFullStrength(string key) =>
+		Assert.AreEqual(1, Preset(key).CreateCore("Name", "Message").BackgroundImageOpacity);
+
+	[TestMethod]
+	[DynamicData(nameof(PresetKeys))]
 	public void RepeatingPresetCountsDownToItsFirstOccurrence(string key)
 	{
 		var countdown = Preset(key).CreateCore("Name", "Message", repeating: true);
@@ -66,4 +71,34 @@ public class EventPresetTests
 
 	private static string RuleOf(string key) =>
 		RecurrenceRuleSerializer.Serialize(Preset(key).CreateCore("Name", "Message", repeating: true).Recurrence!);
+
+	private static DateTimeOffset At(int year, int month, int day, int hour)
+	{
+		var time = new DateTime(year, month, day, hour, 0, 0);
+		return new DateTimeOffset(time, TimeZoneInfo.Local.GetUtcOffset(time));
+	}
+
+	[TestMethod]
+	[DataRow("Christmas", 2026, 12, 25, 2027)]
+	[DataRow("NewYearsEve", 2026, 12, 31, 2027)]
+	[DataRow("Easter", 2027, 3, 28, 2028)]
+	public void OnTheDayItselfTheEventIsCreatedForToday(string key, int year, int month, int day, int nextYear)
+	{
+		foreach (var repeating in new[] { false, true })
+		{
+			var today = Preset(key).CreateCore("Name", "Message", repeating, At(year, month, day, 10));
+			Assert.AreEqual(new DateTime(year, month, day), today.TargetDateTime.Date, key);
+			if (repeating)
+			{
+				Assert.AreEqual(today.TargetDateTime, today.SeriesStart);
+			}
+
+			var next = Preset(key).CreateCore("Name", "Message", repeating, At(year, month, day, 10).AddDays(1));
+			Assert.AreEqual(nextYear, next.TargetDateTime.Year, key);
+			if (repeating)
+			{
+				Assert.AreEqual(next.TargetDateTime, next.SeriesStart);
+			}
+		}
+	}
 }

@@ -21,6 +21,8 @@ public abstract partial class PageBase<TViewModel> : Page, IBlendsInTitleBar
 
 	public virtual bool BlendsInTitleBar => false;
 
+	protected WindowShell? Shell => FindWindowShell(XamlRoot?.Content);
+
 	/// <summary>
 	/// Gets the ViewModel for this page. Resolved from DI on first access.
 	/// </summary>

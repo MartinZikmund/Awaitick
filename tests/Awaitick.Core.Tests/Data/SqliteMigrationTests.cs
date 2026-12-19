@@ -1,4 +1,5 @@
 using Awaitick.Core.Models;
+using Awaitick.Core.Models.Display;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.Recurrence;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -32,6 +33,36 @@ public class SqliteMigrationTests
 		public double BackgroundImageOpacity { get; set; }
 
 		public string BackgroundColor { get; set; } = string.Empty;
+	}
+
+	// The table as the recurring events release created it, before the look columns.
+	[Table("EventCountdowns")]
+	private sealed class RecurringVersionEntity
+	{
+		[PrimaryKey]
+		public string Id { get; set; } = string.Empty;
+
+		public string Name { get; set; } = string.Empty;
+
+		public string CelebrationMessage { get; set; } = string.Empty;
+
+		public DateTimeOffset TargetDateTime { get; set; }
+
+		public string? BackgroundImageUri { get; set; }
+
+		public int TextTheme { get; set; }
+
+		public double BackgroundImageOpacity { get; set; }
+
+		public double? BackgroundImageVerticalPosition { get; set; }
+
+		public string BackgroundColor { get; set; } = string.Empty;
+
+		public string? RecurrenceRule { get; set; }
+
+		public DateTime? SeriesStart { get; set; }
+
+		public int? CelebrationMinutes { get; set; }
 	}
 
 	private string _databasePath = "";
@@ -115,6 +146,22 @@ public class SqliteMigrationTests
 	}
 
 	[TestMethod]
+	public async Task SavingTheOrderLeavesTheRestOfTheRowAlone()
+	{
+		var service = await OpenAsync();
+		var edited = (await service.GetCountdownAsync("past"))!;
+		edited.Name = "Apollo";
+		await service.UpdateCountdownAsync(edited);
+
+		await service.UpdateMyOrderAsync(["future", "past"]);
+
+		var past = (await service.GetCountdownAsync("past"))!;
+		Assert.AreEqual("Apollo", past.Name);
+		Assert.AreEqual(1, past.MyOrder);
+		Assert.AreEqual(0, (await service.GetCountdownAsync("future"))!.MyOrder);
+	}
+
+	[TestMethod]
 	public async Task DatesComeBackInLocalTime()
 	{
 		var service = await OpenAsync();
@@ -165,5 +212,71 @@ public class SqliteMigrationTests
 
 		Assert.AreEqual(0, SqliteDataService.ReadAll(missing).Count);
 		Assert.IsFalse(File.Exists(missing));
+	}
+
+	[TestMethod]
+	public async Task RecurringVersionDatabaseGetsTheClassicLook()
+	{
+		var path = Path.Combine(Path.GetTempPath(), $"awaitick-test-{Guid.NewGuid():N}.db");
+		try
+		{
+			using (SQLiteConnection connection = new(path))
+			{
+				connection.CreateTable<RecurringVersionEntity>();
+				connection.Insert(new RecurringVersionEntity
+				{
+					Id = "oneoff",
+					Name = "Holiday",
+					CelebrationMessage = "Off we go",
+					TargetDateTime = P(2030, 7, 1, 8, 0),
+					BackgroundImageOpacity = 0.7,
+					BackgroundImageVerticalPosition = 0.25,
+					BackgroundColor = "#FF102030",
+				});
+				connection.Insert(new RecurringVersionEntity
+				{
+					Id = "repeating",
+					Name = "Friday",
+					CelebrationMessage = "Weekend!",
+					TargetDateTime = P(2030, 1, 4, 17, 0),
+					BackgroundColor = "#00000000",
+					RecurrenceRule = "FREQ=WEEKLY;BYDAY=FR",
+					SeriesStart = new DateTime(2030, 1, 4, 17, 0, 0),
+					CelebrationMinutes = 60,
+				});
+			}
+
+			SqliteDataService service = new(NullLogger<SqliteDataService>.Instance);
+			await service.InitializeAsync(path);
+			var countdowns = await service.GetCountdownsAsync();
+
+			var oneOff = countdowns.Single(c => c.Id == "oneoff");
+			Assert.AreEqual("Holiday", oneOff.Name);
+			Assert.AreEqual("Off we go", oneOff.CelebrationMessage);
+			Assert.AreEqual(P(2030, 7, 1, 8, 0), oneOff.TargetDateTime);
+			Assert.AreEqual(0.7, oneOff.BackgroundImageOpacity);
+			Assert.AreEqual(0.25, oneOff.BackgroundImageVerticalPosition);
+			Assert.AreEqual("#FF102030", oneOff.BackgroundColor);
+			Assert.IsFalse(oneOff.IsRecurring);
+
+			var repeating = countdowns.Single(c => c.Id == "repeating");
+			Assert.AreEqual("FREQ=WEEKLY;BYDAY=FR", RecurrenceRuleSerializer.Serialize(repeating.Recurrence!));
+			Assert.AreEqual(new DateTime(2030, 1, 4, 17, 0, 0), repeating.SeriesStart!.Value.DateTime);
+			Assert.AreEqual(60, repeating.CelebrationMinutes);
+
+			foreach (var countdown in countdowns)
+			{
+				Assert.AreEqual(CountdownLayout.Classic, countdown.Layout);
+				Assert.AreEqual(CountdownFont.Thin, countdown.Font);
+				Assert.AreEqual(PhotoMovement.Drift, countdown.Movement);
+				Assert.AreEqual(CelebrationEffect.Confetti, countdown.Effect);
+				Assert.IsNull(countdown.MyOrder);
+			}
+		}
+		finally
+		{
+			SQLiteAsyncConnection.ResetPool();
+			File.Delete(path);
+		}
 	}
 }

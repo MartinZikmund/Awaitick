@@ -41,7 +41,16 @@ public class NotificationPermissionService : INotificationPermissionService
 			return false;
 		}
 
-		// Request OS permission
+		return await RequestPermissionAsync();
+	}
+
+	public async Task<bool> RequestPermissionAsync()
+	{
+		if (_scheduledNotificationService.HasPermission)
+		{
+			return true;
+		}
+
 		var granted = await _scheduledNotificationService.RequestPermissionAsync();
 		if (granted)
 		{

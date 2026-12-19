@@ -32,4 +32,15 @@ public class EventCountdownEntity
 	public DateTime? SeriesStart { get; set; }
 
 	public int? CelebrationMinutes { get; set; }
+
+	// Keys are text so a value from a newer version survives; empty means the first member.
+	public string? Layout { get; set; }
+
+	public string? Font { get; set; }
+
+	public string? Movement { get; set; }
+
+	public string? Effect { get; set; }
+
+	public int? MyOrder { get; set; }
 }

@@ -1,5 +1,6 @@
 using Awaitick.Core.Infrastructure;
 using Awaitick.Core.Messages;
+using Awaitick.Core.Services.ScheduledNotification;
 using Awaitick.Core.Services.Settings;
 using Awaitick.Core.ViewModels;
 using Awaitick.Services.Navigation;
@@ -9,6 +10,9 @@ using Awaitick.Views;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Windows.Foundation.Metadata;
+#if HAS_UNO
+using WindowActivationState = Windows.UI.Core.CoreWindowActivationState;
+#endif
 
 namespace Awaitick;
 
@@ -17,6 +21,7 @@ public sealed partial class WindowShell : Page, IWindowShell
 	private readonly IServiceScope _windowScope;
 	private readonly Window _associatedWindow;
 	private bool _titleBarVisible = true;
+	private double _titleBarReservedRight;
 
 	public WindowShell(IServiceProvider serviceProvider, Window associatedWindow)
 	{
@@ -26,7 +31,9 @@ public sealed partial class WindowShell : Page, IWindowShell
 
 		var windowShellProvider = (WindowShellProvider)ServiceProvider.GetRequiredService<IWindowShellProvider>();
 		windowShellProvider.SetShell(this, associatedWindow);
-		ServiceProvider.GetRequiredService<INavigationService>().RegisterViewsFromAssembly(typeof(CountdownsApp).Assembly);
+		var navigationService = ServiceProvider.GetRequiredService<INavigationService>();
+		navigationService.RegisterViewsFromAssembly(typeof(CountdownsApp).Assembly);
+		navigationService.Initialize();
 
 		var settings = ServiceProvider.GetRequiredService<IAppPreferences>();
 		var themeService = ServiceProvider.GetRequiredService<IThemeManager>();
@@ -38,6 +45,11 @@ public sealed partial class WindowShell : Page, IWindowShell
 		CustomizeWindow();
 
 		InnerFrame.Navigated += OnFrameNavigated;
+		TitleBar.SizeChanged += (_, _) => UpdateTitleContent();
+
+		// Only the event on screen in the active window keeps its notification quiet.
+		var shownEventNotifications = ServiceProvider.GetRequiredService<ShownEventNotifications>();
+		associatedWindow.Activated += (_, args) => shownEventNotifications.SetWindowActive(args.WindowActivationState != WindowActivationState.Deactivated);
 
 		var messenger = ServiceProvider.GetRequiredService<IMessenger>();
 		messenger.Register<FullScreenChangedMessage>(this, OnFullScreenChanged);
@@ -70,13 +82,33 @@ public sealed partial class WindowShell : Page, IWindowShell
 
 	public bool HasCustomTitleBar { get; private set; }
 
+	/// <summary>
+	/// A page that blends into the title bar has its own buttons on the right; the app name hides where it would touch them.
+	/// </summary>
+	public void ReserveTitleBarRight(double width)
+	{
+		_titleBarReservedRight = width;
+		UpdateTitleContent();
+	}
+
+	// Hidden by opacity, so its width still says whether it would fit.
+	private void UpdateTitleContent()
+	{
+		var titleRight = (TitleBar.ActualWidth + TitleContent.ActualWidth) / 2;
+		TitleContent.Opacity = _titleBarReservedRight > 0 && titleRight + 8 > TitleBar.ActualWidth - _titleBarReservedRight ? 0 : 1;
+	}
+
 	private void OnFrameNavigated(object sender, NavigationEventArgs e)
 	{
 		var blendsInTitleBar = InnerFrame.Content is IBlendsInTitleBar page && page.BlendsInTitleBar;
 
+		// A page that blends into the title bar brings its own way back.
+		BackButton.Visibility = blendsInTitleBar ? Visibility.Collapsed : Visibility.Visible;
+
 		if (blendsInTitleBar)
 		{
-			TitleBar.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+			// No brush at all: a transparent one would swallow clicks meant for the page's own buttons up there.
+			TitleBar.Background = null;
 		}
 		else
 		{
@@ -92,13 +124,14 @@ public sealed partial class WindowShell : Page, IWindowShell
 
 		// Reset title bar button theming to app theme when navigating to a
 		// non-blending page.  Pages that blend into the title bar (e.g.,
-		// CountdownDetailView) set their own override via
+		// MainView) set their own override via
 		// TitleBarThemeOverrideMessage once their data loads — resetting
 		// here would race with that (OnNavigatedTo fires before Navigated).
 		if (!blendsInTitleBar)
 		{
 			ServiceProvider.GetRequiredService<IThemeManager>().SetTitleBarThemeOverride(null);
 			TitleBar.RequestedTheme = ElementTheme.Default;
+			ReserveTitleBarRight(0);
 		}
 	}
 

@@ -1,16 +1,16 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
+using System.Globalization;
 using Awaitick.Core.Configuration;
 using Awaitick.Core.Messages;
 using Awaitick.Core.Models;
+using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services.Countdowns;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.DeepLink;
-using Awaitick.Core.Services.Mail;
+using Awaitick.Core.Services.Home;
 using Awaitick.Core.Services.Recurrence;
 using Awaitick.Core.Services.ScheduledNotification;
 using Awaitick.Core.Services.Settings;
-using Awaitick.Core.Services.StoreLauncher;
-using Awaitick.Core.Services.Tiles;
 using Awaitick.Services.Navigation;
 using Awaitick.Services.Store;
 using Awaitick.ViewModels;
@@ -18,129 +18,286 @@ using CommunityToolkit.Mvvm.Messaging;
 
 namespace Awaitick.Core.ViewModels;
 
+/// <summary>
+/// The home page: one event full size, the others in previews or dots, in the chosen order.
+/// </summary>
 public partial class MainViewModel : PageViewModel
 {
 	private readonly IDataService _dataService;
-	private readonly ITileService? _tileService;
-	private readonly IMailService _mailService;
-	private readonly IStoreService _storeService;
 	private readonly ICountdownsManager _countdownsManager;
-	private readonly IScheduledNotificationService _scheduledNotificationService;
-	private readonly IStoreLauncherService _storeLauncherService;
+	private readonly ShownEventNotifications _shownEventNotifications;
 	private readonly IDeepLinkService _deepLinkService;
-	private readonly IAppPreferences _appSettings;
 	private readonly INavigationService _navigationService;
 	private readonly IMessenger _messenger;
+	private readonly IAppPreferences _appPreferences;
 	private readonly ICountdownRolloverService _rolloverService;
+	private readonly IStoreService _storeService;
+	private readonly TimeProvider _timeProvider;
+	private readonly EventDeck _deck = new();
 
-	private bool _isFirstNavigation = true;
+	private bool _isShown;
+	private string? _pendingShowId;
 
 	public MainViewModel(
 		IDataService dataService,
-		ITileService? tileService,
-		IMailService mailService,
-		IStoreService storeService,
 		ICountdownsManager countdownsManager,
-		IScheduledNotificationService scheduledNotificationService,
-		IStoreLauncherService storeLauncherService,
+		ShownEventNotifications shownEventNotifications,
 		IDeepLinkService deepLinkService,
 		INavigationService navigationService,
 		IMessenger messenger,
-		IAppPreferences appSettings,
-		ICountdownRolloverService rolloverService) :
+		IAppPreferences appPreferences,
+		ICountdownRolloverService rolloverService,
+		IStoreService storeService,
+		TimeProvider timeProvider) :
 		base(navigationService)
 	{
 		_dataService = dataService;
-		_tileService = tileService;
-		_mailService = mailService;
-		_storeService = storeService;
 		_countdownsManager = countdownsManager;
-		_scheduledNotificationService = scheduledNotificationService;
-		_storeLauncherService = storeLauncherService;
+		_shownEventNotifications = shownEventNotifications;
 		_deepLinkService = deepLinkService;
 		_navigationService = navigationService;
 		_messenger = messenger;
-		_appSettings = appSettings;
+		_appPreferences = appPreferences;
 		_rolloverService = rolloverService;
-		_messenger.Register<CountdownDeletedMessage>(this, CountdownDeletedHandler);
-		_messenger.Register<CountdownUpdatedMessage>(this, CountdownUpdatedHandler);
-		_messenger.Register<CountdownAddedMessage>(this, CountdownAddedHandler);
-		_messenger.Register<DeepLinkReceivedMessage>(this, DeepLinkReceivedHandler);
+		_storeService = storeService;
+		_timeProvider = timeProvider;
+		Sort = new EventSort(appPreferences.SortKey, appPreferences.SortKey != EventSortKey.MyOrder && appPreferences.SortDescending);
+
+		_messenger.Register<MainViewModel, CountdownDeletedMessage>(this, static (viewModel, message) => viewModel.OnDeleted(message.Id));
+		_messenger.Register<MainViewModel, CountdownUpdatedMessage>(this, static (viewModel, message) => _ = viewModel.OnUpdatedAsync(message.Id));
+		_messenger.Register<MainViewModel, CountdownAddedMessage>(this, static (viewModel, message) => _ = viewModel.OnAddedAsync(message.Id));
+		_messenger.Register<MainViewModel, DeepLinkReceivedMessage>(this, static (viewModel, _) => viewModel.OnDeepLink());
+		_messenger.Register<MainViewModel, ShowCountdownMessage>(this, static (viewModel, message) => viewModel.ShowWhenLoaded(message.Id));
 	}
 
-	private static async void CountdownAddedHandler(object recipient, CountdownAddedMessage message)
+	public ObservableCollection<CountdownViewModel> Events { get; } = new();
+
+	public HomeModeController Home { get; } = new();
+
+	[ObservableProperty]
+	public partial CountdownViewModel? Current { get; private set; }
+
+	[ObservableProperty]
+	public partial bool IsLoaded { get; private set; }
+
+	[ObservableProperty]
+	public partial EventSort Sort { get; private set; }
+
+	[ObservableProperty]
+	public partial bool HasProLicense { get; set; } = true;
+
+	[ObservableProperty]
+	public partial bool IsFullScreen { get; set; }
+
+	public bool HasEvents => Events.Count > 0;
+
+	public bool HasSeveralEvents => Events.Count > 1;
+
+	public bool IsEmpty => IsLoaded && Events.Count == 0;
+
+	public override void ViewNavigatedTo(object? parameter)
 	{
-		if (recipient is not MainViewModel viewModel)
+		_isShown = true;
+		_ = LoadAsync();
+	}
+
+	public override void ViewNavigatedFrom()
+	{
+		_isShown = false;
+		IsFullScreen = false;
+		_shownEventNotifications.Show(null);
+	}
+
+	/// <summary>
+	/// Escape and the system back button: leave full screen, then go back to the previews.
+	/// </summary>
+	public bool TryHandleBack()
+	{
+		if (IsFullScreen)
+		{
+			IsFullScreen = false;
+			return true;
+		}
+
+		return Home.GoBack();
+	}
+
+	/// <summary>
+	/// Called every second: the shown event, and the previews only while they are seen.
+	/// </summary>
+	public void Tick(bool previewsAreSeen)
+	{
+		if (!previewsAreSeen)
+		{
+			Current?.UpdateBindings();
+			return;
+		}
+
+		foreach (var countdown in Events)
+		{
+			countdown.UpdateBindings();
+		}
+	}
+
+	public async Task MoveEventAsync(string id, int newIndex)
+	{
+		var countdown = Events.FirstOrDefault(e => e.Id == id);
+		if (countdown is null)
 		{
 			return;
 		}
 
+		var target = Math.Clamp(newIndex, 0, Events.Count - 1);
+		var index = Events.IndexOf(countdown);
+		if (index != target)
+		{
+			Events.Move(index, target);
+		}
+
+		var ids = Events.Select(e => e.Id).ToList();
+		for (var position = 0; position < Events.Count; position++)
+		{
+			Events[position].Model.MyOrder = position;
+		}
+
+		SaveSort(new EventSort(EventSortKey.MyOrder, false));
+		_deck.Load(Events.Select(e => e.Id));
+		RefreshMoveCommands();
+
 		try
 		{
-			if (viewModel.Awaitick.Any(c => c.Id == message.Id))
-			{
-				return;
-			}
-
-			var model = await viewModel._dataService.GetCountdownAsync(message.Id);
-			if (model is null)
-			{
-				return;
-			}
-
-			// The collection may have been rebuilt/updated while awaiting the data service call.
-			if (viewModel.Awaitick.Any(c => c.Id == message.Id))
-			{
-				return;
-			}
-
-			CountdownViewModel newCountdown = new(model, viewModel._countdownsManager);
-
-			// Insert preserving ascending ordering by TargetDateTime.
-			var index = 0;
-			while (index < viewModel.Awaitick.Count && viewModel.Awaitick[index].TargetDateTime <= newCountdown.TargetDateTime)
-			{
-				index++;
-			}
-
-			viewModel.Awaitick.Insert(index, newCountdown);
-			viewModel.OnPropertyChanged(nameof(HasAnyEvents));
+			// Only the order is written: an edit or a rollover saved meanwhile stays, and notifications stay as they are.
+			await _dataService.UpdateMyOrderAsync(ids);
 		}
 		catch (Exception ex)
 		{
-			// async void: an escaping exception would tear the app down.
-			viewModel.Log().LogError(ex, "Failed to add countdown {CountdownId} to the list.", message.Id);
+			this.Log().LogError(ex, "Failed to save the order of the events.");
 		}
 	}
 
-	private static void CountdownUpdatedHandler(object recipient, CountdownUpdatedMessage message)
-	{
-		if (recipient is MainViewModel viewModel)
-		{
-			_ = viewModel.HandleCountdownUpdatedAsync(message.Id);
-		}
-	}
-
-	private async Task HandleCountdownUpdatedAsync(string id)
+	private async Task LoadAsync()
 	{
 		try
 		{
-			var countdown = Awaitick.FirstOrDefault(c => c.Id == id);
-			if (countdown is null)
+			try
+			{
+				await _rolloverService.RollOverAllAsync();
+			}
+			catch (Exception ex)
+			{
+				this.Log().LogError(ex, "Failed to roll over repeating countdowns.");
+			}
+
+			var models = await _dataService.GetCountdownsAsync();
+			var wasLoaded = IsLoaded;
+			var known = Events.Select(e => e.Id).ToHashSet();
+			Arrange(models);
+
+			_ = RefreshProAsync();
+
+			var pending = _deepLinkService.ConsumePendingNavigation();
+			var added = wasLoaded ? Events.FirstOrDefault(e => !known.Contains(e.Id)) : null;
+			if (pending is not null && _deck.Select(pending))
+			{
+				Home.ShowEventOnly();
+			}
+			else if (_pendingShowId is not null)
+			{
+				_deck.Select(_pendingShowId);
+			}
+			else if (added is not null)
+			{
+				_deck.Select(added.Id);
+			}
+
+			_pendingShowId = null;
+			IsLoaded = true;
+			OnPropertyChanged(nameof(IsEmpty));
+			ShowCurrent();
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to load the events.");
+		}
+	}
+
+	private async Task RefreshProAsync() => HasProLicense = await _storeService.HasProOrNotAsync();
+
+	// Puts the events in the chosen order, reusing view models so the previews keep their pictures.
+	private void Arrange(IEnumerable<EventCountdown> models)
+	{
+		var existing = Events.ToDictionary(e => e.Id);
+		var ordered = EventSorter.Sort(models, Sort, _timeProvider.GetLocalNow(), CultureInfo.CurrentCulture)
+			.Select(model => existing.TryGetValue(model.Id, out var known) ? Refreshed(known, model) : new CountdownViewModel(model, _countdownsManager))
+			.ToList();
+
+		for (var index = 0; index < ordered.Count; index++)
+		{
+			var current = Events.IndexOf(ordered[index]);
+			if (current < 0)
+			{
+				Events.Insert(index, ordered[index]);
+			}
+			else if (current != index)
+			{
+				Events.Move(current, index);
+			}
+		}
+
+		while (Events.Count > ordered.Count)
+		{
+			Events.RemoveAt(Events.Count - 1);
+		}
+
+		_deck.Load(Events.Select(e => e.Id));
+		Home.EventCount = Events.Count;
+		OnPropertyChanged(nameof(HasEvents));
+		OnPropertyChanged(nameof(HasSeveralEvents));
+		OnPropertyChanged(nameof(IsEmpty));
+		RefreshMoveCommands();
+		ShowCurrent();
+	}
+
+	private static CountdownViewModel Refreshed(CountdownViewModel countdown, EventCountdown model)
+	{
+		if (!ReferenceEquals(countdown.Model, model))
+		{
+			countdown.UpdateModel(model);
+		}
+
+		return countdown;
+	}
+
+	private void ShowCurrent()
+	{
+		var current = Events.FirstOrDefault(e => e.Id == _deck.CurrentId);
+		Current = current;
+		if (_isShown && IsLoaded)
+		{
+			_shownEventNotifications.Show(current?.Model);
+		}
+	}
+
+	private void OnDeleted(string id)
+	{
+		if (Events.FirstOrDefault(e => e.Id == id) is { } countdown)
+		{
+			Arrange(Events.Where(e => e != countdown).Select(e => e.Model).ToList());
+		}
+	}
+
+	private async Task OnUpdatedAsync(string id)
+	{
+		try
+		{
+			var countdown = Events.FirstOrDefault(e => e.Id == id);
+			if (countdown is null || await _dataService.GetCountdownAsync(id) is not { } fresh)
 			{
 				return;
 			}
 
-			// Re-read the freshly persisted model; the data service returns new
-			// EventCountdown instances, so the tile VM still holds the stale one.
-			var freshModel = await _dataService.GetCountdownAsync(id);
-			if (freshModel is null)
-			{
-				return;
-			}
-
-			countdown.UpdateModel(freshModel);
-			KeepSortedByDate(countdown);
+			countdown.UpdateModel(fresh);
+			Arrange(Events.Select(e => e.Model).ToList());
 		}
 		catch (Exception ex)
 		{
@@ -148,199 +305,184 @@ public partial class MainViewModel : PageViewModel
 		}
 	}
 
-	// An edit or a rollover can change the date; move just that tile so the others keep their containers and images.
-	private void KeepSortedByDate(CountdownViewModel countdown)
+	private async Task OnAddedAsync(string id)
 	{
-		var currentIndex = Awaitick.IndexOf(countdown);
-		if (currentIndex < 0)
-		{
-			return;
-		}
-
-		var targetIndex = Awaitick.Count(c => c != countdown && c.TargetDateTime <= countdown.TargetDateTime);
-		if (targetIndex != currentIndex)
-		{
-			Awaitick.Move(currentIndex, targetIndex);
-		}
-	}
-
-	private static void DeepLinkReceivedHandler(object recipient, DeepLinkReceivedMessage message)
-	{
-		var viewModel = recipient as MainViewModel;
-		if (viewModel != null)
-		{
-			var pendingCountdownId = viewModel._deepLinkService.ConsumePendingNavigation();
-			if (!string.IsNullOrEmpty(pendingCountdownId))
-			{
-				viewModel._navigationService.Navigate<CountdownDetailViewModel>(
-					new CountdownDetailViewModel.NavigationModel(pendingCountdownId));
-			}
-		}
-	}
-
-	private static void CountdownDeletedHandler(object recipient, CountdownDeletedMessage message)
-	{
-		var viewModel = recipient as MainViewModel;
-		if (viewModel != null)
-		{
-			var countdown = viewModel.Awaitick.FirstOrDefault(c => c.Id == message.Id);
-			if (countdown != null)
-			{
-				viewModel.Awaitick.Remove(countdown);
-				viewModel.OnPropertyChanged(nameof(HasAnyEvents));
-			}
-		}
-	}
-
-	public override async void ViewNavigatedTo(object? parameter)
-	{
-		IsLoading = true;
-
 		try
 		{
-			await _rolloverService.RollOverAllAsync();
+			if (!IsLoaded || Events.Any(e => e.Id == id) || await _dataService.GetCountdownAsync(id) is not { } model)
+			{
+				return;
+			}
+
+			// The list may have changed while the event was read.
+			if (Events.Any(e => e.Id == id))
+			{
+				return;
+			}
+
+			Arrange(Events.Select(e => e.Model).Append(model).ToList());
+			Show(id);
 		}
 		catch (Exception ex)
 		{
-			this.Log().LogError(ex, "Failed to roll over repeating countdowns.");
-		}
-
-		//load countdowns
-		var countdowns = await _dataService.GetCountdownsAsync();
-		var newIds = countdowns.Select(c => c.Id).ToList();
-		var existingIds = Awaitick.Select(c => c.Id).ToList();
-
-		if (!existingIds.SequenceEqual(newIds))
-		{
-			// Collection changed (items added, removed, or reordered) — rebuild,
-			// but reuse existing CountdownViewModel instances so ItemsView keeps
-			// their containers and loaded BitmapImages.
-			var existingById = Awaitick.ToDictionary(c => c.Id);
-			var newCountdowns = new ObservableCollection<CountdownViewModel>();
-			foreach (var countdown in countdowns)
-			{
-				if (existingById.TryGetValue(countdown.Id, out var existing))
-				{
-					newCountdowns.Add(existing);
-				}
-				else
-				{
-					newCountdowns.Add(new CountdownViewModel(countdown, _countdownsManager));
-				}
-			}
-			Awaitick = newCountdowns;
-			OnPropertyChanged(nameof(HasAnyEvents));
-		}
-
-		HasProLicense = await _storeService.HasProAsync();
-
-		IsLoading = false;
-		_scheduledNotificationService.UnSuppressAllCountdownNotifications();
-
-		// Check for pending deep link navigation (e.g., from notification tap)
-		var pendingCountdownId = _deepLinkService.ConsumePendingNavigation();
-		if (!string.IsNullOrEmpty(pendingCountdownId))
-		{
-			_isFirstNavigation = false;
-			// Navigate to the countdown detail view
-			_navigationService.Navigate<CountdownDetailViewModel>(
-				new CountdownDetailViewModel.NavigationModel(pendingCountdownId));
-			return; // Skip auto-add for first navigation if deep linking
-		}
-
-		if (Awaitick.Count == 0 && _isFirstNavigation)
-		{
-			NavigateToNewEditorDirect();
-		}
-
-		_isFirstNavigation = false;
-	}
-
-	[ObservableProperty]
-	public partial ObservableCollection<CountdownViewModel> Awaitick { get; private set; } = new();
-
-	public bool HasAnyEvents => Awaitick.Count > 0;
-
-	[ObservableProperty]
-	public partial bool HasProLicense { get; set; } = true;
-
-	private bool _isLoading;
-
-	public bool IsLoading
-	{
-		get => _isLoading;
-		set => SetProperty(ref _isLoading, value);
-	}
-
-	private bool _showCoffee;
-
-	public bool ShowCoffee
-	{
-		get => _showCoffee;
-		set => SetProperty(ref _showCoffee, value);
-	}
-
-	[RelayCommand]
-	public void GoToGetPro() => _navigationService.Navigate<GetProViewModel>();
-
-	[RelayCommand]
-	private void RootTap()
-	{
-		if (Awaitick.Count == 0)
-		{
-			Add();
+			this.Log().LogError(ex, "Failed to add countdown {CountdownId} to the list.", id);
 		}
 	}
 
-	[RelayCommand]
-	private void Add()
+	private void OnDeepLink()
 	{
-		if (!HasProLicense && Awaitick.Count >= FreeTierLimits.MaxCountdowns)
+		if (!_isShown)
 		{
-			_navigationService.Navigate<GetProViewModel>();
+			_ = ReturnHomeAsync();
 			return;
 		}
 
-		_navigationService.Navigate<NewCountdownViewModel>();
+		if (IsLoaded && _deepLinkService.ConsumePendingNavigation() is { } id && Show(id))
+		{
+			Home.ShowEventOnly();
+		}
 	}
 
-	private void NavigateToNewEditorDirect()
+	// Back on the home page, loading picks the event up. If the page being left stays, the id stays pending.
+	private async Task ReturnHomeAsync()
 	{
-		_navigationService.Navigate<CountdownEditorViewModel>(
-			CountdownEditorViewModel.NavigationModel.CreateAdd());
+		try
+		{
+			await _navigationService.ReturnToAsync<MainViewModel>();
+		}
+		catch (Exception ex)
+		{
+			this.Log().LogError(ex, "Failed to go back to the home page for a notification.");
+		}
+	}
+
+	private void ShowWhenLoaded(string id)
+	{
+		if (IsLoaded)
+		{
+			Show(id);
+		}
+		else
+		{
+			_pendingShowId = id;
+		}
+	}
+
+	private bool Show(string id)
+	{
+		if (!_deck.Select(id))
+		{
+			return false;
+		}
+
+		ShowCurrent();
+		return true;
+	}
+
+	private void SaveSort(EventSort sort)
+	{
+		Sort = sort;
+		_appPreferences.SortKey = sort.Key;
+		_appPreferences.SortDescending = sort.Descending;
+	}
+
+	private void RefreshMoveCommands()
+	{
+		MoveEarlierCommand.NotifyCanExecuteChanged();
+		MoveLaterCommand.NotifyCanExecuteChanged();
+	}
+
+	partial void OnIsFullScreenChanged(bool value) => _messenger.Send(new FullScreenChangedMessage(value));
+
+	[RelayCommand]
+	private void Next()
+	{
+		_deck.Next();
+		ShowCurrent();
 	}
 
 	[RelayCommand]
-	private void ShowCountdown(CountdownViewModel? eventCountdown)
+	private void Previous()
 	{
-		if (eventCountdown != null)
+		_deck.Previous();
+		ShowCurrent();
+	}
+
+	[RelayCommand]
+	private void Select(CountdownViewModel? countdown)
+	{
+		if (countdown is not null)
 		{
-			_navigationService.Navigate<CountdownDetailViewModel>(new CountdownDetailViewModel.NavigationModel(eventCountdown.Id));
+			Show(countdown.Id);
 		}
 	}
 
 	[RelayCommand]
-	private void BuyMeCoffee() => _navigationService.Navigate<BuyMeCoffeeViewModel>();
+	private void SetSort(EventSort sort)
+	{
+		if (sort == Sort)
+		{
+			return;
+		}
+
+		SaveSort(sort);
+		Arrange(Events.Select(e => e.Model).ToList());
+	}
+
+	[RelayCommand(CanExecute = nameof(CanMoveEarlier))]
+	private Task MoveEarlierAsync(CountdownViewModel? countdown) =>
+		countdown is null ? Task.CompletedTask : MoveEventAsync(countdown.Id, Events.IndexOf(countdown) - 1);
+
+	private bool CanMoveEarlier(CountdownViewModel? countdown) => countdown is not null && Events.IndexOf(countdown) > 0;
+
+	[RelayCommand(CanExecute = nameof(CanMoveLater))]
+	private Task MoveLaterAsync(CountdownViewModel? countdown) =>
+		countdown is null ? Task.CompletedTask : MoveEventAsync(countdown.Id, Events.IndexOf(countdown) + 1);
+
+	private bool CanMoveLater(CountdownViewModel? countdown) => countdown is not null && Events.IndexOf(countdown) is >= 0 and var index && index < Events.Count - 1;
 
 	[RelayCommand]
-	private async Task RateAppAsync()
+	private void ToggleFullScreen() => IsFullScreen = !IsFullScreen;
+
+	[RelayCommand]
+	private async Task AddAsync()
 	{
-		_appSettings.OfferUserRating = false;
-		await _storeLauncherService.RateAppAsync();
-		//TODO:Track rating
+		if (await CanStartNewEventAsync())
+		{
+			_navigationService.Navigate<NewCountdownViewModel>();
+		}
 	}
 
 	[RelayCommand]
-	private async Task SendFeedbackAsync() => await _mailService.ComposeMailAsync("Feedback", "awaitickapp@sphereline.com");
+	private async Task PickIdeaAsync(WelcomeIdea? idea)
+	{
+		if (idea is not null && await CanStartNewEventAsync())
+		{
+			// Ideas without a date open on When, where the date is picked.
+			_navigationService.Navigate<CountdownEditorViewModel>(
+				CountdownEditorViewModel.NavigationModel.CreateAddFromPreset(idea.Preset.Key, idea.Date is null ? EditorPanel.When : null));
+		}
+	}
+
+	// Without Pro the free limit sends people to the Pro page instead. The Store is asked, not the last answer.
+	private async Task<bool> CanStartNewEventAsync()
+	{
+		HasProLicense = await _storeService.HasProOrNotAsync();
+		if (!HasProLicense && Events.Count >= FreeTierLimits.MaxCountdowns)
+		{
+			_navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(Current?.Id));
+			return false;
+		}
+
+		return true;
+	}
+
+	[RelayCommand]
+	private void GoToAllEvents() => _navigationService.Navigate<AllEventsViewModel>();
+
+	[RelayCommand]
+	private void GoToGetPro() => _navigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(Current?.Id));
 
 	[RelayCommand]
 	private void GoToSettings() => _navigationService.Navigate<SettingsViewModel>();
-
-	public void UpdateCountdowns()
-	{
-		foreach (var countdown in Awaitick)
-		{
-			countdown?.UpdateBindings();
-		}
-	}
 }

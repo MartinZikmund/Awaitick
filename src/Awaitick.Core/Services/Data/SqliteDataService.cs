@@ -95,6 +95,18 @@ public class SqliteDataService : IDataService
 		});
 	}
 
+	public async Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder)
+	{
+		var connection = GetConnection();
+		await connection.RunInTransactionAsync(tx =>
+		{
+			for (var position = 0; position < idsInOrder.Count; position++)
+			{
+				tx.Execute("UPDATE EventCountdowns SET MyOrder = ? WHERE Id = ?", position, idsInOrder[position]);
+			}
+		});
+	}
+
 	public async Task DeleteCountdownAsync(string id)
 	{
 		var connection = GetConnection();

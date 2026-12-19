@@ -41,8 +41,17 @@ public class EventPresets
 		new EasterEventPreset(),
 	];
 
+	/// <summary>
+	/// Ideas without a date. They are not in the gallery.
+	/// </summary>
+	public static readonly PersonalEventPreset[] Personal =
+	[
+		new("Birthday", "AprilFoolsDay", "\uE719", repeatsYearly: true),
+		new("Trip", "Plane", "\uE709", repeatsYearly: false),
+	];
+
 	public static EventPreset? GetByKey(string key) =>
-		Presets.FirstOrDefault(p => p.Key == key);
+		Presets.FirstOrDefault(p => p.Key == key) ?? Personal.FirstOrDefault(p => p.Key == key);
 
 	public static IEnumerable<EventPreset> InDisplayOrder() =>
 		Presets

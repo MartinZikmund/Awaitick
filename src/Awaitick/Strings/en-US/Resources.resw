@@ -135,9 +135,6 @@
   <data name="Background" xml:space="preserve">
     <value>Background</value>
   </data>
-  <data name="BuyMeCoffee" xml:space="preserve">
-    <value>Buy me coffee</value>
-  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -276,47 +273,14 @@
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
   </data>
-  <data name="DonateDescription" xml:space="preserve">
-    <value>Hi, my name is Martin Zikmund and I am the developer of this app. I love building apps for Windows, but as I am a full time student, I usually build them at night. And to fuel myself and stay alert, coffee is really necessary! If you like this app and want to keep me awake to bring more new apps and features, please consider buying me a coffee :-) . Thank you very much for your support and for using Windows :-) !</value>
-  </data>
-  <data name="GrandeCoffee" xml:space="preserve">
-    <value>Medium</value>
-  </data>
-  <data name="GrandeCoffeePrice" xml:space="preserve">
-    <value>1.99</value>
-  </data>
   <data name="InPrague" xml:space="preserve">
     <value>in Prague, Czech Republic</value>
   </data>
   <data name="MadeWith" xml:space="preserve">
     <value>Made with</value>
   </data>
-  <data name="TallCoffee" xml:space="preserve">
-    <value>Small</value>
-  </data>
-  <data name="TallCoffeePrice" xml:space="preserve">
-    <value>.99</value>
-  </data>
-  <data name="TrentaCoffee" xml:space="preserve">
-    <value>Giga!</value>
-  </data>
-  <data name="TrentaCoffeePrice" xml:space="preserve">
-    <value>4.99</value>
-  </data>
-  <data name="VentiCoffee" xml:space="preserve">
-    <value>Venti</value>
-  </data>
-  <data name="PricesInUsd" xml:space="preserve">
-    <value>Prices in USD</value>
-  </data>
   <data name="ShortAppName" xml:space="preserve">
     <value>Countdowns</value>
-  </data>
-  <data name="VentiCoffeePrice" xml:space="preserve">
-    <value>2.99</value>
-  </data>
-  <data name="CoffeeThankYou" xml:space="preserve">
-    <value>Thank you very much for the coffee :-) !</value>
   </data>
   <data name="SharingFinishedEventFormatString" xml:space="preserve">
     <value>{0} [from {1} app]</value>
@@ -345,17 +309,11 @@
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
-  <data name="ReviewApp" xml:space="preserve">
-    <value>Review App</value>
-  </data>
   <data name="ReviewAppDescription" xml:space="preserve">
     <value>Let us know what you think about this app</value>
   </data>
   <data name="KeepScreenOn" xml:space="preserve">
     <value>Keep Screen On</value>
-  </data>
-  <data name="KeepScreenOnSettingDescription" xml:space="preserve">
-    <value>Prevent the screen from turning off while the app is running</value>
   </data>
   <data name="General" xml:space="preserve">
     <value>General</value>
@@ -363,38 +321,17 @@
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>
   </data>
-  <data name="About" xml:space="preserve">
-    <value>About</value>
-  </data>
   <data name="ApplicationName" xml:space="preserve">
     <value>Awaitick</value>
-  </data>
-  <data name="AboutAppDescription" xml:space="preserve">
-    <value>Countdown to important events in your life</value>
-  </data>
-  <data name="ReviewAction" xml:space="preserve">
-    <value>Review</value>
   </data>
   <data name="FluentAwaitickPro" xml:space="preserve">
     <value>Awaitick Pro</value>
   </data>
-  <data name="LearnMore" xml:space="preserve">
-    <value>Learn more</value>
-  </data>
   <data name="PickColor" xml:space="preserve">
     <value>Pick a color</value>
   </data>
-  <data name="Customization" xml:space="preserve">
-    <value>Customization</value>
-  </data>
-  <data name="Pick" xml:space="preserve">
-    <value>Pick</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Clear</value>
-  </data>
-  <data name="Browse" xml:space="preserve">
-    <value>Browse</value>
   </data>
   <data name="BackgroundImage" xml:space="preserve">
     <value>Background image</value>
@@ -402,14 +339,8 @@
   <data name="BackgroundImageOpacity" xml:space="preserve">
     <value>Background image opacity</value>
   </data>
-  <data name="BackgroundImagePosition" xml:space="preserve">
-    <value>Background image position</value>
-  </data>
   <data name="BackgroundColor" xml:space="preserve">
     <value>Background color</value>
-  </data>
-  <data name="BackgroundColorSettingDescription" xml:space="preserve">
-    <value>Color of the event background.</value>
   </data>
   <data name="ElementTheme_Default" xml:space="preserve">
     <value>Default</value>
@@ -532,61 +463,25 @@
     <value>Dark</value>
   </data>
   <data name="Onboarding_WelcomeTitle" xml:space="preserve">
-    <value>Welcome to Awaitick!</value>
+    <value>Good things are coming.</value>
   </data>
   <data name="Onboarding_WelcomeSubtitle" xml:space="preserve">
-    <value>Your countdown to everything important.</value>
-  </data>
-  <data name="Onboarding_WelcomeDescription" xml:space="preserve">
-    <value>Keep track of your events and never miss a beat!</value>
+    <value>Awaitick counts down to everything you're looking forward to.</value>
   </data>
   <data name="Onboarding_GetStarted" xml:space="preserve">
     <value>Get started</value>
   </data>
   <data name="Onboarding_PresetsTitle" xml:space="preserve">
-    <value>Start with presets</value>
+    <value>What's coming up for you?</value>
   </data>
   <data name="Onboarding_PresetsSubtitle" xml:space="preserve">
-    <value>Here are some of our favorites!</value>
-  </data>
-  <data name="Onboarding_Save" xml:space="preserve">
-    <value>Save</value>
+    <value>Pick up to three to start with. You can change everything later.</value>
   </data>
   <data name="Onboarding_Skip" xml:space="preserve">
     <value>Skip</value>
   </data>
-  <data name="Onboarding_FinalTitle" xml:space="preserve">
-    <value>Get Started!</value>
-  </data>
-  <data name="Onboarding_FinalSubtitle" xml:space="preserve">
-    <value>Let's get you set up.</value>
-  </data>
-  <data name="Onboarding_FinalDescription" xml:space="preserve">
-    <value>Click below to begin using Awaitick.</value>
-  </data>
   <data name="Onboarding_Continue" xml:space="preserve">
     <value>Continue</value>
-  </data>
-  <data name="Onboarding_CustomEventTitle" xml:space="preserve">
-    <value>Add your own event</value>
-  </data>
-  <data name="Onboarding_CustomEventSubtitle" xml:space="preserve">
-    <value>You can now add your own countdown or skip for now and create it later.</value>
-  </data>
-  <data name="Onboarding_CreateCustomEvent" xml:space="preserve">
-    <value>Create</value>
-  </data>
-  <data name="Onboarding_StartApp" xml:space="preserve">
-    <value>Skip</value>
-  </data>
-  <data name="DateDescription" xml:space="preserve">
-    <value>Date of the event.</value>
-  </data>
-  <data name="TimeDescription" xml:space="preserve">
-    <value>Time of day of the event.</value>
-  </data>
-  <data name="CelebrationDescription" xml:space="preserve">
-    <value>Text that will be shown when the event time comes!</value>
   </data>
   <data name="Debugging" xml:space="preserve">
     <value>Debugging</value>
@@ -630,53 +525,14 @@
   <data name="Back" xml:space="preserve">
     <value>Back</value>
   </data>
-  <data name="MultipleAwaitickes" xml:space="preserve">
-    <value>Multiple countdowns</value>
-  </data>
-  <data name="MultipleAwaitickesDescription" xml:space="preserve">
-    <value>Create and manage more than one countdown.</value>
-  </data>
-  <data name="NoAds" xml:space="preserve">
-    <value>No ads</value>
-  </data>
-  <data name="NoAdsDescription" xml:space="preserve">
-    <value>Enjoy an ad-free experience.</value>
-  </data>
-  <data name="EndlessCustomization" xml:space="preserve">
-    <value>Endless customization</value>
-  </data>
-  <data name="EndlessCustomizationDescription" xml:space="preserve">
-    <value>Customize your countdowns with more options.</value>
-  </data>
-  <data name="FutureProFeatures" xml:space="preserve">
-    <value>More Pro features are coming soon</value>
-  </data>
-  <data name="InAppPriceOnly" xml:space="preserve">
-    <value>Only</value>
-  </data>
-  <data name="GetProNow" xml:space="preserve">
-    <value>Get Pro now</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Open</value>
-  </data>
-  <data name="SupportDevelopment" xml:space="preserve">
-    <value>Support development</value>
-  </data>
-  <data name="SupportDevelopmentDescription" xml:space="preserve">
-    <value>Help support ongoing development of the app.</value>
-  </data>
-  <data name="TextColorDescription" xml:space="preserve">
-    <value>Choose the countdown's text color</value>
   </data>
   <data name="TextColor" xml:space="preserve">
     <value>Text color</value>
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>Notifications</value>
-  </data>
-  <data name="NotificationsSettingDescription" xml:space="preserve">
-    <value>Receive notifications when your countdown events arrive</value>
   </data>
   <data name="NotificationPermission_PreDialog_Title" xml:space="preserve">
     <value>Enable Notifications</value>
@@ -699,62 +555,14 @@
   <data name="FullScreen" xml:space="preserve">
     <value>Full screen</value>
   </data>
-  <data name="WhyGoPro" xml:space="preserve">
-    <value>Why go Pro?</value>
-  </data>
   <data name="OneTimePurchaseForever" xml:space="preserve">
     <value>One-time purchase. Yours forever.</value>
-  </data>
-  <data name="UnlimitedCountdowns" xml:space="preserve">
-    <value>Unlimited countdowns</value>
-  </data>
-  <data name="UnlimitedCountdownsDescription" xml:space="preserve">
-    <value>Track every moment that matters</value>
-  </data>
-  <data name="UnlimitedCountdownsFree" xml:space="preserve">
-    <value>3 max</value>
-  </data>
-  <data name="UnlimitedCountdownsPro" xml:space="preserve">
-    <value>∞</value>
-  </data>
-  <data name="NoAdsFree" xml:space="preserve">
-    <value>Ads</value>
-  </data>
-  <data name="NoAdsPro" xml:space="preserve">
-    <value>None</value>
-  </data>
-  <data name="FullCustomization" xml:space="preserve">
-    <value>Full customization</value>
-  </data>
-  <data name="FullCustomizationDescription" xml:space="preserve">
-    <value>Custom backgrounds and more</value>
-  </data>
-  <data name="SupportDevelopmentProDescription" xml:space="preserve">
-    <value>Help shape future updates</value>
-  </data>
-  <data name="FutureProFeaturesDescription" xml:space="preserve">
-    <value>First access to new capabilities</value>
-  </data>
-  <data name="OneTimePurchase" xml:space="preserve">
-    <value>One-time purchase</value>
-  </data>
-  <data name="Free" xml:space="preserve">
-    <value>Free</value>
   </data>
   <data name="Pro" xml:space="preserve">
     <value>Pro</value>
   </data>
   <data name="NewCountdown_Title" xml:space="preserve">
-    <value>New Countdown</value>
-  </data>
-  <data name="NewCountdown_StartFromPreset" xml:space="preserve">
-    <value>Start from preset</value>
-  </data>
-  <data name="NewCountdown_Or" xml:space="preserve">
-    <value>or</value>
-  </data>
-  <data name="NewCountdown_CreateMyOwn" xml:space="preserve">
-    <value>Create my own event</value>
+    <value>New event</value>
   </data>
   <data name="Recurrence_Every_Day_One" xml:space="preserve">
     <value>Every day</value>
@@ -1199,5 +1007,536 @@
   </data>
   <data name="Celebration_Unit_Days_Many" xml:space="preserve">
     <value>days</value>
+  </data>
+  <data name="Sleeps_Today" xml:space="preserve">
+    <value>It's today: {0}</value>
+  </data>
+  <data name="Sleeps_One" xml:space="preserve">
+    <value>1 sleep until {0}</value>
+  </data>
+  <data name="Sleeps_Few" xml:space="preserve">
+    <value>{0} sleeps until {1}</value>
+  </data>
+  <data name="Sleeps_Many" xml:space="preserve">
+    <value>{0} sleeps until {1}</value>
+  </data>
+  <data name="TimeAgo_One" xml:space="preserve">
+    <value>1 day ago</value>
+  </data>
+  <data name="TimeAgo_Few" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="TimeAgo_Many" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="Celebration_Caption_Repeating" xml:space="preserve">
+    <value>Celebrating until {0}, {1}, then counting down again</value>
+  </data>
+  <data name="Spoken_Days_One" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Spoken_Days_Few" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Spoken_Days_Many" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Spoken_Hours_One" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="Spoken_Hours_Few" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="Spoken_Hours_Many" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="Spoken_Less_Than_Hour" xml:space="preserve">
+    <value>less than an hour</value>
+  </data>
+  <data name="Spoken_Summary" xml:space="preserve">
+    <value>{0}, {1} left, {2}</value>
+  </data>
+  <data name="Spoken_Summary_Arrived" xml:space="preserve">
+    <value>{0}, it is here, {1}</value>
+  </data>
+  <data name="Unit_Hours_One" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="Unit_Hours_Few" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Unit_Hours_Many" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Unit_Minutes_One" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="Unit_Minutes_Few" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Unit_Minutes_Many" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Unit_Seconds_One" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="Unit_Seconds_Few" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Unit_Seconds_Many" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Unit_Hours_Short" xml:space="preserve">
+    <value>h</value>
+  </data>
+  <data name="Unit_Minutes_Short" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Unit_Seconds_Short" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="NewEvent" xml:space="preserve">
+    <value>New event</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Sort_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Sort_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Sort_MyOrder" xml:space="preserve">
+    <value>My order</value>
+  </data>
+  <data name="Sort_SoonestFirst" xml:space="preserve">
+    <value>Soonest first</value>
+  </data>
+  <data name="Sort_LatestFirst" xml:space="preserve">
+    <value>Latest first</value>
+  </data>
+  <data name="Sort_AToZ" xml:space="preserve">
+    <value>A to Z</value>
+  </data>
+  <data name="Sort_ZToA" xml:space="preserve">
+    <value>Z to A</value>
+  </data>
+  <data name="MoveEarlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveLater" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="ShowPreviews" xml:space="preserve">
+    <value>Show previews of all events</value>
+  </data>
+  <data name="GetPro" xml:space="preserve">
+    <value>Get Pro</value>
+  </data>
+  <data name="ExitFullScreen" xml:space="preserve">
+    <value>Exit full screen</value>
+  </data>
+  <data name="EventPreviews" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="EventPreset_Birthday_Name" xml:space="preserve">
+    <value>Birthday</value>
+  </data>
+  <data name="EventPreset_Trip_Name" xml:space="preserve">
+    <value>A trip</value>
+  </data>
+  <data name="EventCountdown_Birthday_CelebrationMessage" xml:space="preserve">
+    <value>Happy birthday!</value>
+  </data>
+  <data name="EventCountdown_Trip_CelebrationMessage" xml:space="preserve">
+    <value>Have a great trip!</value>
+  </data>
+  <data name="TileAgo_One" xml:space="preserve">
+    <value>day ago</value>
+  </data>
+  <data name="TileAgo_Few" xml:space="preserve">
+    <value>days ago</value>
+  </data>
+  <data name="TileAgo_Many" xml:space="preserve">
+    <value>days ago</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>What are you looking forward to?</value>
+  </data>
+  <data name="Welcome_Subtitle" xml:space="preserve">
+    <value>Add it and watch the days go by.</value>
+  </data>
+  <data name="Welcome_PickIdea" xml:space="preserve">
+    <value>or pick an idea</value>
+  </data>
+  <data name="Welcome_Ideas" xml:space="preserve">
+    <value>Ideas</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>All events</value>
+  </data>
+  <data name="Editor_When" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="Editor_Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Editor_Photo" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="Editor_Party" xml:space="preserve">
+    <value>Party</value>
+  </data>
+  <data name="Editor_Panels" xml:space="preserve">
+    <value>Event settings</value>
+  </data>
+  <data name="Editor_Tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="Editor_InAWeek" xml:space="preserve">
+    <value>In a week</value>
+  </data>
+  <data name="Editor_InAMonth" xml:space="preserve">
+    <value>In a month</value>
+  </data>
+  <data name="Editor_Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Editor_Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Editor_ProPreview" xml:space="preserve">
+    <value>Just a preview. Keep it with Pro.</value>
+  </data>
+  <data name="Editor_OwnPhoto" xml:space="preserve">
+    <value>Your photo</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Editor_RemoveColor" xml:space="preserve">
+    <value>Remove color</value>
+  </data>
+  <data name="Editor_NoPhoto" xml:space="preserve">
+    <value>No photo</value>
+  </data>
+  <data name="Editor_Photos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="Editor_Movement" xml:space="preserve">
+    <value>Movement</value>
+  </data>
+  <data name="Editor_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Editor_PhotoStrength" xml:space="preserve">
+    <value>Photo strength</value>
+  </data>
+  <data name="Editor_PhotoPosition" xml:space="preserve">
+    <value>Photo position</value>
+  </data>
+  <data name="Editor_Message" xml:space="preserve">
+    <value>When it's time, say</value>
+  </data>
+  <data name="Editor_Effect" xml:space="preserve">
+    <value>Celebrate with</value>
+  </data>
+  <data name="Editor_TryIt" xml:space="preserve">
+    <value>Try it</value>
+  </data>
+  <data name="TextColor_Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="TextColor_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="TextColor_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="CountdownLayout_BigNumber" xml:space="preserve">
+    <value>Big number</value>
+  </data>
+  <data name="CountdownLayout_Classic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="CountdownLayout_PhotoFirst" xml:space="preserve">
+    <value>Photo first</value>
+  </data>
+  <data name="CountdownLayout_Cards" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="CountdownLayout_Rings" xml:space="preserve">
+    <value>Rings</value>
+  </data>
+  <data name="CountdownLayout_Sleeps" xml:space="preserve">
+    <value>Sleeps</value>
+  </data>
+  <data name="CountdownFont_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="CountdownFont_Thin" xml:space="preserve">
+    <value>Thin</value>
+  </data>
+  <data name="CountdownFont_Round" xml:space="preserve">
+    <value>Round</value>
+  </data>
+  <data name="CountdownFont_Elegant" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="CountdownFont_Handwritten" xml:space="preserve">
+    <value>Handwritten</value>
+  </data>
+  <data name="CountdownFont_Digital" xml:space="preserve">
+    <value>Digital</value>
+  </data>
+  <data name="PhotoMovement_Still" xml:space="preserve">
+    <value>Still</value>
+  </data>
+  <data name="PhotoMovement_Drift" xml:space="preserve">
+    <value>Drift</value>
+  </data>
+  <data name="PhotoMovement_SlowZoom" xml:space="preserve">
+    <value>Slow zoom</value>
+  </data>
+  <data name="CelebrationEffect_Confetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
+  <data name="CelebrationEffect_Fireworks" xml:space="preserve">
+    <value>Fireworks</value>
+  </data>
+  <data name="CelebrationEffect_Snow" xml:space="preserve">
+    <value>Snow</value>
+  </data>
+  <data name="CelebrationEffect_None" xml:space="preserve">
+    <value>Nothing</value>
+  </data>
+  <data name="DiscardChanges_Title" xml:space="preserve">
+    <value>Discard changes?</value>
+  </data>
+  <data name="DiscardChanges_Content" xml:space="preserve">
+    <value>What you changed on this event will be lost.</value>
+  </data>
+  <data name="DiscardChanges_Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="DiscardChanges_Keep" xml:space="preserve">
+    <value>Keep editing</value>
+  </data>
+  <data name="ProOnlyFeature_OwnPhoto" xml:space="preserve">
+    <value>Your own photos are part of Awaitick Pro. Put your people and places behind the numbers.</value>
+  </data>
+  <data name="CelebrateAgain" xml:space="preserve">
+    <value>Celebrate again</value>
+  </data>
+  <data name="Settings_ThankYou" xml:space="preserve">
+    <value>You have Awaitick Pro. Thank you!</value>
+  </data>
+  <data name="Credits_Title" xml:space="preserve">
+    <value>Credits and licences</value>
+  </data>
+  <data name="NewCountdown_OwnTitle" xml:space="preserve">
+    <value>Your own event</value>
+  </data>
+  <data name="NewCountdown_OwnSubtitle" xml:space="preserve">
+    <value>Start with a name and a date</value>
+  </data>
+  <data name="NewCountdown_ComingUp" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="NewCountdown_Filter_Name" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="NewCountdown_Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="NewCountdown_Filter_Holidays" xml:space="preserve">
+    <value>Holidays</value>
+  </data>
+  <data name="NewCountdown_Filter_NationalDays" xml:space="preserve">
+    <value>National days</value>
+  </data>
+  <data name="Settings_ProBanner_Title" xml:space="preserve">
+    <value>Awaitick Pro</value>
+  </data>
+  <data name="Settings_ProBanner_Text" xml:space="preserve">
+    <value>Repeating events, all layouts, your own photos</value>
+  </data>
+  <data name="Settings_ProBanner_Action" xml:space="preserve">
+    <value>See what's inside</value>
+  </data>
+  <data name="Settings_Look" xml:space="preserve">
+    <value>Look</value>
+  </data>
+  <data name="Settings_Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_MovingBackgrounds" xml:space="preserve">
+    <value>Moving backgrounds</value>
+  </data>
+  <data name="Settings_MovingBackgrounds_Description" xml:space="preserve">
+    <value>Photos drift slowly behind your countdowns</value>
+  </data>
+  <data name="Settings_WhenItMatters" xml:space="preserve">
+    <value>When it matters</value>
+  </data>
+  <data name="Settings_Notifications_Description" xml:space="preserve">
+    <value>One when an event arrives</value>
+  </data>
+  <data name="Settings_KeepScreenOn" xml:space="preserve">
+    <value>Keep the screen on</value>
+  </data>
+  <data name="Settings_KeepScreenOn_Description" xml:space="preserve">
+    <value>While Awaitick is open</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Awaitick</value>
+  </data>
+  <data name="Settings_Rate" xml:space="preserve">
+    <value>Rate Awaitick</value>
+  </data>
+  <data name="Settings_Rate_Description" xml:space="preserve">
+    <value>It helps more than you'd think</value>
+  </data>
+  <data name="Settings_Feedback" xml:space="preserve">
+    <value>Send feedback</value>
+  </data>
+  <data name="Settings_Feedback_Description" xml:space="preserve">
+    <value>Ideas, bugs, kind words</value>
+  </data>
+  <data name="Settings_Credits" xml:space="preserve">
+    <value>Credits and licences</value>
+  </data>
+  <data name="Settings_Credits_Description" xml:space="preserve">
+    <value>Photos and fonts by generous people</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Awaitick {0}</value>
+  </data>
+  <data name="Credits_Photos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="Credits_Photos_Description" xml:space="preserve">
+    <value>Where the photos behind your countdowns come from</value>
+  </data>
+  <data name="Credits_Fonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="Credits_Fonts_Description" xml:space="preserve">
+    <value>Free fonts under the SIL Open Font License</value>
+  </data>
+  <data name="Credits_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Credits_SourceUnknown" xml:space="preserve">
+    <value>Source not recorded</value>
+  </data>
+  <data name="Credits_By" xml:space="preserve">
+    <value>By {0}</value>
+  </data>
+  <data name="Credits_Licence" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="Credits_LicenceUnavailable" xml:space="preserve">
+    <value>The licence text could not be loaded.</value>
+  </data>
+  <data name="Onboarding_ContinueWith" xml:space="preserve">
+    <value>Continue with {0}</value>
+  </data>
+  <data name="Onboarding_PickHint" xml:space="preserve">
+    <value>Your own events come right after</value>
+  </data>
+  <data name="Onboarding_PickLimit" xml:space="preserve">
+    <value>That's three, the free limit</value>
+  </data>
+  <data name="Onboarding_NotifyTitle" xml:space="preserve">
+    <value>Shall we tell you when it's time?</value>
+  </data>
+  <data name="Onboarding_NotifySubtitle" xml:space="preserve">
+    <value>One notification when an event arrives. Nothing else, promise.</value>
+  </data>
+  <data name="Onboarding_Allow" xml:space="preserve">
+    <value>Yes, tell me</value>
+  </data>
+  <data name="Onboarding_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="Onboarding_Picked" xml:space="preserve">
+    <value>picked</value>
+  </data>
+  <data name="GetPro_Headline" xml:space="preserve">
+    <value>More room for good things</value>
+  </data>
+  <data name="GetPro_Reason_Events" xml:space="preserve">
+    <value>As many events as you like</value>
+  </data>
+  <data name="GetPro_Reason_Events_Text" xml:space="preserve">
+    <value>Free has room for 3</value>
+  </data>
+  <data name="GetPro_Reason_Repeat" xml:space="preserve">
+    <value>Events that repeat</value>
+  </data>
+  <data name="GetPro_Reason_Repeat_Text" xml:space="preserve">
+    <value>Birthdays, Christmas, every Friday, even Easter</value>
+  </data>
+  <data name="GetPro_Reason_Layouts" xml:space="preserve">
+    <value>All six layouts</value>
+  </data>
+  <data name="GetPro_Reason_Layouts_Text" xml:space="preserve">
+    <value>Cards, Rings and Sleeps join in</value>
+  </data>
+  <data name="GetPro_Reason_Photos" xml:space="preserve">
+    <value>Your own photos</value>
+  </data>
+  <data name="GetPro_Reason_Photos_Text" xml:space="preserve">
+    <value>Put your people and places behind the numbers</value>
+  </data>
+  <data name="GetPro_TryLayout" xml:space="preserve">
+    <value>Try a Pro layout on {0}</value>
+  </data>
+  <data name="GetPro_ForPrice" xml:space="preserve">
+    <value>Get Pro for {0}</value>
+  </data>
+  <data name="GetPro_ThankYou" xml:space="preserve">
+    <value>Thank you! Awaitick Pro is yours.</value>
+  </data>
+  <data name="GetPro_AlreadyPro" xml:space="preserve">
+    <value>You have Awaitick Pro. Thank you!</value>
+  </data>
+  <data name="ProHint_See" xml:space="preserve">
+    <value>See Awaitick Pro</value>
+  </data>
+  <data name="ProHint_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="StoreError" xml:space="preserve">
+    <value>Purchase failed</value>
+  </data>
+  <data name="PurchaseNetworkError" xml:space="preserve">
+    <value>The Store could not be reached. Check your internet connection and try again.</value>
+  </data>
+  <data name="PurchaseServerError" xml:space="preserve">
+    <value>The Store had a problem. Please try again later.</value>
+  </data>
+  <data name="PurchaseUnknownError" xml:space="preserve">
+    <value>Something went wrong with the purchase.</value>
+  </data>
+  <data name="Editor_PhotoNumbered" xml:space="preserve">
+    <value>Photo {0} of {1}</value>
+  </data>
+  <data name="Repeat_NameWithPro" xml:space="preserve">
+    <value>Repeat, Awaitick Pro</value>
+  </data>
+  <data name="Editor_OwnPhotoPro" xml:space="preserve">
+    <value>Your photo, Awaitick Pro</value>
   </data>
 </root>
