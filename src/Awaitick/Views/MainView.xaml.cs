@@ -166,7 +166,7 @@ public sealed partial class MainView : MainViewBase, IHandlesBack
 		Strip.ItemMenu = CreateMenu;
 		_chrome = new HomeChrome(viewModel.Home, Chrome, Strip, Dots, EventButtons, _messenger);
 		_idle?.Stop();
-		_idle = new HomeIdle(viewModel.Home, this, Dots, IsSomethingOpen);
+		_idle = new HomeIdle(viewModel.Home, this, Dots, Strip, IsSomethingOpen);
 		_idle.Start();
 		_caption?.Stop();
 		_caption = new CaptionButtonsArea((Application.Current as CountdownsApp)?.MainWindow, Shell?.HasCustomTitleBar == true, TopBar);

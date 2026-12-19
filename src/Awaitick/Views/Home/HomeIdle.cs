@@ -8,6 +8,7 @@ namespace Awaitick.Views.Home;
 
 /// <summary>
 /// Fades the home page's buttons when nothing happens and brings them back on any real input.
+/// Previews turn into dots unless the pointer is on the strip or the events are being moved through.
 /// Resting a mouse or pen on the dots for half a second brings back the previews.
 /// </summary>
 internal sealed class HomeIdle
@@ -19,23 +20,27 @@ internal sealed class HomeIdle
 	private readonly HomeModeController _home;
 	private readonly UIElement _root;
 	private readonly FrameworkElement _dots;
+	private readonly FrameworkElement _strip;
 	private readonly Func<bool> _isSomethingOpen;
 	private readonly DispatcherQueueTimer _idle;
 	private readonly DispatcherQueueTimer _hover;
 	private readonly PointerEventHandler _onPointerMoved;
 	private readonly PointerEventHandler _onPointerPressed;
+	private readonly PointerEventHandler _onPointerExited;
 	private readonly PointerEventHandler _onPointerWheel;
 	private readonly KeyEventHandler _onKeyDown;
 	private Point? _lastPoint;
 	private DateTimeOffset _wokeAt;
 	private bool _pressWasFaded;
+	private bool _isOverStrip;
 
 	/// <param name="isSomethingOpen">A dialog or menu is open, so nothing fades yet.</param>
-	public HomeIdle(HomeModeController home, UIElement root, FrameworkElement dots, Func<bool> isSomethingOpen)
+	public HomeIdle(HomeModeController home, UIElement root, FrameworkElement dots, FrameworkElement strip, Func<bool> isSomethingOpen)
 	{
 		_home = home;
 		_root = root;
 		_dots = dots;
+		_strip = strip;
 		_isSomethingOpen = isSomethingOpen;
 		var queue = DispatcherQueue.GetForCurrentThread();
 		_idle = queue.CreateTimer();
@@ -47,6 +52,7 @@ internal sealed class HomeIdle
 		_hover.Tick += (_, _) => _home.TapDots();
 		_onPointerMoved = OnPointerMoved;
 		_onPointerPressed = OnPointerPressed;
+		_onPointerExited = (_, _) => _isOverStrip = false;
 		_onPointerWheel = (_, _) => Wake();
 		_onKeyDown = (_, _) => Wake();
 	}
@@ -61,10 +67,12 @@ internal sealed class HomeIdle
 		Stop();
 		_root.AddHandler(UIElement.PointerMovedEvent, _onPointerMoved, true);
 		_root.AddHandler(UIElement.PointerPressedEvent, _onPointerPressed, true);
+		_root.AddHandler(UIElement.PointerExitedEvent, _onPointerExited, true);
 		_root.AddHandler(UIElement.PointerWheelChangedEvent, _onPointerWheel, true);
 		_root.AddHandler(UIElement.KeyDownEvent, _onKeyDown, true);
 		_home.Changed += OnHomeChanged;
 		_lastPoint = null;
+		_isOverStrip = false;
 		Restart();
 	}
 
@@ -72,6 +80,7 @@ internal sealed class HomeIdle
 	{
 		_root.RemoveHandler(UIElement.PointerMovedEvent, _onPointerMoved);
 		_root.RemoveHandler(UIElement.PointerPressedEvent, _onPointerPressed);
+		_root.RemoveHandler(UIElement.PointerExitedEvent, _onPointerExited);
 		_root.RemoveHandler(UIElement.PointerWheelChangedEvent, _onPointerWheel);
 		_root.RemoveHandler(UIElement.KeyDownEvent, _onKeyDown);
 		_home.Changed -= OnHomeChanged;
@@ -106,7 +115,7 @@ internal sealed class HomeIdle
 
 	private void OnIdle()
 	{
-		if (_isSomethingOpen())
+		if (_isSomethingOpen() || (_isOverStrip && _home.Mode == HomeMode.Previews))
 		{
 			Restart();
 			return;
@@ -131,10 +140,17 @@ internal sealed class HomeIdle
 		}
 
 		_lastPoint = point.Position;
-		Wake();
+		var isHover = e.Pointer.PointerDeviceType != PointerDeviceType.Touch && !point.IsInContact;
+		_isOverStrip = isHover && IsOver(_strip, e);
+
+		// Moving the mouse elsewhere doesn't keep the previews open.
+		if (_home.Mode != HomeMode.Previews || _isOverStrip || !_home.IsChromeVisible || !isHover)
+		{
+			Wake();
+		}
 
 		// Only a pointer that really moved onto the dots and rests there counts; touch has no hover.
-		var isHovering = e.Pointer.PointerDeviceType != PointerDeviceType.Touch && !point.IsInContact && IsOverDots(e);
+		var isHovering = isHover && IsOverDots(e);
 		if (!isHovering)
 		{
 			_hover.Stop();
@@ -152,7 +168,17 @@ internal sealed class HomeIdle
 			return false;
 		}
 
-		var position = e.GetCurrentPoint(_dots).Position;
-		return position.X >= 0 && position.Y >= 0 && position.X <= _dots.ActualWidth && position.Y <= _dots.ActualHeight;
+		return IsOver(_dots, e);
+	}
+
+	private static bool IsOver(FrameworkElement element, PointerRoutedEventArgs e)
+	{
+		if (element.Visibility != Visibility.Visible || !element.IsHitTestVisible)
+		{
+			return false;
+		}
+
+		var position = e.GetCurrentPoint(element).Position;
+		return position.X >= 0 && position.Y >= 0 && position.X <= element.ActualWidth && position.Y <= element.ActualHeight;
 	}
 }

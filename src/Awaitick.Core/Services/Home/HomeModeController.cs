@@ -12,7 +12,7 @@ public enum HomeMode
 /// </summary>
 public class HomeModeController
 {
-	private static readonly TimeSpan PreviewsDelay = TimeSpan.FromSeconds(8);
+	private static readonly TimeSpan PreviewsDelay = TimeSpan.FromSeconds(5);
 	private static readonly TimeSpan DotsDelay = TimeSpan.FromSeconds(3);
 
 	private HomeMode _mode = HomeMode.Previews;
@@ -140,8 +140,16 @@ public class HomeModeController
 			return;
 		}
 
-		_mode = HomeMode.Dots;
-		_faded = true;
+		// Previews calm down to the dots first; the buttons go one wait later.
+		if (Mode == HomeMode.Previews)
+		{
+			_mode = HomeMode.Dots;
+		}
+		else
+		{
+			_faded = true;
+		}
+
 		OnChanged();
 	}
 
