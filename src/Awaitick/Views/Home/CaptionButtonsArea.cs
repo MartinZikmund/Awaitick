@@ -14,6 +14,7 @@ internal sealed class CaptionButtonsArea
 	private readonly FrameworkElement[] _buttons;
 	private readonly Window? _window;
 	private bool _isPassingThrough;
+	private Windows.Foundation.Rect[] _passedThrough = [];
 
 	public CaptionButtonsArea(Window? window, bool hasCaptionButtons, params FrameworkElement[] buttons)
 	{
@@ -95,24 +96,21 @@ internal sealed class CaptionButtonsArea
 			return;
 		}
 
-		var areas = _isPassingThrough
-			? _buttons.Select(Area).Where(area => !area.IsEmpty).Select(area => new RectInt32((int)area.X, (int)area.Y, (int)area.Width, (int)area.Height)).ToArray()
-			: [];
-
-		// WinUI drops these whenever it lays the title bar out again, so compare with what is really set.
-		var source = InputNonClientPointerSource.GetForWindowId(_window.AppWindow.Id);
-		if (areas.SequenceEqual(source.GetRegionRects(NonClientRegionKind.Passthrough)))
+		var areas = _isPassingThrough ? _buttons.Select(Area).Where(area => !area.IsEmpty).ToArray() : [];
+		if (areas.SequenceEqual(_passedThrough))
 		{
 			return;
 		}
 
+		_passedThrough = areas;
+		var source = InputNonClientPointerSource.GetForWindowId(_window.AppWindow.Id);
 		if (areas.Length == 0)
 		{
 			source.ClearRegionRects(NonClientRegionKind.Passthrough);
 		}
 		else
 		{
-			source.SetRegionRects(NonClientRegionKind.Passthrough, areas);
+			source.SetRegionRects(NonClientRegionKind.Passthrough, areas.Select(area => new RectInt32((int)area.X, (int)area.Y, (int)area.Width, (int)area.Height)).ToArray());
 		}
 #endif
 	}
