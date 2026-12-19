@@ -27,7 +27,6 @@
 			Localization;
 			Serialization;
 			Toolkit;
-			SkiaRenderer;
 		</UnoFeatures>
 
 		<UnoIconBackgroundFile>Assets/Icons/icon_transparent.svg</UnoIconBackgroundFile>
