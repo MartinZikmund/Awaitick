@@ -10,7 +10,7 @@
 		<PackageVersion Include="CommunityToolkit.WinUI.Converters" Version="8.1.240916" />
 		<PackageVersion Include="CommunityToolkit.WinUI.Helpers" Version="8.1.240916" />
 
-		<PackageVersion Include="MZikmund.Toolkit.WinUI" Version="0.1.13-dev.43" />
+		<PackageVersion Include="MZikmund.Toolkit.WinUI" Version="1.0.0-dev.71" />
 
 		<PackageVersion Include="Nerdbank.GitVersioning" Version="3.9.50" />
 

@@ -9,8 +9,8 @@
 	<ItemGroup>
 		<PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
 		<!-- Same version the Uno heads bring. -->
-		<PackageReference Include="SkiaSharp" Version="3.119.2" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.2" />
+		<PackageReference Include="SkiaSharp" Version="4.151.1" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.151.1" />
 	</ItemGroup>
 
 	<ItemGroup>
