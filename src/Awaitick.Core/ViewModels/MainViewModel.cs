@@ -227,7 +227,7 @@ public partial class MainViewModel : PageViewModel
 	private void Arrange(IEnumerable<EventCountdown> models)
 	{
 		var existing = Events.ToDictionary(e => e.Id);
-		var ordered = EventSorter.Sort(models, Sort, _timeProvider.GetLocalNow(), CultureInfo.CurrentCulture)
+		var ordered = EventSorter.Sort(models, Sort, _timeProvider.GetLocalNow(), _timeProvider.LocalTimeZone, CultureInfo.CurrentCulture)
 			.Select(model => existing.TryGetValue(model.Id, out var known) ? Refreshed(known, model) : new CountdownViewModel(model, _countdownsManager))
 			.ToList();
 

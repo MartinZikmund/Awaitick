@@ -8,10 +8,11 @@ public static class EventSorter
 {
 	private static readonly TimeSpan FinishedAfter = TimeSpan.FromHours(24);
 
-	public static IReadOnlyList<EventCountdown> Sort(IEnumerable<EventCountdown> events, EventSort sort, DateTimeOffset now, CultureInfo culture)
+	public static IReadOnlyList<EventCountdown> Sort(IEnumerable<EventCountdown> events, EventSort sort, DateTimeOffset now, TimeZoneInfo timeZone, CultureInfo culture)
 	{
 		ArgumentNullException.ThrowIfNull(events);
 		ArgumentNullException.ThrowIfNull(sort);
+		ArgumentNullException.ThrowIfNull(timeZone);
 		ArgumentNullException.ThrowIfNull(culture);
 
 		switch (sort.Key)
@@ -25,7 +26,7 @@ public static class EventSorter
 					.ThenBy(e => e.TargetDateTime)
 					.ToList();
 			default:
-				var finished = events.ToLookup(e => IsFinished(e, now));
+				var finished = events.ToLookup(e => IsFinished(e, now, timeZone));
 				return Order(finished[false], e => e.TargetDateTime, Comparer<DateTimeOffset>.Default, sort.Descending)
 					.Concat(Order(finished[true], e => e.TargetDateTime, Comparer<DateTimeOffset>.Default, sort.Descending))
 					.ToList();
@@ -35,7 +36,7 @@ public static class EventSorter
 	private static IReadOnlyList<EventCountdown> Order<TKey>(IEnumerable<EventCountdown> events, Func<EventCountdown, TKey> key, IComparer<TKey> comparer, bool descending) =>
 		(descending ? events.OrderByDescending(key, comparer) : events.OrderBy(key, comparer)).ToList();
 
-	private static bool IsFinished(EventCountdown countdown, DateTimeOffset now)
+	private static bool IsFinished(EventCountdown countdown, DateTimeOffset now, TimeZoneInfo timeZone)
 	{
 		if (countdown.TargetDateTime + FinishedAfter >= now)
 		{
@@ -47,7 +48,7 @@ public static class EventSorter
 			return true;
 		}
 
-		RecurrenceCalculator calculator = new(TimeZoneInfo.Local);
+		RecurrenceCalculator calculator = new(timeZone);
 		var after = countdown.TargetDateTime.AddMinutes(1);
 		return !calculator.GetOccurrences(countdown.Recurrence, countdown.SeriesStart.Value, after).Any();
 	}
