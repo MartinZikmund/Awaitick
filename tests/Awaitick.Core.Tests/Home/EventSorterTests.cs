@@ -23,7 +23,7 @@ public class EventSorterTests
 	private static string[] Names(IEnumerable<EventCountdown> events) => events.Select(e => e.Name).ToArray();
 
 	private static IReadOnlyList<EventCountdown> ByDate(bool descending, params EventCountdown[] events) =>
-		EventSorter.Sort(events, new EventSort(EventSortKey.Date, descending), Now, CultureInfo.InvariantCulture);
+		EventSorter.Sort(events, new EventSort(EventSortKey.Date, descending), Now, TestTime.Prague, CultureInfo.InvariantCulture);
 
 	[TestMethod]
 	public void DateSoonestFirst()
@@ -80,7 +80,7 @@ public class EventSorterTests
 	{
 		var events = new[] { "Cesta", "Čáry", "Dovolená", "Hory", "Chata" }.Select(n => Event(n, Now.AddDays(1))).ToArray();
 
-		var sorted = EventSorter.Sort(events.Reverse(), new EventSort(EventSortKey.Name, false), Now, new CultureInfo("cs-CZ"));
+		var sorted = EventSorter.Sort(events.Reverse(), new EventSort(EventSortKey.Name, false), Now, TestTime.Prague, new CultureInfo("cs-CZ"));
 
 		CollectionAssert.AreEqual(new[] { "Cesta", "Čáry", "Dovolená", "Hory", "Chata" }, Names(sorted));
 	}
@@ -90,7 +90,7 @@ public class EventSorterTests
 	{
 		var events = new[] { "B", "A", "C" }.Select(n => Event(n, Now.AddDays(1))).ToArray();
 
-		var sorted = EventSorter.Sort(events, new EventSort(EventSortKey.Name, true), Now, CultureInfo.InvariantCulture);
+		var sorted = EventSorter.Sort(events, new EventSort(EventSortKey.Name, true), Now, TestTime.Prague, CultureInfo.InvariantCulture);
 
 		CollectionAssert.AreEqual(new[] { "C", "B", "A" }, Names(sorted));
 	}
@@ -106,7 +106,7 @@ public class EventSorterTests
 			Event("First", Now.AddDays(5), myOrder: 0),
 		};
 
-		var sorted = EventSorter.Sort(events, new EventSort(EventSortKey.MyOrder, false), Now, CultureInfo.InvariantCulture);
+		var sorted = EventSorter.Sort(events, new EventSort(EventSortKey.MyOrder, false), Now, TestTime.Prague, CultureInfo.InvariantCulture);
 
 		CollectionAssert.AreEqual(new[] { "First", "Second", "NewSoon", "NewLate" }, Names(sorted));
 	}
