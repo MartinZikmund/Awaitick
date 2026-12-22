@@ -21,6 +21,11 @@ internal static class EventCountdownMapper
 		RecurrenceRule = source.RecurrenceRuleText,
 		SeriesStart = source.SeriesStart?.DateTime,
 		CelebrationMinutes = source.CelebrationMinutes,
+		Layout = source.LayoutKey,
+		Font = source.FontKey,
+		Movement = source.MovementKey,
+		Effect = source.EffectKey,
+		MyOrder = source.MyOrder,
 	};
 
 	public static EventCountdown ToModel(EventCountdownEntity entity) => new()
@@ -39,6 +44,11 @@ internal static class EventCountdownMapper
 		Recurrence = ParseRecurrence(entity),
 		SeriesStart = ToLocalWallClock(entity.SeriesStart),
 		CelebrationMinutes = entity.CelebrationMinutes,
+		LayoutKey = entity.Layout,
+		FontKey = entity.Font,
+		MovementKey = entity.Movement,
+		EffectKey = entity.Effect,
+		MyOrder = entity.MyOrder,
 	};
 
 	// A series runs on wall-clock time ("Friday 17:00"), so only the date and time are stored.

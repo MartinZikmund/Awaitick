@@ -70,6 +70,11 @@ public class FileDataService : IDataService
 			existingCountdown.Recurrence = eventCountdown.Recurrence;
 			existingCountdown.SeriesStart = eventCountdown.SeriesStart;
 			existingCountdown.CelebrationMinutes = eventCountdown.CelebrationMinutes;
+			existingCountdown.LayoutKey = eventCountdown.LayoutKey;
+			existingCountdown.FontKey = eventCountdown.FontKey;
+			existingCountdown.MovementKey = eventCountdown.MovementKey;
+			existingCountdown.EffectKey = eventCountdown.EffectKey;
+			existingCountdown.MyOrder = eventCountdown.MyOrder;
 			return true;
 		}
 		return false;
@@ -81,6 +86,19 @@ public class FileDataService : IDataService
 		{
 			UpdateCountdownInList(countdown);
 		}
+		await SaveDataAsync();
+	}
+
+	public async Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder)
+	{
+		for (var position = 0; position < idsInOrder.Count; position++)
+		{
+			if (_eventCountdowns.FirstOrDefault(c => c.Id == idsInOrder[position]) is { } countdown)
+			{
+				countdown.MyOrder = position;
+			}
+		}
+
 		await SaveDataAsync();
 	}
 

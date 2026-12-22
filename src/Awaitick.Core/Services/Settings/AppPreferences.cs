@@ -1,4 +1,5 @@
-﻿using MZikmund.Toolkit.WinUI.Services;
+﻿using Awaitick.Core.Services.Home;
+using MZikmund.Toolkit.WinUI.Services;
 
 namespace Awaitick.Core.Services.Settings;
 
@@ -72,4 +73,39 @@ public class AppPreferences : IAppPreferences
 #endif
 		}
 	}
+
+	private const string SortKeyKey = "SortKey";
+
+	public EventSortKey SortKey
+	{
+		get => _preferences.GetComplex<EventSortKey>(SortKeyKey, EventSortKey.Date);
+		set => _preferences.SetComplex(SortKeyKey, value);
+	}
+
+	private const string SortDescendingKey = "SortDescending";
+
+	public bool SortDescending
+	{
+		get => _preferences.Get(SortDescendingKey, false);
+		set => _preferences.Set(SortDescendingKey, value);
+	}
+
+	private const string MovingBackgroundsKey = "MovingBackgrounds";
+
+	public bool MovingBackgrounds
+	{
+		get => _preferences.Get(MovingBackgroundsKey, true);
+		set
+		{
+			if (value == MovingBackgrounds)
+			{
+				return;
+			}
+
+			_preferences.Set(MovingBackgroundsKey, value);
+			MovingBackgroundsChanged?.Invoke(this, EventArgs.Empty);
+		}
+	}
+
+	public event EventHandler? MovingBackgroundsChanged;
 }

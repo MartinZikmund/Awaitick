@@ -1,0 +1,119 @@
+<local:EditorPanelBase
+    x:Class="Awaitick.Controls.Editor.PartyPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls.Editor"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:viewmodels="using:Awaitick.Core.ViewModels"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml">
+
+    <StackPanel>
+        <TextBlock Style="{StaticResource EditorPanelTitleTextBlockStyle}" Text="{xaml:Localize Key=Editor_Party}" />
+
+        <TextBlock
+            Margin="0,0,0,6"
+            Style="{StaticResource EditorLabelTextBlockStyle}"
+            Text="{xaml:Localize Key=Editor_Message}" />
+        <TextBox
+            AutomationProperties.AutomationId="CelebrationMessage"
+            AutomationProperties.Name="{xaml:Localize Key=Editor_Message}"
+            MaxLength="200"
+            PlaceholderText="{x:Bind ViewModel.DefaultCelebrationMessage, Mode=OneWay}"
+            Text="{x:Bind ViewModel.CelebrationMessage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            TextWrapping="Wrap" />
+
+        <TextBlock Style="{StaticResource EditorLabelTextBlockStyle}" Text="{xaml:Localize Key=Editor_Effect}" />
+        <toolkit:WrapPanel
+            AutomationProperties.Name="{xaml:Localize Key=Editor_Effect}"
+            HorizontalSpacing="6"
+            VerticalSpacing="6"
+            XYFocusKeyboardNavigation="Enabled">
+            <RadioButton
+                x:Name="Confetti"
+                AutomationProperties.AutomationId="Effect_Confetti"
+                Content="{xaml:Localize Key=CelebrationEffect_Confetti}"
+                GroupName="Effect"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Confetti" />
+            <RadioButton
+                x:Name="Fireworks"
+                AutomationProperties.AutomationId="Effect_Fireworks"
+                Content="{xaml:Localize Key=CelebrationEffect_Fireworks}"
+                GroupName="Effect"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Fireworks" />
+            <RadioButton
+                x:Name="Snow"
+                AutomationProperties.AutomationId="Effect_Snow"
+                Content="{xaml:Localize Key=CelebrationEffect_Snow}"
+                GroupName="Effect"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="Snow" />
+            <RadioButton
+                x:Name="NoEffect"
+                AutomationProperties.AutomationId="Effect_None"
+                Content="{xaml:Localize Key=CelebrationEffect_None}"
+                GroupName="Effect"
+                Style="{StaticResource ChipRadioButtonStyle}"
+                Tag="None" />
+        </toolkit:WrapPanel>
+
+        <!--  Only a repeating event stops celebrating to count down again.  -->
+        <StackPanel Visibility="{x:Bind ViewModel.Recurrence.IsRepeating, Mode=OneWay}">
+            <TextBlock Style="{StaticResource EditorLabelTextBlockStyle}" Text="{xaml:Localize Key=CelebrationDuration}" />
+            <toolkit:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                <ComboBox
+                    MinWidth="160"
+                    AutomationProperties.AutomationId="CelebrationDurationComboBox"
+                    AutomationProperties.Name="{xaml:Localize Key=CelebrationDuration}"
+                    ItemsSource="{x:Bind ViewModel.Recurrence.CelebrationChoices, Mode=OneWay}"
+                    SelectedItem="{x:Bind ViewModel.Recurrence.SelectedCelebration, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:CelebrationChoice">
+                            <TextBlock Text="{x:Bind Label}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <NumberBox
+                    MinWidth="88"
+                    AutomationProperties.AutomationId="CelebrationCustomValue"
+                    AutomationProperties.Name="{xaml:Localize Key=Celebration_CustomValue_Name}"
+                    Maximum="999"
+                    Minimum="1"
+                    SmallChange="1"
+                    SpinButtonPlacementMode="Compact"
+                    Visibility="{x:Bind ViewModel.Recurrence.IsCustomCelebration, Mode=OneWay}"
+                    Value="{x:Bind ViewModel.Recurrence.CustomCelebrationValue, Mode=TwoWay}" />
+                <ComboBox
+                    AutomationProperties.AutomationId="CelebrationCustomUnit"
+                    AutomationProperties.Name="{xaml:Localize Key=Celebration_CustomUnit_Name}"
+                    ItemsSource="{x:Bind ViewModel.Recurrence.CelebrationUnits, Mode=OneWay}"
+                    SelectedItem="{x:Bind ViewModel.Recurrence.SelectedCelebrationUnit, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.Recurrence.IsCustomCelebration, Mode=OneWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:CelebrationUnit">
+                            <TextBlock Text="{x:Bind Label, Mode=OneWay}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </toolkit:WrapPanel>
+            <TextBlock
+                Margin="0,6,0,0"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{xaml:Localize Key=CelebrationDurationDescription}"
+                TextWrapping="WrapWholeWords" />
+        </StackPanel>
+
+        <Button
+            Margin="0,16,0,0"
+            AutomationProperties.AutomationId="TryCelebration"
+            Command="{x:Bind ViewModel.TryCelebrationCommand, Mode=OneWay}"
+            Style="{StaticResource PillButtonStyle}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon FontSize="16" Glyph="&#xE768;" />
+                <TextBlock Text="{xaml:Localize Key=Editor_TryIt}" />
+            </StackPanel>
+        </Button>
+    </StackPanel>
+</local:EditorPanelBase>

@@ -9,10 +9,9 @@ public class ChristmasEventPreset : EventPreset
 	{
 	}
 
-	protected override DateTimeOffset GetTargetDate()
+	protected override DateTimeOffset GetTargetDate(DateTimeOffset now)
 	{
 		// Christmas is on December 25th. If today is after, use next year.
-		var now = DateTimeOffset.Now;
 		var christmas = new DateTimeOffset(now.Year, 12, 25, 0, 0, 0, now.Offset);
 		if (christmas < now)
 		{

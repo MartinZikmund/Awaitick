@@ -1,0 +1,105 @@
+<UserControl
+    x:Class="Awaitick.Controls.EventTile"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:layouts="using:Awaitick.Controls.Layouts"
+    xmlns:local="using:Awaitick.Controls"
+    MinWidth="100"
+    MinHeight="78"
+    IsTabStop="False"
+    ToolTipService.ToolTip="{x:Bind Countdown.Name, Mode=OneWay}">
+
+    <Grid x:Name="Root" CornerRadius="12">
+        <Border Background="{ThemeResource PageBackgroundBrush}" />
+        <Border Background="{x:Bind local:EventTile.Fill(Countdown.BackgroundColor), Mode=OneWay}" />
+        <local:MovingPhoto
+            x:Name="Photo"
+            IsPreview="True"
+            Opacity="{x:Bind Countdown.BackgroundImageOpacity, Mode=OneWay}"
+            Source="{x:Bind Countdown.BackgroundImageUri, Mode=OneWay}"
+            VerticalPosition="{x:Bind Countdown.BackgroundImageVerticalPosition, Mode=OneWay}" />
+        <Rectangle Fill="{ThemeResource TileVeilBrush}" IsHitTestVisible="False" />
+
+        <StackPanel
+            x:Name="Texts"
+            Margin="12,0,10,8"
+            VerticalAlignment="Bottom">
+            <!--  The days left; a glyph while celebrating or for an idea; how long ago once it is over.  -->
+            <StackPanel
+                AutomationProperties.AccessibilityView="Raw"
+                Orientation="Horizontal"
+                Spacing="6">
+                <TextBlock
+                    x:Name="DaysText"
+                    FontFamily="{x:Bind local:EventTile.FontOf(Countdown.Font), Mode=OneWay}"
+                    FontWeight="{x:Bind local:EventTile.WeightOf(Countdown.Font), Mode=OneWay}"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Text="{x:Bind Countdown.Tile.Number, Mode=OneWay}"
+                    TextLineBounds="TrimToCapHeight"
+                    Visibility="{x:Bind local:EventTile.HideWhen(Countdown.TileGlyph), Mode=OneWay}" />
+                <FontIcon
+                    x:Name="GlyphIcon"
+                    Glyph="{x:Bind local:EventTile.GlyphOf(Countdown.TileGlyph), Mode=OneWay}"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Visibility="{x:Bind local:EventTile.ShowWhen(Countdown.TileGlyph), Mode=OneWay}" />
+                <TextBlock
+                    x:Name="WordsText"
+                    VerticalAlignment="Bottom"
+                    FontSize="12"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Text="{x:Bind Countdown.Tile.Words, Mode=OneWay}"
+                    Visibility="{x:Bind local:EventTile.ShowWhen(Countdown.Tile.Words), Mode=OneWay}" />
+            </StackPanel>
+            <TextBlock
+                x:Name="NameText"
+                Margin="0,4,0,0"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource TileTextBrush}"
+                MaxLines="2"
+                Text="{x:Bind Countdown.Name, Mode=OneWay}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="Wrap" />
+            <StackPanel
+                x:Name="TimeText"
+                x:Load="{x:Bind local:EventTile.ShowsTimeFor(ShowsTime, Countdown.Tile.Kind), Mode=OneWay}"
+                AutomationProperties.AccessibilityView="Raw"
+                Orientation="Horizontal"
+                Spacing="4">
+                <local:DigitText
+                    FontSize="12"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    MinDigits="2"
+                    Value="{x:Bind Countdown.HoursLeft, Mode=OneWay}" />
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Text="{x:Bind layouts:StageText.HoursShort}" />
+                <local:DigitText
+                    Margin="4,0,0,0"
+                    FontSize="12"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    MinDigits="2"
+                    Value="{x:Bind Countdown.MinutesLeft, Mode=OneWay}" />
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource TileTextBrush}"
+                    Text="{x:Bind layouts:StageText.MinutesShort}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!--  An outline in high contrast only, where the photo is veiled.  -->
+        <Border
+            BorderBrush="{ThemeResource TileBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            IsHitTestVisible="False" />
+
+        <!--  The event being shown  -->
+        <Border
+            BorderBrush="{ThemeResource TileCurrentBorderBrush}"
+            BorderThickness="2"
+            CornerRadius="12"
+            IsHitTestVisible="False"
+            Visibility="{x:Bind layouts:StageText.Show(IsCurrent), Mode=OneWay}" />
+    </Grid>
+</UserControl>

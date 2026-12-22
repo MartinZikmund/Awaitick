@@ -1,0 +1,48 @@
+<UserControl
+    x:Class="Awaitick.Controls.Layouts.SleepsLayout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awaitick.Controls.Layouts"
+    IsTabStop="False">
+
+    <!--  "7 sleeps until Christmas". The name ends the sentence, so editing puts the box there.  -->
+    <StackPanel MaxWidth="{x:Bind State.Metrics.SleepsMaxWidth, Mode=OneWay}" HorizontalAlignment="Left">
+        <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
+            FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+            FontSize="{x:Bind State.Metrics.SleepsSize, Mode=OneWay}"
+            FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+            Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+            LineHeight="{x:Bind local:StageText.SleepsLineHeight(State.Metrics.SleepsSize), Mode=OneWay}"
+            LineStackingStrategy="BlockLineHeight"
+            MaxLines="3"
+            Text="{x:Bind State.Countdown.SleepsText, Mode=OneWay}"
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="WrapWholeWords"
+            Visibility="{x:Bind local:StageText.Hide(State.IsNameEditable), Mode=OneWay}" />
+
+        <StackPanel Visibility="{x:Bind local:StageText.Show(State.IsNameEditable), Mode=OneWay}">
+            <TextBlock
+                FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+                FontSize="{x:Bind State.Metrics.SleepsSize, Mode=OneWay}"
+                FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+                Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                LineHeight="{x:Bind local:StageText.SleepsLineHeight(State.Metrics.SleepsSize), Mode=OneWay}"
+                LineStackingStrategy="BlockLineHeight"
+                MaxLines="2"
+                Text="{x:Bind local:StageText.SleepsPrefix(State.Countdown.SleepsText, State.Countdown.Name), Mode=OneWay}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="WrapWholeWords" />
+            <local:EventTitle
+                NameMaxLines="1"
+                NameSize="{x:Bind State.Metrics.SleepsSize, Mode=OneWay}"
+                ShowsDate="False"
+                State="{x:Bind State}" />
+        </StackPanel>
+
+        <local:EventTitle
+            Margin="0,12,0,0"
+            ShowsName="False"
+            State="{x:Bind State}" />
+    </StackPanel>
+</UserControl>

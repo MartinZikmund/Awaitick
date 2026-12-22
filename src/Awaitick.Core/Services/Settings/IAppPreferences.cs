@@ -1,4 +1,6 @@
-﻿namespace Awaitick.Core.Services.Settings;
+﻿using Awaitick.Core.Services.Home;
+
+namespace Awaitick.Core.Services.Settings;
 
 public interface IAppPreferences
 {
@@ -15,4 +17,12 @@ public interface IAppPreferences
 	bool KeepScreenOn { get; set; }
 
 	bool NotificationsEnabled { get; set; }
+
+	EventSortKey SortKey { get; set; }
+
+	bool SortDescending { get; set; }
+
+	bool MovingBackgrounds { get; set; }
+
+	event EventHandler? MovingBackgroundsChanged;
 }

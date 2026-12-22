@@ -1,0 +1,43 @@
+<UserControl
+    x:Class="Awaitick.Controls.Layouts.UnitCell"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:composition="using:Awaitick.Controls.Composition"
+    xmlns:controls="using:Awaitick.Controls"
+    IsTabStop="False">
+
+    <Grid x:Name="Root">
+        <Border
+            x:Name="Card"
+            composition:BlurredBackdrop.IsOn="{x:Bind State.IsGlassFrosted, Mode=OneWay}"
+            composition:BlurredBackdrop.Tint="{x:Bind State.GlassColor, Mode=OneWay}"
+            BorderBrush="{x:Bind State.GlassBorderBrush, Mode=OneWay}"
+            BorderThickness="1"
+            CornerRadius="12"
+            Visibility="Collapsed" />
+        <Ellipse
+            x:Name="Disc"
+            Fill="{x:Bind State.DiscBrush, Mode=OneWay}"
+            Visibility="Collapsed" />
+        <controls:RingArc
+            x:Name="Ring"
+            RingColor="{x:Bind State.TextColor, Mode=OneWay}"
+            TrackColor="{x:Bind State.RingTrackColor, Mode=OneWay}"
+            Visibility="Collapsed" />
+        <StackPanel x:Name="Texts" VerticalAlignment="Center">
+            <controls:DigitText
+                x:Name="Number"
+                HorizontalAlignment="Center"
+                FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+                FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+                Foreground="{x:Bind State.TextBrush, Mode=OneWay}" />
+            <TextBlock
+                x:Name="Label"
+                HorizontalAlignment="Center"
+                AutomationProperties.AccessibilityView="Raw"
+                Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                MaxLines="1"
+                TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+    </Grid>
+</UserControl>

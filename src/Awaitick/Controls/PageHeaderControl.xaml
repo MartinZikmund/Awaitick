@@ -6,27 +6,36 @@
     xmlns:local="using:Awaitick.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:toolkit="using:Uno.UI.Toolkit"
-	xmlns:xaml="using:Awaitick.Extensions.Xaml"
+    xmlns:xaml="using:Awaitick.Extensions.Xaml"
     d:DesignHeight="100"
     d:DesignWidth="400"
+    IsTabStop="False"
     mc:Ignorable="d">
 
     <Grid
         x:Name="HeaderGrid"
+        MinHeight="48"
+        ColumnSpacing="8"
         toolkit:VisibleBoundsPadding.PaddingMask="Top,Left,Right">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+        <!--  Where the window has a title bar of its own, its back button does this.  -->
         <Button
-            Visibility="{x:Bind CanGoBack, Mode=OneWay}"
+            x:Name="BackButton"
+            AutomationProperties.AutomationId="Back"
+            AutomationProperties.Name="{xaml:Localize Key=Back}"
+            Click="OnBackClick"
+            Style="{ThemeResource NavigationBackButtonStyle}"
             ToolTipService.ToolTip="{xaml:Localize Key=Back}"
-            Command="{x:Bind GoBackCommand, Mode=OneWay}"
-            Style="{ThemeResource NavigationBackButtonStyle}" />
+            Visibility="Collapsed" />
         <TextBlock
             Grid.Column="1"
+            VerticalAlignment="Center"
+            AutomationProperties.HeadingLevel="Level1"
             FontWeight="{x:Bind FontWeight, Mode=OneWay}"
-            Style="{ThemeResource TitleTextBlockStyle}"
+            Style="{ThemeResource SubtitleTextBlockStyle}"
             Text="{x:Bind Title, Mode=OneWay}" />
     </Grid>
 </UserControl>

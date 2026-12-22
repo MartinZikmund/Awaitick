@@ -1,8 +1,10 @@
-﻿using Windows.UI;
+﻿namespace Awaitick.Core.ViewModels;
 
-namespace Awaitick.Core.ViewModels;
-
+/// <summary>
+/// What the editor asks of its page.
+/// </summary>
 public interface ICountdownEditorViewService
 {
-	Task<Color?> ShowColorPickerDialog(Color defaultColor);
+	/// <returns>True when the person wants to throw the changes away.</returns>
+	Task<bool> ConfirmDiscardAsync();
 }

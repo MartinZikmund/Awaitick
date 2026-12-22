@@ -1,0 +1,80 @@
+<UserControl
+    x:Class="Awaitick.Controls.Layouts.BigNumberLayout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Awaitick.Controls"
+    xmlns:local="using:Awaitick.Controls.Layouts"
+    IsTabStop="False">
+
+    <!--  Name and date, days huge on the left, then hours, minutes and seconds in one line.  -->
+    <StackPanel>
+        <local:EventTitle NameSize="{x:Bind State.Metrics.NameSize, Mode=OneWay}" State="{x:Bind State}" />
+
+        <!--  Uno: Skia ignores TextLineBounds, so there the word sits a little below the number's baseline.  -->
+        <StackPanel Margin="{x:Bind local:StageText.DaysTop(State.Metrics), Mode=OneWay}" Orientation="Horizontal">
+            <controls:DigitText
+                VerticalAlignment="Bottom"
+                HugsOuterDigits="True"
+                FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+                FontSize="{x:Bind State.Metrics.DaysSize, Mode=OneWay}"
+                FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+                Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                LineBounds="Tight"
+                MaxTextWidth="{x:Bind local:StageText.BigDaysWidth(State.ContentWidth), Mode=OneWay}"
+                Value="{x:Bind State.Countdown.DaysLeft, Mode=OneWay}" />
+            <TextBlock
+                Margin="{x:Bind local:StageText.DaysLabelMargin(State.Metrics.DaysSize), Mode=OneWay}"
+                VerticalAlignment="Bottom"
+                AutomationProperties.AccessibilityView="Raw"
+                FontSize="{x:Bind local:StageText.DaysLabelSize(State.Metrics.DaysSize), Mode=OneWay}"
+                Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                Text="{x:Bind local:StageText.DaysLabel(State.Countdown.DaysLeft), Mode=OneWay}"
+                TextLineBounds="TrimToBaseline" />
+        </StackPanel>
+
+        <StackPanel
+            Margin="{x:Bind local:StageText.TimeTop(State.Metrics), Mode=OneWay}"
+            Orientation="Horizontal"
+            Spacing="{x:Bind local:StageText.TimeSpacing(State.Metrics), Mode=OneWay}">
+            <StackPanel Orientation="Horizontal">
+                <controls:DigitText
+                    FontSize="{x:Bind State.Metrics.TimeSize, Mode=OneWay}"
+                    Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                    MinDigits="2"
+                    Value="{x:Bind State.Countdown.HoursLeft, Mode=OneWay}" />
+                <TextBlock
+                    Margin="{x:Bind local:StageText.TimeLabelMargin(State.Metrics), Mode=OneWay}"
+                    AutomationProperties.AccessibilityView="Raw"
+                    FontSize="{x:Bind State.Metrics.TimeSize, Mode=OneWay}"
+                    Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                    Text="{x:Bind local:StageText.HoursShort}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <controls:DigitText
+                    FontSize="{x:Bind State.Metrics.TimeSize, Mode=OneWay}"
+                    Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                    MinDigits="2"
+                    Value="{x:Bind State.Countdown.MinutesLeft, Mode=OneWay}" />
+                <TextBlock
+                    Margin="{x:Bind local:StageText.TimeLabelMargin(State.Metrics), Mode=OneWay}"
+                    AutomationProperties.AccessibilityView="Raw"
+                    FontSize="{x:Bind State.Metrics.TimeSize, Mode=OneWay}"
+                    Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                    Text="{x:Bind local:StageText.MinutesShort}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <controls:DigitText
+                    FontSize="{x:Bind State.Metrics.TimeSize, Mode=OneWay}"
+                    Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                    MinDigits="2"
+                    Value="{x:Bind State.Countdown.SecondsLeft, Mode=OneWay}" />
+                <TextBlock
+                    Margin="{x:Bind local:StageText.TimeLabelMargin(State.Metrics), Mode=OneWay}"
+                    AutomationProperties.AccessibilityView="Raw"
+                    FontSize="{x:Bind State.Metrics.TimeSize, Mode=OneWay}"
+                    Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                    Text="{x:Bind local:StageText.SecondsShort}" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

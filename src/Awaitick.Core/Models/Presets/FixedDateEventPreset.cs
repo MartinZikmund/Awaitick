@@ -13,5 +13,9 @@ public class FixedDateEventPreset : EventPreset
 		_targetDate = targetDate;
 	}
 
-	protected override DateTimeOffset GetTargetDate() => GetDateInFuture(_targetDate);
+	protected override DateTimeOffset GetTargetDate(DateTimeOffset now)
+	{
+		var date = new DateTimeOffset(now.Year, _targetDate.Month, _targetDate.Day, 0, 0, 0, now.Offset);
+		return date < now ? date.AddYears(1) : date;
+	}
 }

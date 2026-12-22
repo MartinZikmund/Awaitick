@@ -1,0 +1,58 @@
+<UserControl
+    x:Class="Awaitick.Controls.Layouts.PhotoFirstLayout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:composition="using:Awaitick.Controls.Composition"
+    xmlns:controls="using:Awaitick.Controls"
+    xmlns:local="using:Awaitick.Controls.Layouts"
+    IsTabStop="False">
+
+    <!--  A small frosted label with the name and days, so the photo gets the space.  -->
+    <StackPanel HorizontalAlignment="Left">
+        <Border
+            Padding="18,10"
+            HorizontalAlignment="Left"
+            composition:BlurredBackdrop.IsOn="{x:Bind State.IsGlassFrosted, Mode=OneWay}"
+            composition:BlurredBackdrop.Tint="{x:Bind State.GlassColor, Mode=OneWay}"
+            BorderBrush="{x:Bind State.GlassBorderBrush, Mode=OneWay}"
+            BorderThickness="1"
+            CornerRadius="24">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <local:EventTitle
+                    VerticalAlignment="Center"
+                    NameMaxLines="1"
+                    NameSize="{x:Bind State.Metrics.TagSize, Mode=OneWay}"
+                    ShowsDate="False"
+                    State="{x:Bind State}" />
+                <StackPanel
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="6">
+                    <controls:DigitText
+                        VerticalAlignment="Center"
+                        FontFamily="{x:Bind State.EventFont, Mode=OneWay}"
+                        FontSize="{x:Bind State.Metrics.TagSize, Mode=OneWay}"
+                        FontWeight="{x:Bind State.EventFontWeight, Mode=OneWay}"
+                        Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                        Value="{x:Bind State.Countdown.DaysLeft, Mode=OneWay}" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        AutomationProperties.AccessibilityView="Raw"
+                        FontSize="{x:Bind State.Metrics.TagSize, Mode=OneWay}"
+                        Foreground="{x:Bind State.TextBrush, Mode=OneWay}"
+                        Text="{x:Bind local:StageText.DaysLabel(State.Countdown.DaysLeft), Mode=OneWay}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <local:EventTitle
+            Margin="19,8,0,0"
+            DateSize="13"
+            ShowsName="False"
+            State="{x:Bind State}" />
+    </StackPanel>
+</UserControl>

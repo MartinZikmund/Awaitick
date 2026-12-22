@@ -135,9 +135,6 @@
   <data name="Background" xml:space="preserve">
     <value>Pozadí</value>
   </data>
-  <data name="BuyMeCoffee" xml:space="preserve">
-    <value>Kupte mi kafe</value>
-  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Zrušit</value>
   </data>
@@ -190,7 +187,7 @@
     <value>Upravit</value>
   </data>
   <data name="EditEvent" xml:space="preserve">
-    <value>Úpravit událost</value>
+    <value>Upravit událost</value>
   </data>
   <data name="EventName" xml:space="preserve">
     <value>Název události</value>
@@ -276,47 +273,14 @@
   <data name="Yes" xml:space="preserve">
     <value>Ano</value>
   </data>
-  <data name="DonateDescription" xml:space="preserve">
-    <value>Ahoj, jmenuji se Martin Zikmund a jsem autor této aplikace. Miluji vývoj aplikací na Windows, ale jako student je většinu musím vyvíjet až pozdě v noci. A abych se udržel ve stavu plné pozornosti, je potřeba dostatečné množství kávy! Pokud se vám tato aplikace líbí a chtěli byste podpořit vývoj nových aplikací a dalších funkcí, kupte mi prosím kávu :-) . Děkuji vám moc za podporu vývoje a za to, že používáte Windows :-) !</value>
-  </data>
-  <data name="GrandeCoffee" xml:space="preserve">
-    <value>Střední</value>
-  </data>
-  <data name="GrandeCoffeePrice" xml:space="preserve">
-    <value>1.99</value>
-  </data>
   <data name="InPrague" xml:space="preserve">
     <value>v Praze v České Republice</value>
   </data>
   <data name="MadeWith" xml:space="preserve">
     <value>Vytvořeno s</value>
   </data>
-  <data name="TallCoffee" xml:space="preserve">
-    <value>Malá</value>
-  </data>
-  <data name="TallCoffeePrice" xml:space="preserve">
-    <value>.99</value>
-  </data>
-  <data name="TrentaCoffee" xml:space="preserve">
-    <value>Giga!</value>
-  </data>
-  <data name="TrentaCoffeePrice" xml:space="preserve">
-    <value>4.99</value>
-  </data>
-  <data name="VentiCoffee" xml:space="preserve">
-    <value>Velká</value>
-  </data>
-  <data name="PricesInUsd" xml:space="preserve">
-    <value>Ceny v USD</value>
-  </data>
   <data name="ShortAppName" xml:space="preserve">
     <value>Odpočty</value>
-  </data>
-  <data name="VentiCoffeePrice" xml:space="preserve">
-    <value>2.99</value>
-  </data>
-  <data name="CoffeeThankYou" xml:space="preserve">
-    <value>Děkuji vám moc za kávu :-) .</value>
   </data>
   <data name="SharingFinishedEventFormatString" xml:space="preserve">
     <value>{0} [z aplikace {1}]</value>
@@ -345,17 +309,11 @@
   <data name="Settings" xml:space="preserve">
     <value>Nastavení</value>
   </data>
-  <data name="ReviewApp" xml:space="preserve">
-    <value>Ohodnotit aplikaci</value>
-  </data>
   <data name="ReviewAppDescription" xml:space="preserve">
     <value>Dejte nám vědět, co si o této aplikaci myslíte</value>
   </data>
   <data name="KeepScreenOn" xml:space="preserve">
     <value>Ponechat obrazovku zapnutou</value>
-  </data>
-  <data name="KeepScreenOnSettingDescription" xml:space="preserve">
-    <value>Zabránit vypnutí obrazovky, když je aplikace spuštěna</value>
   </data>
   <data name="General" xml:space="preserve">
     <value>Obecné</value>
@@ -363,38 +321,17 @@
   <data name="Theme" xml:space="preserve">
     <value>Téma</value>
   </data>
-  <data name="About" xml:space="preserve">
-    <value>O aplikaci</value>
-  </data>
   <data name="ApplicationName" xml:space="preserve">
     <value>Odpočty</value>
   </data>
-  <data name="AboutAppDescription" xml:space="preserve">
-    <value>Odpočet do důležitých událostí ve vašem životě</value>
-  </data>
-  <data name="ReviewAction" xml:space="preserve">
-    <value>Ohodnotit</value>
-  </data>
   <data name="FluentAwaitickPro" xml:space="preserve">
-    <value>Event Countdowny Pro</value>
-  </data>
-  <data name="LearnMore" xml:space="preserve">
-    <value>Více informací</value>
+    <value>Awaitick Pro</value>
   </data>
   <data name="PickColor" xml:space="preserve">
     <value>Vyberte barvu</value>
   </data>
-  <data name="Customization" xml:space="preserve">
-    <value>Přizpůsobení</value>
-  </data>
-  <data name="Pick" xml:space="preserve">
-    <value>Vybrat</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Vymazat</value>
-  </data>
-  <data name="Browse" xml:space="preserve">
-    <value>Procházet</value>
   </data>
   <data name="BackgroundImage" xml:space="preserve">
     <value>Pozadí obrázku</value>
@@ -402,14 +339,8 @@
   <data name="BackgroundImageOpacity" xml:space="preserve">
     <value>Průhlednost obrázku pozadí</value>
   </data>
-  <data name="BackgroundImagePosition" xml:space="preserve">
-    <value>Pozice obrázku pozadí</value>
-  </data>
   <data name="BackgroundColor" xml:space="preserve">
     <value>Barva pozadí</value>
-  </data>
-  <data name="BackgroundColorSettingDescription" xml:space="preserve">
-    <value>Barva pozadí události.</value>
   </data>
   <data name="ElementTheme_Default" xml:space="preserve">
     <value>Výchozí</value>
@@ -532,61 +463,25 @@
     <value>Tmavý</value>
   </data>
   <data name="Onboarding_WelcomeTitle" xml:space="preserve">
-    <value>Vítejte v Awaitick!</value>
+    <value>Dobré věci se blíží.</value>
   </data>
   <data name="Onboarding_WelcomeSubtitle" xml:space="preserve">
-    <value>Váš odpočet ke všemu důležitému.</value>
-  </data>
-  <data name="Onboarding_WelcomeDescription" xml:space="preserve">
-    <value>Mějte přehled o svých událostech a na nic nezapomeňte!</value>
+    <value>Awaitick odpočítává všechno, na co se těšíte.</value>
   </data>
   <data name="Onboarding_GetStarted" xml:space="preserve">
     <value>Začít</value>
   </data>
   <data name="Onboarding_PresetsTitle" xml:space="preserve">
-    <value>Začněte s předvolbami</value>
+    <value>Co vás čeká?</value>
   </data>
   <data name="Onboarding_PresetsSubtitle" xml:space="preserve">
-    <value>Zde jsou některé z našich oblíbených!</value>
-  </data>
-  <data name="Onboarding_Save" xml:space="preserve">
-    <value>Uložit</value>
+    <value>Vyberte až tři, kterými začnete. Všechno můžete později změnit.</value>
   </data>
   <data name="Onboarding_Skip" xml:space="preserve">
     <value>Přeskočit</value>
   </data>
-  <data name="Onboarding_FinalTitle" xml:space="preserve">
-    <value>Začínáme!</value>
-  </data>
-  <data name="Onboarding_FinalSubtitle" xml:space="preserve">
-    <value>Pojďme vás nastavit.</value>
-  </data>
-  <data name="Onboarding_FinalDescription" xml:space="preserve">
-    <value>Klikněte níže pro spuštění Awaitick.</value>
-  </data>
   <data name="Onboarding_Continue" xml:space="preserve">
     <value>Pokračovat</value>
-  </data>
-  <data name="Onboarding_CustomEventTitle" xml:space="preserve">
-    <value>Přidejte vlastní událost</value>
-  </data>
-  <data name="Onboarding_CustomEventSubtitle" xml:space="preserve">
-    <value>Nyní můžete přidat vlastní odpočet nebo to přeskočit a vytvořit jej později.</value>
-  </data>
-  <data name="Onboarding_CreateCustomEvent" xml:space="preserve">
-    <value>Vytvořit</value>
-  </data>
-  <data name="Onboarding_StartApp" xml:space="preserve">
-    <value>Přeskočit</value>
-  </data>
-  <data name="DateDescription" xml:space="preserve">
-    <value>Datum konání události.</value>
-  </data>
-  <data name="TimeDescription" xml:space="preserve">
-    <value>Čas konání události.</value>
-  </data>
-  <data name="CelebrationDescription" xml:space="preserve">
-    <value>Text, který se zobrazí po dosažení času události!</value>
   </data>
   <data name="Debugging" xml:space="preserve">
     <value>Ladění</value>
@@ -630,53 +525,14 @@
   <data name="Back" xml:space="preserve">
     <value>Zpět</value>
   </data>
-  <data name="MultipleAwaitickes" xml:space="preserve">
-    <value>Více odpočtů</value>
-  </data>
-  <data name="MultipleAwaitickesDescription" xml:space="preserve">
-    <value>Vytvářejte a spravujte více než jeden odpočet.</value>
-  </data>
-  <data name="NoAds" xml:space="preserve">
-    <value>Bez reklam</value>
-  </data>
-  <data name="NoAdsDescription" xml:space="preserve">
-    <value>Užívejte si aplikaci bez reklam.</value>
-  </data>
-  <data name="EndlessCustomization" xml:space="preserve">
-    <value>Nekonečné přizpůsobení</value>
-  </data>
-  <data name="EndlessCustomizationDescription" xml:space="preserve">
-    <value>Přizpůsobte své odpočty díky více možnostem.</value>
-  </data>
-  <data name="FutureProFeatures" xml:space="preserve">
-    <value>Další Pro funkce už brzy</value>
-  </data>
-  <data name="InAppPriceOnly" xml:space="preserve">
-    <value>Jenom</value>
-  </data>
-  <data name="GetProNow" xml:space="preserve">
-    <value>Získat Pro nyní</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Otevřít</value>
-  </data>
-  <data name="SupportDevelopment" xml:space="preserve">
-    <value>Podpořte vývoj</value>
-  </data>
-  <data name="SupportDevelopmentDescription" xml:space="preserve">
-    <value>Pomozte podpořit průběžný vývoj aplikace.</value>
-  </data>
-  <data name="TextColorDescription" xml:space="preserve">
-    <value>Vyberte barvu textu odpočtu</value>
   </data>
   <data name="TextColor" xml:space="preserve">
     <value>Barva textu</value>
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>Oznámení</value>
-  </data>
-  <data name="NotificationsSettingDescription" xml:space="preserve">
-    <value>Dostávejte oznámení, když nastanou vaše odpočítávané události</value>
   </data>
   <data name="NotificationPermission_PreDialog_Title" xml:space="preserve">
     <value>Povolit oznámení</value>
@@ -699,62 +555,14 @@
   <data name="FullScreen" xml:space="preserve">
     <value>Celá obrazovka</value>
   </data>
-  <data name="WhyGoPro" xml:space="preserve">
-    <value>Proč přejít na Pro?</value>
-  </data>
   <data name="OneTimePurchaseForever" xml:space="preserve">
     <value>Jednorázový nákup. Navždy vaše.</value>
-  </data>
-  <data name="UnlimitedCountdowns" xml:space="preserve">
-    <value>Neomezené odpočty</value>
-  </data>
-  <data name="UnlimitedCountdownsDescription" xml:space="preserve">
-    <value>Sledujte každý důležitý okamžik</value>
-  </data>
-  <data name="UnlimitedCountdownsFree" xml:space="preserve">
-    <value>max 3</value>
-  </data>
-  <data name="UnlimitedCountdownsPro" xml:space="preserve">
-    <value>∞</value>
-  </data>
-  <data name="NoAdsFree" xml:space="preserve">
-    <value>Reklamy</value>
-  </data>
-  <data name="NoAdsPro" xml:space="preserve">
-    <value>Žádné</value>
-  </data>
-  <data name="FullCustomization" xml:space="preserve">
-    <value>Plné přizpůsobení</value>
-  </data>
-  <data name="FullCustomizationDescription" xml:space="preserve">
-    <value>Vlastní pozadí a další</value>
-  </data>
-  <data name="SupportDevelopmentProDescription" xml:space="preserve">
-    <value>Pomozte formovat budoucí aktualizace</value>
-  </data>
-  <data name="FutureProFeaturesDescription" xml:space="preserve">
-    <value>Přístup k novým funkcím jako první</value>
-  </data>
-  <data name="OneTimePurchase" xml:space="preserve">
-    <value>Jednorázový nákup</value>
-  </data>
-  <data name="Free" xml:space="preserve">
-    <value>Zdarma</value>
   </data>
   <data name="Pro" xml:space="preserve">
     <value>Pro</value>
   </data>
   <data name="NewCountdown_Title" xml:space="preserve">
-    <value>Nové odpočítávání</value>
-  </data>
-  <data name="NewCountdown_StartFromPreset" xml:space="preserve">
-    <value>Začít ze šablony</value>
-  </data>
-  <data name="NewCountdown_Or" xml:space="preserve">
-    <value>nebo</value>
-  </data>
-  <data name="NewCountdown_CreateMyOwn" xml:space="preserve">
-    <value>Vytvořit vlastní událost</value>
+    <value>Nová událost</value>
   </data>
   <data name="Recurrence_Every_Day_One" xml:space="preserve">
     <value>Každý den</value>
@@ -1199,5 +1007,536 @@
   </data>
   <data name="Celebration_Unit_Days_Many" xml:space="preserve">
     <value>dní</value>
+  </data>
+  <data name="Sleeps_Today" xml:space="preserve">
+    <value>Už dnes: {0}</value>
+  </data>
+  <data name="Sleeps_One" xml:space="preserve">
+    <value>Ještě se jednou vyspíte a je to tu: {0}</value>
+  </data>
+  <data name="Sleeps_Few" xml:space="preserve">
+    <value>Ještě se {0}× vyspíte a je to tu: {1}</value>
+  </data>
+  <data name="Sleeps_Many" xml:space="preserve">
+    <value>Ještě se {0}× vyspíte a je to tu: {1}</value>
+  </data>
+  <data name="TimeAgo_One" xml:space="preserve">
+    <value>před 1 dnem</value>
+  </data>
+  <data name="TimeAgo_Few" xml:space="preserve">
+    <value>před {0} dny</value>
+  </data>
+  <data name="TimeAgo_Many" xml:space="preserve">
+    <value>před {0} dny</value>
+  </data>
+  <data name="Celebration_Caption_Repeating" xml:space="preserve">
+    <value>Slavíme do {0} {1}, pak odpočet začne znovu</value>
+  </data>
+  <data name="Spoken_Days_One" xml:space="preserve">
+    <value>1 den</value>
+  </data>
+  <data name="Spoken_Days_Few" xml:space="preserve">
+    <value>{0} dny</value>
+  </data>
+  <data name="Spoken_Days_Many" xml:space="preserve">
+    <value>{0} dní</value>
+  </data>
+  <data name="Spoken_Hours_One" xml:space="preserve">
+    <value>1 hodina</value>
+  </data>
+  <data name="Spoken_Hours_Few" xml:space="preserve">
+    <value>{0} hodiny</value>
+  </data>
+  <data name="Spoken_Hours_Many" xml:space="preserve">
+    <value>{0} hodin</value>
+  </data>
+  <data name="Spoken_Less_Than_Hour" xml:space="preserve">
+    <value>méně než hodina</value>
+  </data>
+  <data name="Spoken_Summary" xml:space="preserve">
+    <value>{0}, ještě {1}, {2}</value>
+  </data>
+  <data name="Spoken_Summary_Arrived" xml:space="preserve">
+    <value>{0}, už je tu, {1}</value>
+  </data>
+  <data name="Unit_Hours_One" xml:space="preserve">
+    <value>hodina</value>
+  </data>
+  <data name="Unit_Hours_Few" xml:space="preserve">
+    <value>hodiny</value>
+  </data>
+  <data name="Unit_Hours_Many" xml:space="preserve">
+    <value>hodin</value>
+  </data>
+  <data name="Unit_Minutes_One" xml:space="preserve">
+    <value>minuta</value>
+  </data>
+  <data name="Unit_Minutes_Few" xml:space="preserve">
+    <value>minuty</value>
+  </data>
+  <data name="Unit_Minutes_Many" xml:space="preserve">
+    <value>minut</value>
+  </data>
+  <data name="Unit_Seconds_One" xml:space="preserve">
+    <value>sekunda</value>
+  </data>
+  <data name="Unit_Seconds_Few" xml:space="preserve">
+    <value>sekundy</value>
+  </data>
+  <data name="Unit_Seconds_Many" xml:space="preserve">
+    <value>sekund</value>
+  </data>
+  <data name="Unit_Hours_Short" xml:space="preserve">
+    <value>h</value>
+  </data>
+  <data name="Unit_Minutes_Short" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Unit_Seconds_Short" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="NewEvent" xml:space="preserve">
+    <value>Nová událost</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Řazení</value>
+  </data>
+  <data name="Sort_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Sort_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Sort_MyOrder" xml:space="preserve">
+    <value>Vlastní pořadí</value>
+  </data>
+  <data name="Sort_SoonestFirst" xml:space="preserve">
+    <value>Nejbližší první</value>
+  </data>
+  <data name="Sort_LatestFirst" xml:space="preserve">
+    <value>Nejvzdálenější první</value>
+  </data>
+  <data name="Sort_AToZ" xml:space="preserve">
+    <value>A až Z</value>
+  </data>
+  <data name="Sort_ZToA" xml:space="preserve">
+    <value>Z až A</value>
+  </data>
+  <data name="MoveEarlier" xml:space="preserve">
+    <value>Posunout dopředu</value>
+  </data>
+  <data name="MoveLater" xml:space="preserve">
+    <value>Posunout dozadu</value>
+  </data>
+  <data name="ShowPreviews" xml:space="preserve">
+    <value>Zobrazit náhledy všech událostí</value>
+  </data>
+  <data name="GetPro" xml:space="preserve">
+    <value>Získat Pro</value>
+  </data>
+  <data name="ExitFullScreen" xml:space="preserve">
+    <value>Ukončit celou obrazovku</value>
+  </data>
+  <data name="EventPreviews" xml:space="preserve">
+    <value>Události</value>
+  </data>
+  <data name="EventPreset_Birthday_Name" xml:space="preserve">
+    <value>Narozeniny</value>
+  </data>
+  <data name="EventPreset_Trip_Name" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="EventCountdown_Birthday_CelebrationMessage" xml:space="preserve">
+    <value>Všechno nejlepší!</value>
+  </data>
+  <data name="EventCountdown_Trip_CelebrationMessage" xml:space="preserve">
+    <value>Šťastnou cestu!</value>
+  </data>
+  <data name="TileAgo_One" xml:space="preserve">
+    <value>den zpět</value>
+  </data>
+  <data name="TileAgo_Few" xml:space="preserve">
+    <value>dny zpět</value>
+  </data>
+  <data name="TileAgo_Many" xml:space="preserve">
+    <value>dnů zpět</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Na co se těšíte?</value>
+  </data>
+  <data name="Welcome_Subtitle" xml:space="preserve">
+    <value>Přidejte to a sledujte, jak dny ubíhají.</value>
+  </data>
+  <data name="Welcome_PickIdea" xml:space="preserve">
+    <value>nebo si vyberte nápad</value>
+  </data>
+  <data name="Welcome_Ideas" xml:space="preserve">
+    <value>Nápady</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>Všechny události</value>
+  </data>
+  <data name="Editor_When" xml:space="preserve">
+    <value>Kdy</value>
+  </data>
+  <data name="Editor_Style" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="Editor_Photo" xml:space="preserve">
+    <value>Fotka</value>
+  </data>
+  <data name="Editor_Party" xml:space="preserve">
+    <value>Oslava</value>
+  </data>
+  <data name="Editor_Panels" xml:space="preserve">
+    <value>Nastavení události</value>
+  </data>
+  <data name="Editor_Tomorrow" xml:space="preserve">
+    <value>Zítra</value>
+  </data>
+  <data name="Editor_InAWeek" xml:space="preserve">
+    <value>Za týden</value>
+  </data>
+  <data name="Editor_InAMonth" xml:space="preserve">
+    <value>Za měsíc</value>
+  </data>
+  <data name="Editor_Layout" xml:space="preserve">
+    <value>Rozložení</value>
+  </data>
+  <data name="Editor_Font" xml:space="preserve">
+    <value>Písmo</value>
+  </data>
+  <data name="Editor_ProPreview" xml:space="preserve">
+    <value>Jen náhled. S Pro si ho ponecháte.</value>
+  </data>
+  <data name="Editor_OwnPhoto" xml:space="preserve">
+    <value>Vlastní fotka</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Barva</value>
+  </data>
+  <data name="Editor_RemoveColor" xml:space="preserve">
+    <value>Odebrat barvu</value>
+  </data>
+  <data name="Editor_NoPhoto" xml:space="preserve">
+    <value>Bez fotky</value>
+  </data>
+  <data name="Editor_Photos" xml:space="preserve">
+    <value>Fotky</value>
+  </data>
+  <data name="Editor_Movement" xml:space="preserve">
+    <value>Pohyb</value>
+  </data>
+  <data name="Editor_More" xml:space="preserve">
+    <value>Více</value>
+  </data>
+  <data name="Editor_PhotoStrength" xml:space="preserve">
+    <value>Síla fotky</value>
+  </data>
+  <data name="Editor_PhotoPosition" xml:space="preserve">
+    <value>Pozice fotky</value>
+  </data>
+  <data name="Editor_Message" xml:space="preserve">
+    <value>Až nastane čas, zobrazit</value>
+  </data>
+  <data name="Editor_Effect" xml:space="preserve">
+    <value>Oslavit s efektem</value>
+  </data>
+  <data name="Editor_TryIt" xml:space="preserve">
+    <value>Vyzkoušet</value>
+  </data>
+  <data name="TextColor_Automatic" xml:space="preserve">
+    <value>Automatická</value>
+  </data>
+  <data name="TextColor_Light" xml:space="preserve">
+    <value>Světlá</value>
+  </data>
+  <data name="TextColor_Dark" xml:space="preserve">
+    <value>Tmavá</value>
+  </data>
+  <data name="CountdownLayout_BigNumber" xml:space="preserve">
+    <value>Velké číslo</value>
+  </data>
+  <data name="CountdownLayout_Classic" xml:space="preserve">
+    <value>Klasické</value>
+  </data>
+  <data name="CountdownLayout_PhotoFirst" xml:space="preserve">
+    <value>Hlavně fotka</value>
+  </data>
+  <data name="CountdownLayout_Cards" xml:space="preserve">
+    <value>Kartičky</value>
+  </data>
+  <data name="CountdownLayout_Rings" xml:space="preserve">
+    <value>Kroužky</value>
+  </data>
+  <data name="CountdownLayout_Sleeps" xml:space="preserve">
+    <value>Spaní</value>
+  </data>
+  <data name="CountdownFont_Modern" xml:space="preserve">
+    <value>Moderní</value>
+  </data>
+  <data name="CountdownFont_Thin" xml:space="preserve">
+    <value>Tenké</value>
+  </data>
+  <data name="CountdownFont_Round" xml:space="preserve">
+    <value>Oblé</value>
+  </data>
+  <data name="CountdownFont_Elegant" xml:space="preserve">
+    <value>Elegantní</value>
+  </data>
+  <data name="CountdownFont_Handwritten" xml:space="preserve">
+    <value>Ručně psané</value>
+  </data>
+  <data name="CountdownFont_Digital" xml:space="preserve">
+    <value>Digitální</value>
+  </data>
+  <data name="PhotoMovement_Still" xml:space="preserve">
+    <value>Bez pohybu</value>
+  </data>
+  <data name="PhotoMovement_Drift" xml:space="preserve">
+    <value>Plynutí</value>
+  </data>
+  <data name="PhotoMovement_SlowZoom" xml:space="preserve">
+    <value>Pomalé přiblížení</value>
+  </data>
+  <data name="CelebrationEffect_Confetti" xml:space="preserve">
+    <value>Konfety</value>
+  </data>
+  <data name="CelebrationEffect_Fireworks" xml:space="preserve">
+    <value>Ohňostroj</value>
+  </data>
+  <data name="CelebrationEffect_Snow" xml:space="preserve">
+    <value>Sníh</value>
+  </data>
+  <data name="CelebrationEffect_None" xml:space="preserve">
+    <value>Nic</value>
+  </data>
+  <data name="DiscardChanges_Title" xml:space="preserve">
+    <value>Zahodit změny?</value>
+  </data>
+  <data name="DiscardChanges_Content" xml:space="preserve">
+    <value>Změny této události se ztratí.</value>
+  </data>
+  <data name="DiscardChanges_Discard" xml:space="preserve">
+    <value>Zahodit</value>
+  </data>
+  <data name="DiscardChanges_Keep" xml:space="preserve">
+    <value>Pokračovat v úpravách</value>
+  </data>
+  <data name="ProOnlyFeature_OwnPhoto" xml:space="preserve">
+    <value>Vlastní fotky jsou součástí Awaitick Pro. Dejte za čísla své blízké a svá místa.</value>
+  </data>
+  <data name="CelebrateAgain" xml:space="preserve">
+    <value>Oslavit znovu</value>
+  </data>
+  <data name="Settings_ThankYou" xml:space="preserve">
+    <value>Máte Awaitick Pro. Děkujeme!</value>
+  </data>
+  <data name="Credits_Title" xml:space="preserve">
+    <value>Poděkování a licence</value>
+  </data>
+  <data name="NewCountdown_OwnTitle" xml:space="preserve">
+    <value>Vlastní událost</value>
+  </data>
+  <data name="NewCountdown_OwnSubtitle" xml:space="preserve">
+    <value>Začněte názvem a datem</value>
+  </data>
+  <data name="NewCountdown_ComingUp" xml:space="preserve">
+    <value>Co se blíží</value>
+  </data>
+  <data name="NewCountdown_Filter_Name" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
+  <data name="NewCountdown_Filter_All" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="NewCountdown_Filter_Holidays" xml:space="preserve">
+    <value>Svátky</value>
+  </data>
+  <data name="NewCountdown_Filter_NationalDays" xml:space="preserve">
+    <value>Státní svátky</value>
+  </data>
+  <data name="Settings_ProBanner_Title" xml:space="preserve">
+    <value>Awaitick Pro</value>
+  </data>
+  <data name="Settings_ProBanner_Text" xml:space="preserve">
+    <value>Opakující se události, všechna rozvržení, vlastní fotky</value>
+  </data>
+  <data name="Settings_ProBanner_Action" xml:space="preserve">
+    <value>Zjistit více</value>
+  </data>
+  <data name="Settings_Look" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="Settings_Theme_System" xml:space="preserve">
+    <value>Systém</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="Settings_MovingBackgrounds" xml:space="preserve">
+    <value>Pohyblivá pozadí</value>
+  </data>
+  <data name="Settings_MovingBackgrounds_Description" xml:space="preserve">
+    <value>Fotky se pomalu pohybují za vašimi odpočty</value>
+  </data>
+  <data name="Settings_WhenItMatters" xml:space="preserve">
+    <value>Když na tom záleží</value>
+  </data>
+  <data name="Settings_Notifications_Description" xml:space="preserve">
+    <value>Jedno, když událost nastane</value>
+  </data>
+  <data name="Settings_KeepScreenOn" xml:space="preserve">
+    <value>Nechat obrazovku zapnutou</value>
+  </data>
+  <data name="Settings_KeepScreenOn_Description" xml:space="preserve">
+    <value>Dokud je Awaitick otevřený</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Awaitick</value>
+  </data>
+  <data name="Settings_Rate" xml:space="preserve">
+    <value>Ohodnotit Awaitick</value>
+  </data>
+  <data name="Settings_Rate_Description" xml:space="preserve">
+    <value>Pomůže víc, než byste čekali</value>
+  </data>
+  <data name="Settings_Feedback" xml:space="preserve">
+    <value>Poslat zpětnou vazbu</value>
+  </data>
+  <data name="Settings_Feedback_Description" xml:space="preserve">
+    <value>Nápady, chyby, milá slova</value>
+  </data>
+  <data name="Settings_Credits" xml:space="preserve">
+    <value>Poděkování a licence</value>
+  </data>
+  <data name="Settings_Credits_Description" xml:space="preserve">
+    <value>Fotky a písma od štědrých lidí</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Awaitick {0}</value>
+  </data>
+  <data name="Credits_Photos" xml:space="preserve">
+    <value>Fotky</value>
+  </data>
+  <data name="Credits_Photos_Description" xml:space="preserve">
+    <value>Odkud pocházejí fotky za vašimi odpočty</value>
+  </data>
+  <data name="Credits_Fonts" xml:space="preserve">
+    <value>Písma</value>
+  </data>
+  <data name="Credits_Fonts_Description" xml:space="preserve">
+    <value>Svobodná písma pod licencí SIL Open Font License</value>
+  </data>
+  <data name="Credits_Source" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="Credits_SourceUnknown" xml:space="preserve">
+    <value>Zdroj není zaznamenán</value>
+  </data>
+  <data name="Credits_By" xml:space="preserve">
+    <value>Autor: {0}</value>
+  </data>
+  <data name="Credits_Licence" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="Credits_LicenceUnavailable" xml:space="preserve">
+    <value>Text licence se nepodařilo načíst.</value>
+  </data>
+  <data name="Onboarding_ContinueWith" xml:space="preserve">
+    <value>Pokračovat ({0})</value>
+  </data>
+  <data name="Onboarding_PickHint" xml:space="preserve">
+    <value>Vlastní události přijdou hned potom</value>
+  </data>
+  <data name="Onboarding_PickLimit" xml:space="preserve">
+    <value>To jsou tři, limit zdarma</value>
+  </data>
+  <data name="Onboarding_NotifyTitle" xml:space="preserve">
+    <value>Máme vám dát vědět, až nastane čas?</value>
+  </data>
+  <data name="Onboarding_NotifySubtitle" xml:space="preserve">
+    <value>Jedno upozornění, když událost nastane. Nic jiného, slibujeme.</value>
+  </data>
+  <data name="Onboarding_Allow" xml:space="preserve">
+    <value>Ano, dejte mi vědět</value>
+  </data>
+  <data name="Onboarding_NotNow" xml:space="preserve">
+    <value>Teď ne</value>
+  </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>Krok {0} z {1}</value>
+  </data>
+  <data name="Onboarding_Picked" xml:space="preserve">
+    <value>vybráno</value>
+  </data>
+  <data name="GetPro_Headline" xml:space="preserve">
+    <value>Víc místa pro dobré věci</value>
+  </data>
+  <data name="GetPro_Reason_Events" xml:space="preserve">
+    <value>Tolik událostí, kolik chcete</value>
+  </data>
+  <data name="GetPro_Reason_Events_Text" xml:space="preserve">
+    <value>Zdarma se vejdou 3</value>
+  </data>
+  <data name="GetPro_Reason_Repeat" xml:space="preserve">
+    <value>Opakující se události</value>
+  </data>
+  <data name="GetPro_Reason_Repeat_Text" xml:space="preserve">
+    <value>Narozeniny, Vánoce, každý pátek, dokonce i Velikonoce</value>
+  </data>
+  <data name="GetPro_Reason_Layouts" xml:space="preserve">
+    <value>Všech šest rozložení</value>
+  </data>
+  <data name="GetPro_Reason_Layouts_Text" xml:space="preserve">
+    <value>Přidají se Kartičky, Kroužky a Spaní</value>
+  </data>
+  <data name="GetPro_Reason_Photos" xml:space="preserve">
+    <value>Vaše vlastní fotky</value>
+  </data>
+  <data name="GetPro_Reason_Photos_Text" xml:space="preserve">
+    <value>Dejte za čísla své blízké a svá místa</value>
+  </data>
+  <data name="GetPro_TryLayout" xml:space="preserve">
+    <value>Vyzkoušejte rozložení Pro u události {0}</value>
+  </data>
+  <data name="GetPro_ForPrice" xml:space="preserve">
+    <value>Získat Pro za {0}</value>
+  </data>
+  <data name="GetPro_ThankYou" xml:space="preserve">
+    <value>Děkujeme! Awaitick Pro je váš.</value>
+  </data>
+  <data name="GetPro_AlreadyPro" xml:space="preserve">
+    <value>Máte Awaitick Pro. Děkujeme!</value>
+  </data>
+  <data name="ProHint_See" xml:space="preserve">
+    <value>Zobrazit Awaitick Pro</value>
+  </data>
+  <data name="ProHint_NotNow" xml:space="preserve">
+    <value>Teď ne</value>
+  </data>
+  <data name="StoreError" xml:space="preserve">
+    <value>Nákup se nezdařil</value>
+  </data>
+  <data name="PurchaseNetworkError" xml:space="preserve">
+    <value>Obchod se nepodařilo kontaktovat. Zkontrolujte připojení k internetu a zkuste to znovu.</value>
+  </data>
+  <data name="PurchaseServerError" xml:space="preserve">
+    <value>V Obchodě nastal problém. Zkuste to prosím později.</value>
+  </data>
+  <data name="PurchaseUnknownError" xml:space="preserve">
+    <value>Při nákupu se něco pokazilo.</value>
+  </data>
+  <data name="Editor_PhotoNumbered" xml:space="preserve">
+    <value>Fotka {0} z {1}</value>
+  </data>
+  <data name="Repeat_NameWithPro" xml:space="preserve">
+    <value>Opakování, Awaitick Pro</value>
+  </data>
+  <data name="Editor_OwnPhotoPro" xml:space="preserve">
+    <value>Vlastní fotka, Awaitick Pro</value>
   </data>
 </root>

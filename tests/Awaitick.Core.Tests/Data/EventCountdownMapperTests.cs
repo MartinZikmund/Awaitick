@@ -1,5 +1,6 @@
 using Awaitick.Core.Models;
 using Awaitick.Core.Models.Database;
+using Awaitick.Core.Models.Display;
 using Awaitick.Core.Services.Data;
 using Awaitick.Core.Services.Recurrence;
 using static Awaitick.Core.Tests.Helpers.TestTime;
@@ -86,5 +87,37 @@ public class EventCountdownMapperTests
 		EventCountdownEntity entity = new() { Id = "a", RecurrenceRule = "FREQ=DAILY" };
 
 		Assert.IsFalse(EventCountdownMapper.ToModel(entity).IsRecurring);
+	}
+
+	[TestMethod]
+	public void UnknownKeySurvivesASave()
+	{
+		var model = EventCountdownMapper.ToModel(new EventCountdownEntity { Id = "a", Name = "x", Layout = "Hologram", BackgroundColor = "#00000000" });
+
+		Assert.AreEqual(CountdownLayout.Classic, model.Layout);
+		Assert.AreEqual("Hologram", EventCountdownMapper.ToEntity(model).Layout);
+	}
+
+	[TestMethod]
+	public void RoundTripsLookAndOrder()
+	{
+		EventCountdown model = new()
+		{
+			Id = "a",
+			Name = "x",
+			Layout = CountdownLayout.Cards,
+			Font = CountdownFont.Digital,
+			Movement = PhotoMovement.Still,
+			Effect = CelebrationEffect.Snow,
+			MyOrder = 4,
+		};
+
+		var back = EventCountdownMapper.ToModel(EventCountdownMapper.ToEntity(model));
+
+		Assert.AreEqual(CountdownLayout.Cards, back.Layout);
+		Assert.AreEqual(CountdownFont.Digital, back.Font);
+		Assert.AreEqual(PhotoMovement.Still, back.Movement);
+		Assert.AreEqual(CelebrationEffect.Snow, back.Effect);
+		Assert.AreEqual(4, back.MyOrder);
 	}
 }

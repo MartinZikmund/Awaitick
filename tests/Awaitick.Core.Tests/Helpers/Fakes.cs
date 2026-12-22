@@ -50,6 +50,19 @@ internal sealed class InMemoryDataService : IDataService
 		}
 	}
 
+	public Task UpdateMyOrderAsync(IReadOnlyList<string> idsInOrder)
+	{
+		for (var position = 0; position < idsInOrder.Count; position++)
+		{
+			if (_countdowns.TryGetValue(idsInOrder[position], out var countdown))
+			{
+				countdown.MyOrder = position;
+			}
+		}
+
+		return Task.CompletedTask;
+	}
+
 	public Task DeleteCountdownAsync(string id)
 	{
 		_countdowns.Remove(id);
@@ -72,9 +85,19 @@ internal sealed class InMemoryDataService : IDataService
 		Name = source.Name,
 		CelebrationMessage = source.CelebrationMessage,
 		TargetDateTime = source.TargetDateTime,
+		BackgroundImageUri = source.BackgroundImageUri,
+		BackgroundImageOpacity = source.BackgroundImageOpacity,
+		BackgroundImageVerticalPosition = source.BackgroundImageVerticalPosition,
+		BackgroundColor = source.BackgroundColor,
+		TextTheme = source.TextTheme,
 		Recurrence = source.Recurrence,
 		SeriesStart = source.SeriesStart,
 		CelebrationMinutes = source.CelebrationMinutes,
+		LayoutKey = source.LayoutKey,
+		FontKey = source.FontKey,
+		MovementKey = source.MovementKey,
+		EffectKey = source.EffectKey,
+		MyOrder = source.MyOrder,
 	};
 }
 

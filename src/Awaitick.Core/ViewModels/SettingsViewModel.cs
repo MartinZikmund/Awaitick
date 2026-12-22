@@ -1,10 +1,12 @@
 ﻿using Awaitick.Core.Models.Presets;
 using Awaitick.Core.Services.Data;
+using Awaitick.Core.Services.Mail;
 using Awaitick.Core.Services.ScheduledNotification;
 using Awaitick.Core.Services.Settings;
 using Awaitick.Services.Navigation;
 using Awaitick.Services.Store;
 using Awaitick.Services.Theming;
+using Awaitick.ViewModels;
 using CommunityToolkit.WinUI.Helpers;
 using Microsoft.Toolkit.Uwp.Helpers;
 using MZikmund.Services.Dialogs;
@@ -24,6 +26,9 @@ public partial class SettingsViewModel : PageViewModel
 	private readonly IScheduledNotificationService _scheduledNotificationService;
 	private readonly INotificationPermissionService _notificationPermissionService;
 	private readonly IDataService _dataService;
+	private readonly IStringLocalizer _stringLocalizer;
+	private readonly IMailService _mailService;
+	private readonly MainViewModel _home;
 
 	private readonly UISettings _uiSettings = new();
 
@@ -39,7 +44,9 @@ public partial class SettingsViewModel : PageViewModel
 		IScheduledNotificationService scheduledNotificationService,
 		INotificationPermissionService notificationPermissionService,
 		IDataService dataService,
-		IStringLocalizer stringLocalizer) : base(navigationService)
+		IStringLocalizer stringLocalizer,
+		IMailService mailService,
+		MainViewModel home) : base(navigationService)
 	{
 		_appSettings = appSettings;
 		_themeManager = themeManager;
@@ -49,6 +56,9 @@ public partial class SettingsViewModel : PageViewModel
 		_scheduledNotificationService = scheduledNotificationService;
 		_notificationPermissionService = notificationPermissionService;
 		_dataService = dataService;
+		_stringLocalizer = stringLocalizer;
+		_mailService = mailService;
+		_home = home;
 
 		Title = stringLocalizer.GetString("Settings");
 	}
@@ -83,7 +93,20 @@ public partial class SettingsViewModel : PageViewModel
 #endif
 
 	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(ShowsProBanner))]
+	[NotifyPropertyChangedFor(nameof(ShowsThankYou))]
 	public partial bool HasProLicense { get; private set; }
+
+	public bool ShowsProBanner => !HasProLicense;
+
+	public bool ShowsThankYou => HasProLicense;
+
+	public string ThankYouText => _stringLocalizer.GetString("Settings_ThankYou");
+
+	/// <summary>
+	/// The banner sits on the photo of the event being shown, or Christmas when there is none.
+	/// </summary>
+	public Uri BannerPhoto => _home.Current?.BackgroundImageUri ?? EventPresets.GetByKey("Christmas")!.BackgroundImageUri;
 
 	public ElementTheme[] ThemeOptions { get; } = [ElementTheme.Default, ElementTheme.Light, ElementTheme.Dark];
 
@@ -95,6 +118,19 @@ public partial class SettingsViewModel : PageViewModel
 		_themeManager.SetTheme(Theme);
 		_appSettings.Theme = value;
 		SaveChanges();
+	}
+
+	public bool MovingBackgrounds
+	{
+		get => _appSettings.MovingBackgrounds;
+		set
+		{
+			if (_appSettings.MovingBackgrounds != value)
+			{
+				_appSettings.MovingBackgrounds = value;
+				OnPropertyChanged();
+			}
+		}
 	}
 
 	public bool KeepScreenOn
@@ -160,8 +196,19 @@ public partial class SettingsViewModel : PageViewModel
 
 	public string PackageVersionString => Package.Current.Id.Version.ToFormattedString();
 
+	public string VersionText => string.Format(_stringLocalizer.GetString("Settings_Version"), PackageVersionString);
+
 	[RelayCommand]
 	private async Task ReviewAppAsync() => await SystemInformation.LaunchStoreForReviewAsync();
+
+	[RelayCommand]
+	private Task SendFeedbackAsync() => _mailService.ComposeMailAsync("Feedback", "awaitickapp@sphereline.com");
+
+	[RelayCommand]
+	private void GoToGetPro() => NavigationService.Navigate<GetProViewModel>(new GetProViewModel.NavigationModel(_home.Current?.Id));
+
+	[RelayCommand]
+	private void GoToCredits() => NavigationService.Navigate<CreditsViewModel>();
 
 	[RelayCommand]
 	private void GoToOnboarding() => NavigationService.Navigate<OnboardingViewModel>();

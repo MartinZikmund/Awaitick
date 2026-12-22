@@ -5,221 +5,6 @@
     xmlns:controls="using:Awaitick.Core.Controls"
     xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:winui="using:Microsoft.UI.Xaml.Controls">
-    <Style x:Key="TimeComponentStyle" TargetType="TextBlock">
-        <Setter Property="FontWeight" Value="Light" />
-        <Setter Property="FontSize" Value="55" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="ms-appx:///Awaitick/Assets/Fonts/Inter-Light.ttf#Inter" />
-        <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
-    </Style>
-    <Style
-        x:Key="SecondaryTimeComponentStyle"
-        BasedOn="{StaticResource TimeComponentStyle}"
-        TargetType="TextBlock">
-        <Setter Property="FontSize" Value="38" />
-    </Style>
-    <Style x:Key="TimeComponentDescriptionStyle" TargetType="TextBlock">
-        <Setter Property="FontWeight" Value="Light" />
-        <Setter Property="FontSize" Value="20" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="ms-appx:///Awaitick/Assets/Fonts/Inter-Light.ttf#Inter" />
-    </Style>
-    <Style
-        x:Key="SecondaryTimeComponentDescriptionStyle"
-        BasedOn="{StaticResource TimeComponentStyle}"
-        TargetType="TextBlock">
-        <Setter Property="FontSize" Value="16" />
-    </Style>
-
-    <Style
-        x:Key="LargeTimeComponentStyle"
-        BasedOn="{StaticResource TimeComponentStyle}"
-        TargetType="TextBlock">
-        <Setter Property="FontSize" Value="65" />
-    </Style>
-
-    <Style
-        x:Key="LargeSecondaryTimeComponentStyle"
-        BasedOn="{StaticResource TimeComponentStyle}"
-        TargetType="TextBlock">
-        <Setter Property="FontSize" Value="48" />
-    </Style>
-
-    <Style
-        x:Key="LargeTimeComponentDescriptionStyle"
-        BasedOn="{StaticResource TimeComponentStyle}"
-        TargetType="TextBlock">
-        <Setter Property="FontSize" Value="25" />
-    </Style>
-
-    <Style
-        x:Key="LargeSecondaryTimeComponentDescriptionStyle"
-        BasedOn="{StaticResource TimeComponentStyle}"
-        TargetType="TextBlock">
-        <Setter Property="FontSize" Value="20" />
-    </Style>
-
-    <Style
-        x:Key="FormLabelTextBlockStyle"
-        BasedOn="{StaticResource SubtitleTextBlockStyle}"
-        TargetType="TextBlock">
-        <Setter Property="Margin" Value="0,8,0,0" />
-    </Style>
-
-    <SolidColorBrush x:Key="AppThemeColor" Color="#23A0EA" />
-
-    <SolidColorBrush x:Key="CommandBarBackgroundBrsuh" Color="#E6E6E6" />
-
-    <Style x:Key="StretchedListViewItemStyle" TargetType="ListViewItem">
-        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
-        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
-        <Setter Property="TabNavigation" Value="Local" />
-        <Setter Property="IsHoldingEnabled" Value="True" />
-        <Setter Property="Padding" Value="0,0,0,0" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="MinWidth" Value="{ThemeResource ListViewItemMinWidth}" />
-        <Setter Property="MinHeight" Value="{ThemeResource ListViewItemMinHeight}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ListViewItem">
-                    <ListViewItemPresenter
-                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                        CheckBoxBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
-                        CheckBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
-                        CheckMode="Inline"
-                        ContentMargin="{TemplateBinding Padding}"
-                        ContentTransitions="{TemplateBinding ContentTransitions}"
-                        DisabledOpacity="{ThemeResource ListViewItemDisabledThemeOpacity}"
-                        DragBackground="{ThemeResource ListViewItemDragBackgroundThemeBrush}"
-                        DragForeground="{ThemeResource ListViewItemDragForegroundThemeBrush}"
-                        DragOpacity="{ThemeResource ListViewItemDragThemeOpacity}"
-                        FocusBorderBrush="{ThemeResource SystemControlForegroundAltHighBrush}"
-                        FocusSecondaryBorderBrush="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        PlaceholderBackground="Transparent"
-                        PointerOverBackground="{ThemeResource SystemControlHighlightListLowBrush}"
-                        PointerOverForeground="{ThemeResource SystemControlHighlightAltBaseHighBrush}"
-                        PressedBackground="Transparent"
-                        ReorderHintOffset="{ThemeResource ListViewItemReorderHintThemeOffset}"
-                        SelectedBackground="Transparent"
-                        SelectedForeground="{ThemeResource SystemControlHighlightAltBaseHighBrush}"
-                        SelectedPointerOverBackground="Transparent"
-                        SelectedPressedBackground="Transparent"
-                        SelectionCheckMarkVisualEnabled="True" />
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-    <Style x:Key="GridViewItemStyle" TargetType="GridViewItem">
-        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
-        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
-        <Setter Property="TabNavigation" Value="Local" />
-        <Setter Property="IsHoldingEnabled" Value="True" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <!--<Setter Property="Margin" Value="0,0,10,10"/>-->
-        <Setter Property="Margin" Value="8" />
-        <Setter Property="MinWidth" Value="{ThemeResource GridViewItemMinWidth}" />
-        <Setter Property="MinHeight" Value="{ThemeResource GridViewItemMinHeight}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="GridViewItem">
-                    <ListViewItemPresenter
-                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                        CheckBoxBrush="{ThemeResource SystemControlBackgroundChromeMediumBrush}"
-                        CheckBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
-                        CheckMode="Overlay"
-                        ContentMargin="{TemplateBinding Padding}"
-                        ContentTransitions="{TemplateBinding ContentTransitions}"
-                        DisabledOpacity="{ThemeResource ListViewItemDisabledThemeOpacity}"
-                        DragBackground="{ThemeResource ListViewItemDragBackgroundThemeBrush}"
-                        DragForeground="{ThemeResource ListViewItemDragForegroundThemeBrush}"
-                        DragOpacity="{ThemeResource ListViewItemDragThemeOpacity}"
-                        FocusBorderBrush="{ThemeResource SystemControlForegroundAltHighBrush}"
-                        FocusSecondaryBorderBrush="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        PlaceholderBackground="{ThemeResource ListViewItemPlaceholderBackgroundThemeBrush}"
-                        PointerOverBackground="{ThemeResource SystemControlHighlightListLowBrush}"
-                        PointerOverForeground="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        PressedBackground="{ThemeResource SystemControlHighlightListMediumBrush}"
-                        ReorderHintOffset="{ThemeResource GridViewItemReorderHintThemeOffset}"
-                        SelectedBackground="{ThemeResource SystemControlHighlightAccentBrush}"
-                        SelectedForeground="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        SelectedPointerOverBackground="{ThemeResource SystemControlHighlightListAccentMediumBrush}"
-                        SelectedPressedBackground="{ThemeResource SystemControlHighlightListAccentHighBrush}"
-                        SelectionCheckMarkVisualEnabled="True" />
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-    <Style x:Key="CrammedGridViewItemStyle" TargetType="GridViewItem">
-        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
-        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
-        <Setter Property="TabNavigation" Value="Local" />
-        <Setter Property="IsHoldingEnabled" Value="True" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <!--<Setter Property="Margin" Value="0,0,10,10"/>-->
-        <Setter Property="Margin" Value="0" />
-        <Setter Property="MinWidth" Value="{ThemeResource GridViewItemMinWidth}" />
-        <Setter Property="MinHeight" Value="{ThemeResource GridViewItemMinHeight}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="GridViewItem">
-                    <ListViewItemPresenter
-                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                        CheckBoxBrush="{ThemeResource SystemControlBackgroundChromeMediumBrush}"
-                        CheckBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
-                        CheckMode="Overlay"
-                        ContentMargin="{TemplateBinding Padding}"
-                        ContentTransitions="{TemplateBinding ContentTransitions}"
-                        DisabledOpacity="{ThemeResource ListViewItemDisabledThemeOpacity}"
-                        DragBackground="{ThemeResource ListViewItemDragBackgroundThemeBrush}"
-                        DragForeground="{ThemeResource ListViewItemDragForegroundThemeBrush}"
-                        DragOpacity="{ThemeResource ListViewItemDragThemeOpacity}"
-                        FocusBorderBrush="{ThemeResource SystemControlForegroundAltHighBrush}"
-                        FocusSecondaryBorderBrush="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        PlaceholderBackground="{ThemeResource ListViewItemPlaceholderBackgroundThemeBrush}"
-                        PointerOverBackground="{ThemeResource SystemControlHighlightListLowBrush}"
-                        PointerOverForeground="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        PressedBackground="{ThemeResource SystemControlHighlightListMediumBrush}"
-                        ReorderHintOffset="{ThemeResource GridViewItemReorderHintThemeOffset}"
-                        SelectedBackground="{ThemeResource SystemControlHighlightAccentBrush}"
-                        SelectedForeground="{ThemeResource SystemControlForegroundBaseHighBrush}"
-                        SelectedPointerOverBackground="{ThemeResource SystemControlHighlightListAccentMediumBrush}"
-                        SelectedPressedBackground="{ThemeResource SystemControlHighlightListAccentHighBrush}"
-                        SelectionCheckMarkVisualEnabled="True" />
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-    <ItemsPanelTemplate x:Key="GridViewPanelTemplate">
-        <ItemsWrapGrid HorizontalAlignment="Center" Orientation="Horizontal" />
-    </ItemsPanelTemplate>
-
-    <Style x:Key="TightGridViewItemContainerStyle" TargetType="GridViewItem">
-        <Setter Property="Margin" Value="0" />
-    </Style>
-
-    <!--<win:Style x:Key="EventGridViewStyle" TargetType="controls:EventsGridView">
-        <Setter Property="DesiredWidth" Value="500" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="Margin" Value="0" />
-        <Setter Property="ItemHeight" Value="240" />
-        <Setter Property="OneRowModeEnabled" Value="False" />
-        <Setter Property="StretchContentForSingleRow" Value="True" />
-        <Setter Property="IsItemClickEnabled" Value="True" />
-        <Setter Property="SelectionMode" Value="None" />
-    </win:Style>-->
-
     <Style x:Key="NavigationBackButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="{ThemeResource NavigationViewBackButtonBackground}" />
         <Setter Property="Foreground" Value="{ThemeResource NavigationViewItemForeground}" />
@@ -312,15 +97,423 @@
         </Style.Setters>
     </Style>
 
-    <Style x:Key="FloatingToolbarButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Width" Value="44" />
-        <Setter Property="Height" Value="44" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="CornerRadius" Value="22" />
+    <!-- Pill buttons and chips: round, themed by the Pill* and Panel* brushes, 40 high at the least. -->
+    <ControlTemplate x:Key="PillButtonTemplate" TargetType="Button">
+        <Grid x:Name="RootGrid">
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                AutomationProperties.AccessibilityView="Raw"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Foreground="{TemplateBinding Foreground}" />
+            <Border
+                x:Name="HoverRing"
+                BorderBrush="{TemplateBinding Foreground}"
+                BorderThickness="2"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                IsHitTestVisible="False"
+                Visibility="Collapsed" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Target="HoverRing.Visibility" Value="Visible" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="HoverRing.Visibility" Value="Visible" />
+                            <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource ButtonForegroundPressed}" />
+                            <Setter Target="ContentPresenter.Background" Value="{ThemeResource ButtonBackgroundPressed}" />
+                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundPressed}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="ContentPresenter.Background" Value="{ThemeResource ButtonBackgroundDisabled}" />
+                            <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource ButtonBorderBrushDisabled}" />
+                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundDisabled}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <Style
+        x:Key="PillButtonStyle"
+        BasedOn="{StaticResource DefaultButtonStyle}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource PillBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PillForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource PillBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="14,9" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template" Value="{StaticResource PillButtonTemplate}" />
+    </Style>
+
+    <Style
+        x:Key="PrimaryPillButtonStyle"
+        BasedOn="{StaticResource PillButtonStyle}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style
+        x:Key="IconPillButtonStyle"
+        BasedOn="{StaticResource PillButtonStyle}"
+        TargetType="Button">
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style
+        x:Key="ChipRadioButtonStyle"
+        BasedOn="{StaticResource DefaultRadioButtonStyle}"
+        TargetType="RadioButton">
+        <Setter Property="Background" Value="{ThemeResource ChipBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PillForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource PillBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="14,7" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid x:Name="RootGrid">
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <Border
+                            x:Name="HoverRing"
+                            BorderBrush="{TemplateBinding Foreground}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                        <!-- The checked and disabled states belong to different groups and WinUI starts the checked one last,
+                             so a disabled chip gets its own layer (text only) instead of competing setters. The layer
+                             sits on an opaque base so the checked fill does not show through. -->
+                        <Border
+                            x:Name="DisabledLayer"
+                            Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed">
+                            <Border
+                                Background="{ThemeResource ButtonBackgroundDisabled}"
+                                BorderBrush="{ThemeResource ButtonBorderBrushDisabled}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                                <ContentPresenter
+                                    Padding="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Foreground="{ThemeResource ButtonForegroundDisabled}" />
+                            </Border>
+                        </Border>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Unchecked" />
+                                <VisualState x:Name="Indeterminate" />
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource ButtonForegroundPressed}" />
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource ButtonBackgroundPressed}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundPressed}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="DisabledLayer.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="ChipButtonStyle"
+        BasedOn="{StaticResource PillButtonStyle}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource ChipBackgroundBrush}" />
+        <Setter Property="Padding" Value="14,7" />
+    </Style>
+
+    <!-- The editor's four buttons: plain until their panel is open. -->
+    <Style x:Key="TrayToggleButtonStyle" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{ThemeResource PillForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid x:Name="RootGrid">
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <Border
+                            x:Name="HoverRing"
+                            BorderBrush="{TemplateBinding Foreground}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource ChipBackgroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedPointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                        <Setter Target="HoverRing.BorderBrush" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedPressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource PillPrimaryBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PillPrimaryForegroundBrush}" />
+                                        <Setter Target="ContentPresenter.Opacity" Value="0.8" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedDisabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ButtonForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A layout drawn small on the event's photo; the chosen one gets a ring. -->
+    <Style x:Key="LayoutTileRadioButtonStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid x:Name="RootGrid" Background="Transparent" CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <Border
+                            x:Name="Ring"
+                            BorderBrush="Transparent"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Unchecked" />
+                                <VisualState x:Name="Indeterminate" />
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="Ring.BorderBrush" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootGrid.Background" Value="{ThemeResource ChipBackgroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootGrid.Background" Value="{ThemeResource ChipBackgroundBrush}" />
+                                        <Setter Target="ContentPresenter.Opacity" Value="0.8" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A tile that is a button: the content fills it, a ring shows the focus. -->
+    <Style x:Key="TileButtonStyle" TargetType="Button">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <Border
+                            x:Name="HoverRing"
+                            BorderBrush="{ThemeResource TileCurrentBorderBrush}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverRing.Visibility" Value="Visible" />
+                                        <Setter Target="ContentPresenter.Opacity" Value="0.85" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="EditorPanelTitleTextBlockStyle"
+        BasedOn="{StaticResource SubtitleTextBlockStyle}"
+        TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <Style
+        x:Key="EditorLabelTextBlockStyle"
+        BasedOn="{StaticResource CaptionTextBlockStyle}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="Margin" Value="0,14,0,6" />
+    </Style>
+
+    <Style x:Key="TrayButtonContentStyle" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="8" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 </ResourceDictionary>
