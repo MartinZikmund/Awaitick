@@ -286,6 +286,21 @@ public class EditorSnapshotTests
 	}
 
 	[TestMethod]
+	[DataRow("America/New_York", -5)]
+	[DataRow("Asia/Tokyo", 9)]
+	public async Task ANewEventIsSavedInTheEditorsTimeZone(string zone, int hours)
+	{
+		var offset = TimeSpan.FromHours(hours);
+		EditorHarness harness = new(new DateTimeOffset(2026, 12, 15, 14, 37, 0, offset), TimeZoneInfo.FindSystemTimeZoneById(zone));
+		await harness.AddAsync();
+		harness.ViewModel.Name = "Lunch";
+
+		await harness.ViewModel.SaveCommand.ExecuteAsync(null);
+
+		Assert.AreEqual(new DateTimeOffset(2026, 12, 16, 14, 37, 0, offset), harness.Saving.Saved.Single().TargetDateTime);
+	}
+
+	[TestMethod]
 	[DataRow("Tomorrow", 2026, 12, 16)]
 	[DataRow("InAWeek", 2026, 12, 22)]
 	[DataRow("InAMonth", 2027, 1, 15)]

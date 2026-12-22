@@ -34,14 +34,22 @@ internal sealed class EditorHarness
 	{
 	}
 
-	private EditorHarness(DateTimeOffset now, bool hasPro, IDefaultBackgrounds backgrounds, params EventCountdown[] countdowns)
+	public EditorHarness(DateTimeOffset now, TimeZoneInfo timeZone) : this(now, true, new NoDefaultBackgrounds(), timeZone)
+	{
+	}
+
+	private EditorHarness(DateTimeOffset now, bool hasPro, IDefaultBackgrounds backgrounds, params EventCountdown[] countdowns) : this(now, hasPro, backgrounds, TestTime.Prague, countdowns)
+	{
+	}
+
+	private EditorHarness(DateTimeOffset now, bool hasPro, IDefaultBackgrounds backgrounds, TimeZoneInfo timeZone, params EventCountdown[] countdowns)
 	{
 		Store = new SwitchableStoreService { HasPro = hasPro };
 		Data = new InMemoryDataService(countdowns);
 		Saving = new SavingCountdownsDataService(Data);
 		ReswStringLocalizer localizer = new("en-US");
 		RecurrenceSummaryFormatter formatter = new(localizer, CultureInfo.GetCultureInfo("en-US"));
-		ManualTimeProvider time = new(now, TestTime.Prague);
+		ManualTimeProvider time = new(now, timeZone);
 		Time = time;
 		ViewModel = new CountdownEditorViewModel(
 			Saving,
@@ -57,7 +65,7 @@ internal sealed class EditorHarness
 			new FakeAppPreferences(),
 			new RecordingNotificationService(),
 			new WeakReferenceMessenger(),
-			new RecurrenceEditorViewModel(new RecurrenceCalculator(TestTime.Prague), formatter, localizer, time),
+			new RecurrenceEditorViewModel(new RecurrenceCalculator(timeZone), formatter, localizer, time),
 			formatter,
 			time)
 		{
