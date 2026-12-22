@@ -319,7 +319,7 @@ public class GetProViewModelTests
 	[TestMethod]
 	public async Task AFinishedEventIsNotThePreview()
 	{
-		_data = new(new EventCountdown { Id = "old", Name = "Old", CelebrationMessage = "Yay", TargetDateTime = DateTimeOffset.Now.AddDays(-3) });
+		_data = new(new EventCountdown { Id = "old", Name = "Old", CelebrationMessage = "Yay", TargetDateTime = TestTime.P(2026, 12, 14, 12, 0) });
 		var viewModel = Create();
 
 		await viewModel.LoadAsync(Showing("old"));
@@ -330,7 +330,7 @@ public class GetProViewModelTests
 	[TestMethod]
 	public async Task ARepeatingEventIsNeverFinished()
 	{
-		var start = DateTimeOffset.Now.AddDays(-3);
+		var start = TestTime.P(2026, 12, 14, 12, 0);
 		_data = new(new EventCountdown
 		{
 			Id = "weekly",
