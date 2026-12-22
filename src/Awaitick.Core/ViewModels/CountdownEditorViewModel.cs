@@ -625,8 +625,9 @@ public partial class CountdownEditorViewModel : PageViewModel, ICanLeave
 	private void SetCountdownProperties(EventCountdown eventCountdown, bool isSaving)
 	{
 		var loaded = _editedEventCountdown;
+		var target = Date.Date + new TimeSpan(Time.Hours, Time.Minutes, 0);
 		eventCountdown.Name = Name;
-		eventCountdown.TargetDateTime = Date.Date + new TimeSpan(Time.Hours, Time.Minutes, 0);
+		eventCountdown.TargetDateTime = new DateTimeOffset(target, _timeProvider.LocalTimeZone.GetUtcOffset(target));
 		eventCountdown.BackgroundImageUri = BackgroundImageUri;
 		eventCountdown.BackgroundColor = BackgroundColor.ToHex();
 		eventCountdown.TextTheme = TextTheme;
