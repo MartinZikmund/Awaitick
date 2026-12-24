@@ -1,13 +1,12 @@
 ﻿<Project Sdk="Uno.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>
-			net10.0;
-			net10.0-android;
-			net10.0-ios;
-			net10.0-maccatalyst;
-			net10.0-windows10.0.26100;
-			net10.0-desktop;
-			net10.0-browserwasm;
+			net11.0;
+			net11.0-android;
+			net11.0-ios;
+			net11.0-windows10.0.26100;
+			net11.0-desktop;
+			net11.0-browserwasm;
 		</TargetFrameworks>
 
 		<UnoSingleProject>true</UnoSingleProject>
@@ -24,7 +23,6 @@
 			Localization;
 			Serialization;
 			Toolkit;
-			SkiaRenderer;
 		</UnoFeatures>
 	</PropertyGroup>
 
@@ -32,10 +30,16 @@
 		<InternalsVisibleTo Include="Awaitick.Core.Tests" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
-		<PackageReference Include="CommunityToolkit.WinUI.Converters" />
+	<!-- Toolkit 9 ships separate packages for Windows and for the Uno targets. -->
+	<ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
 		<PackageReference Include="CommunityToolkit.WinUI.Helpers" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(IsWinAppSdk)' != 'true'">
+		<PackageReference Include="CommunityToolkit.Uno.Helpers" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="MZikmund.Toolkit.WinUI" />
 		<PackageReference Include="sqlite-net-e" />
 	</ItemGroup>

@@ -12,9 +12,9 @@ on:
 env:
   # App Configuration
   APP_NAME: Awaitick
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   PROJECT_PATH: src/Awaitick
-  WASM_TARGET_FRAMEWORK: net10.0-browserwasm
+  WASM_TARGET_FRAMEWORK: net11.0-browserwasm
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -52,8 +52,6 @@ jobs:
           cd ${{ env.PROJECT_PATH }}
           dotnet workload restore
           dotnet workload install wasm-tools
-          # On SDK 11+ the net10 WASM tooling is a separate workload.
-          if [ "$(dotnet --version | cut -d. -f1)" -gt 10 ]; then dotnet workload install wasm-tools-net10; fi
           dotnet publish -c Release -f ${{ env.WASM_TARGET_FRAMEWORK }}
       - name: Deploy
         id: builddeploy

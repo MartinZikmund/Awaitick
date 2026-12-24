@@ -7,11 +7,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Awaitick is a cross-platform event countdown application built with **Uno Platform** targeting Android, iOS, Windows, macOS, Desktop, and WebAssembly. It allows users to create and manage countdowns for important events with customizable backgrounds, notifications, and themes.
 
 **Technology Stack:**
-- Framework: Uno Platform with .NET 10.0
+- Framework: Uno Platform with .NET 11.0
 - UI: XAML with WinUI controls
 - Architecture: MVVM using CommunityToolkit.Mvvm
 - Data Storage: SQLite (sqlite-net) in `awaitick.db`
-- Dependencies: Plugin.InAppBilling, CommunityToolkit.WinUI, MZikmund.Toolkit.WinUI
+- Dependencies: Plugin.InAppBilling, MZikmund.Toolkit.WinUI, and the Community Toolkit 9 preview (`CommunityToolkit.WinUI.*` on Windows, `CommunityToolkit.Uno.*` from the Toolkit's own feed on the Uno targets, see `nuget.config`)
 
 ## Build and Development Commands
 
@@ -173,7 +173,7 @@ public override void ViewNavigatedTo(object? parameter)
 
 ## Testing
 
-Unit tests live in `tests/Awaitick.Core.Tests` (MSTest on Microsoft.Testing.Platform) and target `Awaitick.Core` through its plain `net10.0` target framework.
+Unit tests live in `tests/Awaitick.Core.Tests` (MSTest on Microsoft.Testing.Platform) and target `Awaitick.Core` through its plain `net11.0` target framework.
 
 ```bash
 dotnet test tests/Awaitick.Core.Tests/Awaitick.Core.Tests.csproj

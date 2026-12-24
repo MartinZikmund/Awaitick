@@ -1,21 +1,20 @@
 <Project ToolsVersion="15.0">
 	<ItemGroup>
 
-		<PackageVersion Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="2.0.9" />
-		<PackageVersion Include="Uno.Microsoft.Xaml.Behaviors.WinUI.Managed" Version="2.4.2" />
-
 		<!-- Community Toolkit -->
-		<PackageVersion Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.1.240916" />
-		<PackageVersion Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.1.240916" />
-		<PackageVersion Include="CommunityToolkit.WinUI.Converters" Version="8.1.240916" />
-		<PackageVersion Include="CommunityToolkit.WinUI.Helpers" Version="8.1.240916" />
+		<PackageVersion Include="CommunityToolkit.Uno.Controls.SettingsControls" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.Uno.Controls.Primitives" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.Uno.Helpers" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.WinUI.Controls.Primitives" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.WinUI.Helpers" Version="9.0.261223-preview1" />
 
-		<PackageVersion Include="MZikmund.Toolkit.WinUI" Version="0.1.13-dev.43" />
+		<PackageVersion Include="MZikmund.Toolkit.WinUI" Version="1.0.0-dev.71" />
 
-		<PackageVersion Include="Nerdbank.GitVersioning" Version="3.9.50" />
+		<PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
 
 		<!-- SQLite -->
-		<PackageVersion Include="sqlite-net-e" Version="1.11.0" />
-		<PackageVersion Include="SourceGear.sqlite3" Version="3.50.4.5" />
+		<PackageVersion Include="sqlite-net-e" Version="1.11.285" />
+		<PackageVersion Include="SourceGear.sqlite3" Version="3.55.0" />
 	</ItemGroup>
 </Project>
