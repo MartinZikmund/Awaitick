@@ -1,7 +1,13 @@
 <Project ToolsVersion="15.0">
 	<ItemGroup>
 
-		<!-- The Community Toolkit controls and helpers are a source copy until they target Uno 7: src/Awaitick/ThirdParty/CommunityToolkit/README.md -->
+		<!-- Community Toolkit -->
+		<PackageVersion Include="CommunityToolkit.Uno.Controls.SettingsControls" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.Uno.Controls.Primitives" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.Uno.Helpers" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.WinUI.Controls.Primitives" Version="9.0.261223-preview1" />
+		<PackageVersion Include="CommunityToolkit.WinUI.Helpers" Version="9.0.261223-preview1" />
 
 		<PackageVersion Include="MZikmund.Toolkit.WinUI" Version="1.0.0-dev.71" />
 

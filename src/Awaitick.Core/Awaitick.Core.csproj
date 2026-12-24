@@ -30,6 +30,15 @@
 		<InternalsVisibleTo Include="Awaitick.Core.Tests" />
 	</ItemGroup>
 
+	<!-- Toolkit 9 ships separate packages for Windows and for the Uno targets. -->
+	<ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
+		<PackageReference Include="CommunityToolkit.WinUI.Helpers" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(IsWinAppSdk)' != 'true'">
+		<PackageReference Include="CommunityToolkit.Uno.Helpers" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="MZikmund.Toolkit.WinUI" />
 		<PackageReference Include="sqlite-net-e" />
