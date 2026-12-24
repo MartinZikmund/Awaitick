@@ -1,13 +1,15 @@
 <Project Sdk="MSTest.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<LangVersion>latest</LangVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<!-- UNOB0029 does not recognize MSTest.Sdk (MTP) test projects as test projects. -->
+		<UnoDisableUNOB0029Validation>true</UnoDisableUNOB0029Validation>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
+		<PackageReference Include="SourceGear.sqlite3" Version="3.55.0" />
 	</ItemGroup>
 
 	<ItemGroup>
